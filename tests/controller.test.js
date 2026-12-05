@@ -137,6 +137,41 @@ describe('battle controller', () => {
     expect(s.messages.some((m) => m.includes(`Go, ${s.battle.activePlayer.name}!`))).toBe(true);
   });
 
+  it('merges the KO damage frame into the faint frame (single-beat KO)', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    const c = createBattleController({ seed: 1 });
+    c.startBattle();
+
+    let tl = null;
+    for (let i = 0; i < 20 && !tl; i++) {
+      c.chooseMoveAction(0);
+      const s = c.getState();
+      if (s.timeline?.frames.some((f) => f.event?.type === 'faint')) tl = s.timeline;
+      if (s.phase === 'mustSwitch') {
+        const idx = getChallenge().team.findIndex((m) => !m.fainted);
+        c.chooseForcedSwitch(idx);
+        continue;
+      }
+      if (s.phase !== 'fighting') break;
+    }
+
+    expect(tl, 'a KO should occur within 20 turns').toBeTruthy();
+    const idx = tl.frames.findIndex((f) => f.event?.type === 'faint');
+    const next = tl.frames[idx + 1];
+    // The engine emits faint BEFORE damage — the view must not get a
+    // separate damage frame that would resurrect the fainted sprite.
+    expect(next?.event?.type).not.toBe('damage');
+
+    // The merged faint frame carries BOTH log lines and the 0-HP state.
+    const faintFrame = tl.frames[idx];
+    expect(faintFrame.messages.some((m) => m.includes('fainted!'))).toBe(true);
+    expect(faintFrame.messages.some((m) => /took \d+ HP/.test(m))).toBe(true);
+    const side = faintFrame.event.side;
+    const shown = side === 'player' ? faintFrame.snapshot.player : faintFrame.snapshot.opponent;
+    expect(shown.hp).toBe(0);
+    expect(shown.fainted).toBe(true);
+  });
+
   it('notifies subscribers on every state change', () => {
     startChallenge('pewter', [1, 7, 25]);
     const c = createBattleController({ seed: 5 });

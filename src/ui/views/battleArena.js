@@ -227,9 +227,6 @@ function renderBattle(s) {
   // During playback, cues are applied per-frame by schedulePlayback.
   if (!frame) playCues(scene, s);
 
-  // Mid-playback: no controls yet — the turn is still being revealed.
-  if (frame) return wrap;
-
   if (s.phase === 'mustSwitch') {
     wrap.appendChild(
       notice('Your active Pokémon fainted — choose a replacement.', 'warning'),
@@ -248,6 +245,12 @@ function renderBattle(s) {
 
   // Action panels: Switch and Bag.
   wrap.appendChild(renderActionPanels(b));
+
+  // Mid-playback: controls stay VISIBLE but unselectable until the turn
+  // has finished revealing (the player must not act on a mid-turn screen).
+  if (frame) {
+    for (const btn of wrap.querySelectorAll('button')) btn.disabled = true;
+  }
 
   return wrap;
 }
@@ -296,6 +299,11 @@ function renderScene(snap) {
   const oppSprite = document.createElement('div');
   oppSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--enemy';
   oppSprite.dataset.side = 'opponent';
+  // A fainted Pokémon stays out of the scene across re-renders: the faint
+  // animation class lives on a DOM element that re-renders destroy, so
+  // the persisted state must carry it too (otherwise the sprite pops
+  // back to life on the next frame/screen).
+  if (snap.opponent.fainted) oppSprite.classList.add('battle-quadrant--fainted');
   oppSprite.appendChild(
     pokemonSprite(snap.opponent.speciesId, { alt: snap.opponent.name, className: 'battle-sprite' }),
   );
@@ -304,6 +312,7 @@ function renderScene(snap) {
   const playerSprite = document.createElement('div');
   playerSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--player';
   playerSprite.dataset.side = 'player';
+  if (snap.player.fainted) playerSprite.classList.add('battle-quadrant--fainted');
   playerSprite.appendChild(
     pokemonSprite(snap.player.speciesId, {
       alt: snap.player.name,

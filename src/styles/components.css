@@ -578,6 +578,14 @@
   filter: drop-shadow(0 6px 4px rgb(0 0 0 / 0.45));
 }
 
+/* Persisted faint state: a fainted Pokémon is out of the scene on every
+   render (the animated faint cue ends at the same opacity, so re-renders
+   never pop the sprite back to life). */
+.battle-quadrant--fainted .battle-sprite {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
 /* Sprite animation hooks — the quadrant wrapper carries the classes so
    the <img> itself never needs re-selecting. Everything is wrapped in the
    reduced-motion media query: users who prefer reduced motion get zero

@@ -126,8 +126,13 @@ describe('Battle Arena view — turn loop (regression)', () => {
     // flow takes over — nothing to assert about turn playback here.
     const endedImmediately = /You (won|lost) the battle/.test(el.textContent);
     if (!endedImmediately) {
-      // Controls are hidden while the turn is being revealed.
-      expect(moveButtonCount(), 'move grid hidden during playback').toBe(0);
+      // Controls stay visible but unselectable while the turn reveals.
+      expect(moveButtonCount(), 'move grid stays visible during playback').toBeGreaterThan(0);
+      const gridButtons = [...el.querySelectorAll('.move-btn')];
+      expect(
+        gridButtons.every((b) => b.disabled),
+        'move buttons must be disabled during playback',
+      ).toBe(true);
 
       // Frame 0 shows the PRE-turn state: even though the engine already
       // resolved the whole turn, the screen must not have jumped to it.
@@ -146,6 +151,10 @@ describe('Battle Arena view — turn loop (regression)', () => {
       const ended = /You (won|lost) the battle/.test(el.textContent);
       if (!ended) {
         expect(moveButtonCount(), 'move grid returns after playback').toBeGreaterThan(0);
+        expect(
+          [...el.querySelectorAll('.move-btn')].some((b) => !b.disabled),
+          'move buttons must be actionable again after playback',
+        ).toBe(true);
         // The player's lead HP on screen must match the live store.
         const ch = getChallenge();
         const lead = ch.team[0];

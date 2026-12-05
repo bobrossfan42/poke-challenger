@@ -191,6 +191,21 @@ export function createBattleController({ seed, onChange } = {}) {
       { event: null, messages: [...state.messages], snapshot: b.snapshot() },
     ];
     frameCapture = (event) => {
+      // A KO lands as two engine events (faint, then damage). Merge the
+      // damage frame INTO the faint frame so the KO reads as ONE beat —
+      // sprite fades, bar drains, both log lines land together — instead
+      // of the fainted sprite popping back to life on a second render.
+      const last = frames[frames.length - 1];
+      if (
+        last?.event?.type === 'faint' &&
+        event.type === 'damage' &&
+        last.event.side === event.side &&
+        last.event.name === event.name
+      ) {
+        last.messages = [...state.messages];
+        last.snapshot = b.snapshot();
+        return;
+      }
       frames.push({ event, messages: [...state.messages], snapshot: b.snapshot() });
     };
     try {
