@@ -233,6 +233,14 @@ Prompts used at each development stage and their outcomes are documented here as
   effect descriptor on the engine's shared damaging/confusion branch, verified against Serebii
   Gen III AttackDex / Theriodex / Pokémon Database); regression tests added for the badge-case
   shelf, run history, and the results ledger line. Suite: 199 tests, all passing.
+- **Phase 5 Wiring (gated, dormant until configured):** Firebase SDK behind a config gate —
+  drop six `VITE_FIREBASE_*` values into an uncommitted `.env` and the app activates Firebase
+  Auth (sign-in / register / password-reset email, mapped error copy) and Firestore-backed
+  history (`users/{uid}` ledger + `runs` subcollection, one-time device→cloud migration,
+  write-through cache). Without config, behavior is identical to Phase 4 (mock session +
+  device-local ledger) and the SDK is never downloaded (lazy chunks). `firebase.json` wires
+  Hosting (`dist/`, SPA rewrite, asset cache headers) and the Firestore rules. Suite: 206
+  tests (7 new Firebase-layer tests against a mocked SDK), build green.
 
 ## Notes
 

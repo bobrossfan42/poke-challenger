@@ -21,5 +21,8 @@
     "happy-dom": "^21.0.4",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
   }
 }

@@ -21,9 +21,16 @@
  *     team: [speciesId], startedAt: string|null, endedAt: string }
  *
  * Until Firebase config lands in an uncommitted `.env` (see
- * `.env.example`), everything lives on-device in localStorage.
- * Account-scoped sync and local→cloud migration are Phase 5 work.
+ * `.env.example`), everything lives on-device in localStorage. With
+ * config present and a signed-in account, the Firestore record
+ * (`users/{uid}` + `users/{uid}/runs`) becomes authoritative: device
+ * runs migrate up on first sign-in (deduped by run id), the device
+ * ledger folds into the cloud ledger once, and later runs write
+ * through to Firestore with an optimistic local cache.
  */
+
+import { firebaseEnabled, getFirebase } from './firebase.js';
+import { onSessionChange } from './session.js';
 
 const RUNS_KEY = 'pbl.history.runs.v1';
 const BADGES_KEY = 'pbl.history.badges.v1';
@@ -49,19 +56,100 @@ function readBadges() {
   }
 }
 
+/* ---------- Cloud scope (Phase 5) ---------- */
+
+/** @type {{ uid: string, runs: Array<object>, ledger: Record<string, number> } | null} */
+let cloud = null;
+let syncing = null;
+
+/** True while a signed-in account's Firestore record is authoritative. */
+export function isCloudScoped() {
+  return cloud !== null;
+}
+
+/** Resolves once any in-flight sign-in sync settles (views/tests). */
+export function whenSynced() {
+  return syncing ?? Promise.resolve();
+}
+
+onSessionChange((session) => {
+  const uid = session?.uid ?? null;
+  if (uid && firebaseEnabled()) {
+    syncing = syncFromCloud(uid).catch(() => {
+      // Offline or misconfigured: stay on the device store, never crash.
+      cloud = null;
+    });
+  } else {
+    cloud = null;
+  }
+});
+
+async function syncFromCloud(uid) {
+  const { db } = await getFirebase();
+  const fs = await import('firebase/firestore');
+  const userRef = fs.doc(db, 'users', uid);
+  const [userSnap, runsSnap] = await Promise.all([
+    fs.getDoc(userRef),
+    fs.getDocs(fs.collection(db, 'users', uid, 'runs')),
+  ]);
+  let ledger = userSnap.exists() ? { ...(userSnap.data().badges ?? {}) } : {};
+  const cloudRuns = [];
+  runsSnap.forEach((d) => cloudRuns.push({ id: d.id, ...d.data() }));
+
+  // One-time migration: fold the device record into the account.
+  const localRuns = readRuns();
+  const localLedger = readBadges();
+  if (localRuns.length > 0 || Object.keys(localLedger).length > 0) {
+    const known = new Set(cloudRuns.map((r) => r.id));
+    const batch = fs.writeBatch(db);
+    for (const run of localRuns) {
+      if (!known.has(run.id)) batch.set(fs.doc(db, 'users', uid, 'runs', run.id), run);
+    }
+    for (const [gymId, n] of Object.entries(localLedger)) {
+      ledger[gymId] = (ledger[gymId] ?? 0) + n;
+    }
+    batch.set(userRef, { badges: ledger, updatedAt: fs.serverTimestamp() }, { merge: true });
+    await batch.commit();
+    localStorage.removeItem(BADGES_KEY); // device ledger retired into the account
+  }
+
+  const byId = new Map(cloudRuns.map((r) => [r.id, r]));
+  for (const run of localRuns) if (!byId.has(run.id)) byId.set(run.id, run);
+  const runs = [...byId.values()]
+    .sort((a, b) => (b.endedAt ?? '').localeCompare(a.endedAt ?? ''))
+    .slice(0, HISTORY_CAP);
+  cloud = { uid, runs, ledger };
+  return cloud;
+}
+
+async function persistRunToCloud(entry) {
+  const { db } = await getFirebase();
+  const fs = await import('firebase/firestore');
+  const batch = fs.writeBatch(db);
+  batch.set(fs.doc(db, 'users', cloud.uid, 'runs', entry.id), entry);
+  if (entry.badgeAwarded) {
+    batch.set(
+      fs.doc(db, 'users', cloud.uid),
+      { badges: { [entry.gymId]: fs.increment(1) }, updatedAt: fs.serverTimestamp() },
+      { merge: true },
+    );
+  }
+  await batch.commit();
+}
+
 /** @returns {Array<object>} newest-first */
 export function listRuns() {
-  return readRuns();
+  return cloud ? cloud.runs : readRuns();
 }
 
 /** @returns {Record<string, number>} gymId → badge count */
 export function badgeCounts() {
-  return readBadges();
+  return cloud ? cloud.ledger : readBadges();
 }
 
 /** @param {string} gymId */
 export function badgeCountFor(gymId) {
-  return readBadges()[gymId] ?? 0;
+  return (cloud ? cloud.ledger : readBadges())[gymId] ?? 0;
 }
 
 let idCounter = 0;
@@ -87,10 +175,20 @@ export function recordRun(run) {
   if (runs.length > HISTORY_CAP) runs.length = HISTORY_CAP;
   localStorage.setItem(RUNS_KEY, JSON.stringify(runs));
 
-  if (entry.badgeAwarded) {
+  if (entry.badgeAwarded && !cloud) {
     const badges = readBadges();
     badges[entry.gymId] = (badges[entry.gymId] ?? 0) + 1;
     localStorage.setItem(BADGES_KEY, JSON.stringify(badges));
+  }
+
+  // Cloud write-through with an optimistic cache update (fire-and-forget;
+  // a failed persist leaves the device copy as the fallback record).
+  if (cloud) {
+    cloud.runs = [entry, ...cloud.runs.filter((r) => r.id !== entry.id)].slice(0, HISTORY_CAP);
+    if (entry.badgeAwarded) {
+      cloud.ledger[entry.gymId] = (cloud.ledger[entry.gymId] ?? 0) + 1;
+    }
+    persistRunToCloud(entry).catch(() => {});
   }
   return entry;
 }

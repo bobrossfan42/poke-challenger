@@ -106,9 +106,17 @@ Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
     gone with the file. Arena controller is now identity-checked against the active challenge
     (`controllerFor`) so a new challenge never reuses a stale controller.
   - Suite: **139 tests, 14 files** — all green; build green.
-- **Next (Phase 5):** Firebase Auth + Firestore user records (swap `src/state/session.js`
-  mock for Firebase; the challenge/results views already read real state). Then Phase 6
-  (HF creature generator, local AI enrichment, logo). No Phase 4 work remains.
+- **Phase 5 (WIRED, GATED — awaiting owner config):** `src/state/firebase.js` reads six
+  `VITE_FIREBASE_*` vars; `session.js` + `history.js` activate Firebase Auth + Firestore only
+  when all six are present (one-time device→cloud ledger migration deduped by run id,
+  write-through run cache, `whenSynced()` barrier, mapped auth-error copy, password-reset
+  email). Without config the app is byte-identical to Phase 4 (mock session + device ledger).
+  `firebase.json` wires Hosting (`dist/`, SPA rewrite, cache headers for sprites/items/
+  trainers/assets) + Firestore rules. Remaining owner steps: fill `.env`, enable
+  Auth Email/Password + create Firestore in console, approve `firebase login`, then
+  `firebase deploy --only hosting,firestore:rules`. Tests: `tests/firebase.test.js`
+  (7, mocked SDK, both gates). Then Phase 6 (HF creature generator, local AI enrichment,
+  logo). No Phase 4 work remains.
 
 ## 3a. Phase 3 detail (COMPLETE, committed + pushed)
 
@@ -234,7 +242,8 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
   fed by the real gen3 dataset. Hover-stable (fixed-height detail panel; hover listeners on wrapper
   cells because disabled buttons don't fire mouse events).
 - Placeholder data quarantined in `src/data/mock.js` — Phase 4 replaces with real challenge state.
-- Mock auth session in `src/state/session.js` — Phase 5 swaps in Firebase.
+- Auth session in `src/state/session.js` — mock by default; Firebase Auth activates when
+  `VITE_FIREBASE_*` config is present (Phase 5 wiring, gated).
 - Design tokens + 17 Gen III type colors: `src/styles/base.css`.
 
 ## 9. Immediate Next Steps (for the new session)
@@ -313,6 +322,14 @@ challenge once (identity-guarded). Firebase artifacts drafted: `.env.example`,
 `firebase/firestore.rules`, spec Phase 5 requirements. Deploy note: runtime sprite URLs are
 root-absolute — fine on root-domain static hosts; a GitHub Pages *project* subpath would
 need a `import.meta.env.BASE_URL` refactor + vite `base`. 195 tests.
+**Phase 5 wiring (DONE, gated):** Firebase SDK behind a config gate — `src/state/firebase.js`
+(status/missing-var diagnostics, lazy SDK init, `mapAuthError`), `session.js` (initSession +
+async signIn(email, password, {register}) + signOut), `history.js` cloud scope (sign-in →
+Firestore `users/{uid}` + `runs`; one-time device→cloud migration; write-through with
+optimistic cache; `whenSynced()`), loginPage (real credential flow, mapped errors, password
+reset email, config-aware copy), `firebase.json` (hosting + rules), `tests/firebase.test.js`
+(7 tests, mocked SDK, both gates). Gate off = pre-Phase-5 behavior exactly; SDK chunks are
+lazy so unconfigured builds never download them. 206 tests.
 **Rebrand to PokéChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
 256px, transparent), favicon, footer tagline, package name, and all doc references updated;
 the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to

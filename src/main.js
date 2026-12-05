@@ -10,8 +10,10 @@ import { createShell } from './ui/shell.js';
 import { renderLoginPage } from './ui/pages/loginPage.js';
 import { renderProjectPage } from './ui/pages/projectPage.js';
 import { renderContactPage } from './ui/pages/contactPage.js';
+import { initSession } from './state/session.js';
 
 registerAllGyms();
+initSession();
 
 const app = document.querySelector('#app');
 

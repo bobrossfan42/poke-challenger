@@ -8,6 +8,7 @@
 
 import { notice } from '../../components/notice.js';
 import { signIn, getSession, signOut } from '../../state/session.js';
+import { firebaseEnabled, getFirebase, mapAuthError } from '../../state/firebase.js';
 import { getGymConfig } from '../../state/challenge.js';
 import { badgeCounts, listRuns } from '../../state/history.js';
 import { gymBadgeArt } from '../../components/gymBadgeArt.js';
@@ -39,8 +40,11 @@ export function renderLoginPage(el) {
   heading.className = 'page-heading';
   heading.innerHTML = `
     <h1>Trainer Account</h1>
-    <p>Sign in to save teams and battle records. Authentication connects to
-    Firebase in Phase 5 — for now the session is local to this tab.</p>
+    <p>${
+      firebaseEnabled()
+        ? 'Sign in to sync your badge case and battle records across devices.'
+        : 'Sign in to save teams and battle records. Authentication connects to Firebase in Phase 5 — for now the session is local to this tab.'
+    }</p>
   `;
   page.appendChild(heading);
 
@@ -67,7 +71,7 @@ function renderSignedIn() {
   const email = document.createElement('span');
   email.className = 'auth-signed-in__email';
   email.textContent = session.email;
-  p.append(email, ' (mock session).');
+  p.append(email, firebaseEnabled() ? '.' : ' (mock session).');
   panel.appendChild(p);
 
   const btn = document.createElement('button');
@@ -87,8 +91,10 @@ function renderAuthForm() {
 
   wrap.appendChild(
     notice(
-      'Firebase Authentication (registration, password reset, persistence) is integrated in Phase 5. ' +
-        'The form below validates input now and creates a mock session.',
+      firebaseEnabled()
+        ? 'Firebase Authentication is live: registration, sign-in, password reset, and persistent sessions.'
+        : 'Firebase Authentication (registration, password reset, persistence) is integrated in Phase 5. ' +
+            'The form below validates input now and creates a mock session.',
       'info',
     ),
   );
@@ -141,11 +147,24 @@ function renderAuthForm() {
   reset.type = 'button';
   reset.className = 'btn';
   reset.textContent = 'Forgot password?';
-  reset.addEventListener('click', () => {
+  reset.addEventListener('click', async () => {
     message.textContent = '';
     message.className = 'form__error';
-    message.textContent =
-      'Password reset emails are sent by Firebase Authentication once it is integrated in Phase 5.';
+    if (!firebaseEnabled()) {
+      message.textContent =
+        'Password reset emails are sent by Firebase Authentication once it is integrated in Phase 5.';
+      return;
+    }
+    const email = emailField.input.value.trim();
+    try {
+      const { auth } = await getFirebase();
+      const { sendPasswordResetEmail } = await import('firebase/auth');
+      await sendPasswordResetEmail(auth, email);
+      message.className = 'form__error form__error--ok';
+      message.textContent = `Reset email sent to ${email}.`;
+    } catch (err) {
+      message.textContent = mapAuthError(err);
+    }
   });
   actions.appendChild(reset);
 
@@ -156,7 +175,7 @@ function renderAuthForm() {
   message.setAttribute('role', 'alert');
   form.appendChild(message);
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     message.textContent = '';
 
@@ -182,8 +201,22 @@ function renderAuthForm() {
 
     if (bad) return;
 
-    signIn(emailField.input.value.trim());
-    submit.textContent = mode === 'register' ? 'Account created (mock)' : 'Signed in (mock)';
+    submit.disabled = true;
+    const res = await signIn(emailField.input.value.trim(), passwordField.input.value, {
+      register: mode === 'register',
+    });
+    submit.disabled = false;
+    if (!res.ok) {
+      message.textContent = res.error ?? 'Sign-in failed. Please try again.';
+      return;
+    }
+    submit.textContent = firebaseEnabled()
+      ? mode === 'register'
+        ? 'Account created'
+        : 'Signed in'
+      : mode === 'register'
+        ? 'Account created (mock)'
+        : 'Signed in (mock)';
     setTimeout(() => navigate(ROUTES.PROJECT), 300);
   });
 
@@ -206,8 +239,11 @@ function renderHistorySection() {
 
   const note = document.createElement('p');
   note.className = 'muted';
-  note.textContent =
-    'Saved on this device. Account-synced history arrives with Firebase (Phase 5).';
+  note.textContent = firebaseEnabled()
+    ? getSession()
+      ? 'Synced to your Firebase account.'
+      : 'Sign in to sync your badge case across devices.'
+    : 'Saved on this device. Account-synced history arrives with Firebase (Phase 5).';
   wrap.appendChild(note);
 
   // Badge case: every gym with a ledgered badge, each with its stack count.
