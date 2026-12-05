@@ -172,14 +172,6 @@ function renderPoolCard(gymId, entry) {
     .join(' · ');
   card.appendChild(moves);
 
-  if (entry.blurb) {
-    const blurb = document.createElement('p');
-    blurb.className = 'muted';
-    blurb.style.fontSize = '0.8rem';
-    blurb.textContent = entry.blurb;
-    card.appendChild(blurb);
-  }
-
   const footer = document.createElement('div');
   footer.className = 'card__footer';
   const tag = document.createElement('span');

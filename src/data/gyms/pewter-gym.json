@@ -22,57 +22,48 @@
     {
       "speciesId": 1,
       "level": 15,
-      "moves": ["vinewhip", "sleeppowder", "tackle", "growl"],
-      "blurb": "Grass/Poison — sleeps foes, whittles with Vine Whip. Strong vs. Brock's Rocks."
+      "moves": ["vinewhip", "sleeppowder", "tackle", "growl"]
     },
     {
       "speciesId": 7,
       "level": 15,
-      "moves": ["watergun", "bubble", "tackle", "tailwhip"],
-      "blurb": "Water — Bubble even shaves Speed. A reliable answer to Rock."
+      "moves": ["watergun", "bubble", "tackle", "tailwhip"]
     },
     {
       "speciesId": 25,
       "level": 15,
-      "moves": ["thundershock", "growl", "tailwhip"],
-      "blurb": "Electric — 4× damage vs. water-typed Rocks… and Brock's pair both fear it."
+      "moves": ["thundershock", "growl", "tailwhip"]
     },
     {
       "speciesId": 4,
       "level": 15,
-      "moves": ["scratch", "growl", "ember", "metalclaw"],
-      "blurb": "Fire — Ember burns, and Metal Claw (10% Attack boost) covers what fire cannot. Rock fears fire, but beware Rock's return attacks."
+      "moves": ["scratch", "growl", "ember", "metalclaw"]
     },
     {
       "speciesId": 16,
       "level": 15,
-      "moves": ["gust", "tackle"],
-      "blurb": "Normal/Flying — fast and flexible; Gust picks off slower threats."
+      "moves": ["gust", "tackle"]
     },
     {
       "speciesId": 69,
       "level": 15,
-      "moves": ["vinewhip", "sleeppowder"],
-      "blurb": "Grass — same super-effective pressure as Bulbasaur, with Sleep Powder control."
+      "moves": ["vinewhip", "sleeppowder"]
     },
     {
       "speciesId": 19,
       "level": 15,
-      "moves": ["tackle", "tailwhip"],
-      "blurb": "Normal — cheap and quick, but mostly a body to throw at Rock."
+      "moves": ["tackle", "tailwhip"]
     },
     {
       "speciesId": 133,
       "level": 15,
-      "moves": ["tackle", "tailwhip"],
-      "blurb": "Normal — adaptable and dependable; its typing at least avoids Rock's worst matchups."
+      "moves": ["tackle", "tailwhip"]
     },
     {
       "speciesId": 74,
       "level": 15,
       "moves": ["rockthrow", "tackle"],
-      "ability": "sturdy",
-      "blurb": "Rock/Ground with Sturdy — survives any full-HP KO hit once. A bold Rock-vs-Rock pick."
+      "ability": "sturdy"
     }
   ],
   "itemAllotment": [
