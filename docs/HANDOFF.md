@@ -346,8 +346,10 @@ feedback panel) were removed as user-irrelevant. 209 tests.
 256px, transparent), favicon, footer tagline, package name, and all doc references updated;
 the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to
 `poke-challenger` (via the API, owner-authorized); the old URL keeps redirecting. Local
-remote updated to the new URL. Repo visibility is intentionally **private** until v1 ships;
-the owner will flip it public at release — do not treat it as a misconfiguration.
+remote updated to the new URL. Repo visibility was intentionally **private** through Phase 5;
+on owner instruction (2026-12-05, post-Phase-5) it is now **public** — verified via the API
+(`private: false`, `visibility: public`) after a secrets sweep (no key strings in history,
+only `.env.example` placeholders tracked). Do not re-private without asking.
 **Final consistency pass (DONE):** nav label aligned to its page ("Login" → "Trainer Account");
 Psybeam fidelity gap closed; regression tests for the badge-case shelf, run history, and the
 results ledger line (199 tests).
