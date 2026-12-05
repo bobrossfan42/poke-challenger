@@ -24,4 +24,5 @@ export {
   effectiveSpeed,
 } from './statusEffects.js';
 export { isAbilitySupported, resolveAbility, applySturdyCheck } from './abilities.js';
+export { applyItem, isImplementedItem, itemSlugs, ITEM_CATALOG } from './items.js';
 export { scoreMove, chooseMove } from './ai.js';

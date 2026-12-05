@@ -18,8 +18,8 @@ import {
   getCurrentEncounter,
   getOpponents,
   recordEncounterResult,
-  useItem,
-  itemCount,
+  useItemOutsideBattle,
+  getInventory,
   onChallengeChange,
 } from '../src/state/challenge.js';
 import { Battle } from '../src/engine/battle.js';
@@ -176,12 +176,24 @@ describe('persistence rules (spec §2.4)', () => {
 describe('recovery items (spec §2.5)', () => {
   it('depletes the fixed allotment and refuses when out of stock', () => {
     startChallenge('pewter', [1, 7, 25]);
-    expect(itemCount('potion')).toBe(2);
-    expect(useItem('potion')).toBe(true);
-    expect(useItem('potion')).toBe(true);
-    expect(useItem('potion')).toBe(false); // out of stock
-    expect(itemCount('potion')).toBe(0);
-    expect(useItem('revive')).toBe(false); // not in the allotment at all
+    expect(getInventory().potion).toBe(2);
+    // Heal team member 0 twice (Bulbasaur is at full HP: heals 0, still consumed
+    // — a wasted use, exactly like the mainline games).
+    expect(useItemOutsideBattle('potion', 0).applied).toBe(true);
+    expect(useItemOutsideBattle('potion', 0).applied).toBe(true);
+    expect(getInventory().potion).toBe(0);
+    expect(useItemOutsideBattle('potion', 0)).toEqual({ applied: false, reason: 'out-of-stock' });
+    expect(() => useItemOutsideBattle('revive', 0)).toThrow(/not in this challenge's allotment/);
+  });
+
+  it('heals a damaged party member between encounters', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    getChallenge().team[0].hp -= 15;
+    const result = useItemOutsideBattle('potion', 0);
+    expect(result.applied).toBe(true);
+    expect(result.healed).toBe(15); // heals only the missing HP, capped at max
+    expect(getChallenge().team[0].hp).toBe(getChallenge().team[0].maxHp);
+    expect(getInventory().potion).toBe(1);
   });
 });
 

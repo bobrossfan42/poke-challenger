@@ -9,6 +9,7 @@
 
 import { createRng } from './rng.js';
 import { getMove } from './moveCatalog.js';
+import { applyItem, isImplementedItem } from './items.js';
 import { calculateDamage, recoilDamage, drainedHeal } from './damage.js';
 import {
   applyStatus,
@@ -87,10 +88,14 @@ export class Battle {
    * @param {object[]} opts.opponentTeam
    * @param {number} [opts.seed=1] - RNG seed (tests use fixed seeds)
    * @param {(event: object) => void} [opts.onEvent] - event sink for UI/logs
+   * @param {Record<string, number>} [opts.inventory] - live bag map (slug to
+   *   count) shared with the challenge store; when omitted, item use is
+   *   unlimited (headless simulation only)
    */
-  constructor({ playerTeam, opponentTeam, seed = 1, onEvent }) {
+  constructor({ playerTeam, opponentTeam, seed = 1, onEvent, inventory }) {
     this.rng = createRng(seed);
     this.onEvent = onEvent ?? (() => {});
+    this.inventory = inventory ?? null;
     this.turn = 0;
     this.winner = null;
     this.over = false;
@@ -113,7 +118,10 @@ export class Battle {
    * by priority then speed (paralysis-adjusted), ties broken by RNG.
    *
    * @param {object} choices
-   * @param {{ kind: 'move', index: number } | { kind: 'switch', index: number }} choices.player
+   * @param {{ kind: 'move', index: number }
+   *        | { kind: 'switch', index: number }
+   *        | { kind: 'item', slug: string, moveIndex?: number }} choices.player
+   *        (items only apply to the player side in single battles)
    * @param {same} choices.opponent
    */
   takeTurn(choices) {
@@ -175,10 +183,15 @@ export class Battle {
   }
 
   executeAction(actor) {
-    const { combatant, choice } = actor;
+    const { combatant, side, choice } = actor;
+    if (choice?.kind === 'item') {
+      this.useItem(actor);
+      return;
+    }
     if (choice?.kind !== 'move') return;
 
-    // Flinch: a flinched Pokémon loses its next action (Gen III flinch).
+    // Flinch: a flinched Pokémon loses its next action (Gen III flinch —
+    // flinch blocks the whole action, including using an item).
     if (combatant.flinched) {
       combatant.flinched = false;
       this.emit('cantMove', { side: combatant.side, name: combatant.name, reason: 'flinched' });
@@ -229,6 +242,60 @@ export class Battle {
     });
 
     this.executeMoveEffect(move, combatant, target);
+  }
+
+  /* -------------------- items (Phase 4.3) -------------------- */
+
+  /**
+   * Use a recovery item (player side only in single battles, per the
+   * mainline rules documented in items.js). Using an item consumes the
+   * action — the Pokémon does not attack. Status conditions do not block
+   * items (they gate moves only); flinch does.
+   */
+  useItem(actor) {
+    const { combatant, side, choice } = actor;
+
+    if (side !== 'player') {
+      // The v1 opponent AI never uses items; reject rather than approximate.
+      throw new Error('Opponent item use is not implemented (v1 AI never uses items)');
+    }
+    if (!isImplementedItem(choice.slug)) {
+      throw new Error(`Item "${choice.slug}" is not implemented (rejected, not approximated)`);
+    }
+    if (combatant.flinched) {
+      combatant.flinched = false;
+      this.emit('cantMove', { side, name: combatant.name, reason: 'flinched' });
+      return;
+    }
+    if (this.inventory && (this.inventory[choice.slug] ?? 0) <= 0) {
+      this.emit('itemFailed', { side, item: choice.slug, reason: 'out-of-stock' });
+      return; // nothing consumed; the mainline UI cannot select empty items
+    }
+
+    const result = applyItem({
+      slug: choice.slug,
+      target: combatant, // single battles: items apply to the user's active
+      moveIndex: choice.moveIndex,
+    });
+
+    if (!result.applied) {
+      this.emit('itemFailed', { side, item: choice.slug, reason: result.reason });
+      return; // invalid use (e.g. Ether without a move): not consumed
+    }
+
+    if (this.inventory) this.inventory[choice.slug] -= 1;
+
+    this.emit('itemUsed', {
+      side,
+      item: choice.slug,
+      name: combatant.name,
+      ...result,
+    });
+    if (result.healed > 0) this.emit('heal', { side, name: combatant.name, amount: result.healed });
+    if (result.curedStatus || result.curedConfusion) {
+      this.emit('statusCleared', { side, name: combatant.name, item: choice.slug });
+    }
+    if (result.ppRestored > 0) this.emit('ppRestored', { side, name: combatant.name, amount: result.ppRestored });
   }
 
   executeMoveEffect(move, user, target) {

@@ -13,7 +13,8 @@
     "data:pokedex": "node scripts/fetch-pokedex.mjs",
     "data:sprites": "node scripts/fetch-sprites.mjs",
     "data:gen3-moves": "node scripts/fetch-gen3-moves.mjs",
-    "data:trainers": "node scripts/fetch-trainers.mjs"
+    "data:trainers": "node scripts/fetch-trainers.mjs",
+    "data:items": "node scripts/fetch-items.mjs"
   },
   "devDependencies": {
     "vite": "^8.4.0",

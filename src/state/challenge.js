@@ -18,6 +18,7 @@
  */
 
 import { createCombatant } from '../engine/battle.js';
+import { applyItem } from '../engine/items.js';
 
 /** Registered gym configs (data-driven, spec §2.1). Add future gyms here. */
 const GYMS = new Map();
@@ -197,19 +198,39 @@ export function recordEncounterResult(won) {
 }
 
 /**
- * Consume one unit of an item from the inventory.
- * Effect application (HP restore, status cure, PP restore) lives in the
- * items engine (Phase 4.3); this manages the limited supply only (§2.5:
- * "Do not implement unlimited healing").
- * @returns {boolean} false when the item is unknown or out of stock
+ * Live bag map (slug → quantity). Pass this by reference into
+ * `new Battle({ inventory })` so in-battle item use and the store share one
+ * supply (§2.5: the allotment is fixed — no refills, no unlimited healing).
  */
-export function useItem(slug) {
+export function getInventory() {
+  return current ? current.inventory : null;
+}
+
+/**
+ * Use an item on a party member OUTSIDE of battle (between encounters,
+ * e.g. healing after a win). In-battle item use is handled by the engine
+ * (Battle.useItem) against the same live inventory.
+ *
+ * @param {string} slug
+ * @param {number} teamIndex - which party member to use it on
+ * @param {number} [moveIndex] - required by PP-restoring items
+ * @returns {{ applied: boolean, reason?: string } & object} the items-engine
+ *   result; the item is consumed only when the use was applied
+ * @throws when the item is not implemented (rejected, never approximated)
+ */
+export function useItemOutsideBattle(slug, teamIndex, moveIndex) {
   if (!current) throw new Error('No active challenge');
-  if (!Object.hasOwn(current.inventory, slug)) return false;
-  if (current.inventory[slug] <= 0) return false;
-  current.inventory[slug] -= 1;
+  const target = current.team[teamIndex];
+  if (!target) throw new Error(`No party member at index ${teamIndex}`);
+  if (!Object.hasOwn(current.inventory, slug)) {
+    throw new Error(`Item "${slug}" is not in this challenge's allotment`);
+  }
+  if (current.inventory[slug] <= 0) return { applied: false, reason: 'out-of-stock' };
+
+  const result = applyItem({ slug, target, moveIndex });
+  if (result.applied) current.inventory[slug] -= 1;
   emit();
-  return true;
+  return result;
 }
 
 /** @returns {number} remaining quantity of an item */

@@ -33,7 +33,7 @@
 | Dev server | `npm run dev` → http://localhost:5173 (user watches progress live; HMR) |
 | Tests | `npm test` (or `npm run test:watch`) |
 | Build | `npm run build` — must stay green |
-| Data pipeline | `npm run data:pokedex` / `data:sprites` / `data:gen3-moves` / `data:trainers` (build-time only; no runtime API calls) |
+| Data pipeline | `npm run data:pokedex` / `data:sprites` / `data:gen3-moves` / `data:trainers` / `data:items` (build-time only; no runtime API calls) |
 
 Git history (newest first): `c6f854f` spec doc → `548cd2e` arena hover fix → `4db471c` 2×2 arena → `9e5fa9e` Phase 2 data → `f0184aa` core UI → `a0a7b48` scaffold.
 
@@ -53,9 +53,22 @@ Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
   fixed item allotment with depletion; linear route progression → won/lost). Gym registry:
   `src/data/gyms/index.js` (`registerAllGyms()`, called in main.js). `tests/challenge.test.js`
   (14 tests incl. a seeded engine battle recorded back into the challenge).
-- **Next:** 4.3 items engine (`src/engine/items.js`, Gen III effects, in-battle use costs the
-  turn) + item sprites/descriptions pipeline; 4.4 Battle Arena wiring; 4.5 battle environment +
-  attack animations; 4.6 balance harness (`scripts/balance.mjs`).
+- **4.3 DONE:** `src/engine/items.js` — Potion (20 HP) / Super Potion (50 HP) / Full Heal
+  (status + confusion, Gen III behavior) / Ether (10 PP to a chosen move); values + FRLG bag
+  descriptions verified against Bulbapedia/Serebii/PokémonDB. Items are real in-combat actions:
+  `{ kind: 'item', slug, moveIndex? }` choice in `Battle.takeTurn`; consumes the turn, Speed-
+  ordered, applies to the user's active, NOT blocked by status conditions (flinch does eat it),
+  depletes a live shared inventory (`new Battle({ inventory })` ← `getInventory()`); empty
+  selection emits `itemFailed` without consuming; invalid use (Ether w/o move) not consumed;
+  fainted targets rejected (no revival mechanics). Events: `itemUsed`/`heal`/`statusCleared`/
+  `ppRestored`/`itemFailed`. Store: `getInventory()`, `useItemOutsideBattle(slug, teamIndex,
+  moveIndex?)` (replaced old `useItem`). Pipeline: `npm run data:items` → `public/items/*.png`
+  (PokeAPI sprites), `src/data/items.js` resolver + `itemDisplay()`. `spriteFile` on catalog
+  entries keeps pipeline/engine in sync. Tests: `tests/items.test.js` (14) +
+  `tests/itemData.test.js` (6).
+- **Next:** 4.4 Battle Arena wiring (engine ↔ UI via onEvent/snapshot, move grid with PP,
+  message box, Switch/Bag panels, live HP bars, trainer portrait + dialogue, AI opponent);
+  4.5 battle environment + attack animations; 4.6 balance harness (`scripts/balance.mjs`).
 
 ## 3a. Phase 3 detail (COMPLETE, committed + pushed)
 
