@@ -1,0 +1,210 @@
+/**
+ * Curated move catalog (spec §4.2):
+ * "Every available move ... must have its correct properties and implemented
+ *  effects. Unsupported mechanics must not be silently approximated."
+ *
+ * RULES:
+ * - Numeric properties (type, power, accuracy, PP, priority) are READ from
+ *   the validated src/data/gen3/gen3-moves.json dataset at load time — the
+ *   catalog never re-states them, so numbers can't drift.
+ * - `implemented: true` means every aspect of the move's Gen III behavior is
+ *   handled by battle.js. A move absent from this catalog is NOT usable in
+ *   challenges (the engine rejects it loudly).
+ * - Secondary-effect chances here match the Gen III dataset's `secondary`
+ *   summary (Pokémon Showdown Gen 3 layer), e.g. Rock Slide flinch 30%,
+ *   Bite flinch 30%, Lick paralysis 30%, Confusion 10%.
+ *
+ * Deliberately deferred until their mechanics are implemented + validated
+ * (Phase 4+): powder-move immunity nuances, fixed-damage moves (Seismic
+ * Toss/Dragon Rage), two-turn moves (Dig/Fly/SolarBeam), Trainer-managed
+ * stat-lowering fields, Thunder Wave accuracy nuance, entry hazards.
+ */
+
+import gen3Moves from '../data/gen3/gen3-moves.json';
+
+const GEN3_BY_SLUG = new Map(gen3Moves.moves.map((m) => [m.slug, m]));
+
+/**
+ * Effect descriptors understood by the battle engine. Kinds:
+ *   { kind: 'damaging' }                                  — plain damage
+ *   { kind: 'damaging', status: 'brn', chance: 10 }       — + status chance
+ *   { kind: 'damaging', status: 'par', chance: 30 }
+ *   { kind: 'damaging', flinch: 30 }                      — + flinch chance
+ *   { kind: 'damaging', boosts: { spe: -1 }, chance: 10, target: 'foe' }
+ *   { kind: 'damaging', drain: 0.5 }                      — heal half dealt
+ *   { kind: 'damaging', recoil: 0.25 }                    — attacker recoil
+ *   { kind: 'status', status: 'slp' }                     — inflict status
+ *   { kind: 'status', status: 'par', typeRestricted?: true }
+ *   { kind: 'statChange', target: 'self'|'foe', stat, stages }
+ *   { kind: 'confusion', chance: 10 }                     — damaging + confuse
+ */
+const CATALOG = {
+  /* ---------- Normal ---------- */
+  tackle: { implemented: true, effect: { kind: 'damaging' } },
+  growl: {
+    implemented: true,
+    effect: { kind: 'statChange', target: 'foe', stat: 'attack', stages: -1 },
+  },
+  tailwhip: {
+    implemented: true,
+    effect: { kind: 'statChange', target: 'foe', stat: 'defense', stages: -1 },
+  },
+  bodyslam: {
+    implemented: true,
+    effect: { kind: 'damaging', status: 'par', chance: 30 },
+  },
+  doubleedge: {
+    implemented: true,
+    effect: { kind: 'damaging', recoil: 0.25 },
+  },
+  slash: {
+    implemented: true,
+    critRate: 1 / 8, // high-crit move (Gen II–V stage system)
+    effect: { kind: 'damaging' },
+  },
+
+  /* ---------- Fire ---------- */
+  ember: {
+    implemented: true,
+    effect: { kind: 'damaging', status: 'brn', chance: 10 },
+  },
+  flamethrower: {
+    implemented: true,
+    effect: { kind: 'damaging', status: 'brn', chance: 10 },
+  },
+
+  /* ---------- Water ---------- */
+  watergun: { implemented: true, effect: { kind: 'damaging' } },
+  surf: { implemented: true, effect: { kind: 'damaging' } },
+  bubble: {
+    implemented: true,
+    effect: { kind: 'damaging', boosts: { spe: -1 }, chance: 10, target: 'foe' },
+  },
+
+  /* ---------- Grass ---------- */
+  vinewhip: { implemented: true, effect: { kind: 'damaging' } },
+  razorleaf: {
+    implemented: true,
+    critRate: 1 / 8,
+    effect: { kind: 'damaging' },
+  },
+  megadrain: {
+    implemented: true,
+    effect: { kind: 'damaging', drain: 0.5 },
+  },
+  sleeppowder: {
+    implemented: true,
+    effect: { kind: 'status', status: 'slp' },
+    // Gen III: grass types are NOT immune to powders (immunity arrived Gen VI).
+  },
+  stunspore: {
+    implemented: true,
+    effect: { kind: 'status', status: 'par' },
+  },
+
+  /* ---------- Electric ---------- */
+  thundershock: {
+    implemented: true,
+    effect: { kind: 'damaging', status: 'par', chance: 10 },
+  },
+  thunder: {
+    implemented: true,
+    effect: { kind: 'damaging', status: 'par', chance: 30 },
+  },
+
+  /* ---------- Psychic ---------- */
+  confusion: {
+    implemented: true,
+    effect: { kind: 'confusion', chance: 10 },
+  },
+  psybeam: { implemented: true, effect: { kind: 'damaging' } },
+
+  /* ---------- Rock / Ground ---------- */
+  rockthrow: { implemented: true, effect: { kind: 'damaging' } },
+  rockslide: {
+    implemented: true,
+    effect: { kind: 'damaging', flinch: 30 },
+  },
+  earthquake: { implemented: true, effect: { kind: 'damaging' } },
+
+  /* ---------- Flying ---------- */
+  gust: {
+    implemented: true,
+    effect: { kind: 'damaging' },
+    // NOTE: the Gen III "double damage vs semi-invulnerable (Fly/Dig/Bounce)"
+    // clause is omitted because no supported move grants such a state; adding
+    // Fly/Dig later requires implementing this clause (tracked for Phase 4).
+  },
+  wingattack: { implemented: true, effect: { kind: 'damaging' } },
+
+  /* ---------- Ghost / Dark ---------- */
+  lick: {
+    implemented: true,
+    effect: { kind: 'damaging', status: 'par', chance: 30 },
+  },
+  bite: {
+    implemented: true,
+    effect: { kind: 'damaging', flinch: 30 },
+  },
+
+  /* ---------- Fighting (deferred pending crit-rate re-validation is NOT
+     needed: rates are sourced; Karate Chop included) ---------- */
+  karatechop: {
+    implemented: true,
+    critRate: 1 / 8,
+    effect: { kind: 'damaging' },
+  },
+
+  /* ---------- Always available ---------- */
+  struggle: {
+    implemented: true,
+    typeless: true,
+    effect: { kind: 'damaging', recoil: 0.25 },
+    // Gen III Struggle: typeless physical, 50 power, 25% recoil, used when
+    // all PP are exhausted. Typeless ⇒ no effectiveness/STAB applied.
+  },
+};
+
+/**
+ * Resolve a catalog move: validated Gen III numbers + implemented effect.
+ * @param {string} slug - move slug, e.g. 'flamethrower'
+ * @returns {object|null} null when the move is not cataloged/implemented.
+ */
+export function getMove(slug) {
+  const entry = CATALOG[slug];
+  if (!entry) return null;
+
+  const source = GEN3_BY_SLUG.get(slug);
+  if (!source) {
+    throw new Error(`Catalog move "${slug}" is missing from the Gen III dataset`);
+  }
+  if (!source.inGen3) {
+    throw new Error(`Catalog move "${slug}" is not a Generation III move`);
+  }
+
+  return {
+    slug,
+    name: source.name ?? slug,
+    type: source.type,
+    basePower: typeof source.basePower === 'number' ? source.basePower : undefined,
+    accuracy: source.accuracy,
+    pp: source.pp,
+    priority: source.priority ?? 0,
+    category: source.category, // derived from type (Gen III)
+    fixedDamage: source.fixedDamage ?? false,
+    critRate: entry.critRate,
+    implemented: true,
+    effect: entry.effect,
+    typeless: entry.typeless ?? false,
+  };
+}
+
+/** All catalog slugs (for tests/UI). */
+export function catalogSlugs() {
+  return Object.keys(CATALOG);
+}
+
+/** True when the engine can fully execute this move. */
+export function isImplemented(slug) {
+  return Boolean(CATALOG[slug]?.implemented);
+}

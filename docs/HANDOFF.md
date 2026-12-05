@@ -3,8 +3,9 @@
 > **Purpose:** continuity between AI development sessions (context-window resets).
 > A new session should read this file FIRST, then `docs/PROJECT_SPEC.md` (canonical spec),
 > then act on the "Immediate Next Steps" section.
-> **Last updated:** end of the session that completed Phase 2 + Battle Arena redesign and
-> wrote the Phase 3 battle engine (uncommitted, 9 test failures pending).
+> **Last updated:** end of the session that completed Phase 3 — battle engine green,
+> battle-simulation tests added, 60/60 tests passing, committed and pushed.
+> Phase 4 (Gym Challenge System) is next and awaits user go-ahead.
 
 ---
 
@@ -36,53 +37,41 @@
 
 Git history (newest first): `c6f854f` spec doc → `548cd2e` arena hover fix → `4db471c` 2×2 arena → `9e5fa9e` Phase 2 data → `f0184aa` core UI → `a0a7b48` scaffold.
 
-## 3. Current Stage: PHASE 3 — BATTLE ENGINE (in progress)
+## 3. Current Stage: PHASE 3 — BATTLE ENGINE (COMPLETE, committed + pushed)
 
-### Uncommitted work (on disk, NOT yet in git)
+### Test state
 
-```
-src/data/gen3/type-chart.json      ← verified Gen III type chart (trusted, do not regenerate)
-src/engine/                        ← all engine modules (see §5)
-tests/engine.test.js               ← engine unit tests (9 failing — see §4)
-```
+`npx vitest run` → **60 tests: all pass** across 6 files (smoke, router, validation, data,
+engine, battle). `npm run build` → green.
 
-### Test state at handoff
+## 4. Former Test Failures — ALL RESOLVED (do not re-fix; kept for context)
 
-`npx vitest run` → **47 tests: 38 pass, 9 FAIL** — all failures in `tests/engine.test.js`.
-The other 4 test files (smoke, router, validation, data) all pass.
+1. **Type-case mismatch (root cause of ~7 failures) — FIXED in `typeChart.js`.**
+   The chart JSON is Title-Case (source of truth); Pokédex/combatant types are lowercase.
+   `typeChart.js` now normalizes every lookup input via a `normalizeType()` helper, and a new
+   `hasType()` helper makes the STAB check in `damage.js` case-insensitive. `categoryForType`
+   normalizes too. Canonical engine casing: JSON Title-Case; normalize at the boundary.
 
-## 4. The 9 Failing Tests — Diagnosed Causes (fix these first)
+2. **Mewtwo Lv100 HP test typo — FIXED** to the correct hand-computed **353**.
 
-1. **Type-case mismatch (root cause of ~7 failures).**
-   `src/data/gen3/type-chart.json` uses **Title-Case** keys and values (`"Fire"`, `"Rock"`, `"Steel"`).
-   `effectiveness()` in `src/engine/typeChart.js` does a raw lookup, so lowercase inputs
-   (`'ice'`, `'steel'`, combatant types like `['normal']`) miss and silently return neutral `1`.
-   Symptoms in failures:
-   - `effectiveness('Ice','Steel')` → got 0.5, expected 2 (case miss on one side).
-   - Damage tests expected multiplied values but got unmultiplied base (9 vs 4, 9 vs 13, 4 vs 6, 18 vs 26) because STAB/effectiveness/burn multipliers never applied.
-   - Immunity test: Ground vs Flying dealt 22 instead of 0.
-   **Fix:** normalize case inside `typeChart.js` — Title-Case both the attack and defend type
-   before chart lookup (e.g., a `normalizeType()` helper), and make sure `typeEffectiveness`,
-   `categoryForType`, and the STAB check in `damage.js` (`attacker.types.includes(type)`)
-   compare consistently. Decide the canonical case for the whole engine (recommend: keep JSON
-   Title-Case as source of truth; normalize every lookup input). Re-run and re-diagnose anything remaining.
+3. **Junk `toBeDefined()` assertion — DELETED.**
 
-2. **Test typo:** Mewtwo Lv100 HP assertion says `toBe(316)`; the correct hand-computed value is
-   **353** ((2·106+31)·100/100 = 243; +100+10 = 353). Engine output is correct — fix the test.
+4. **Duplicate `createRng` import — FIXED.**
 
-3. **Junk assertion** in the residual-damage test: a `toBeDefined()` line on a `maxHp: 0` fixture — delete it.
+Additional test-expectation corrections made while fixing (tests were wrong, engine right):
+- `Ice→Steel = 0.5` (Steel resists Ice); the 2× cell is `Steel→Ice = 2` (see §6 correction).
+- `Water vs ['Grass','Poison'] = 0.5` (Water→Grass is 0.5, not 2).
+- Base-formula damage test now uses a non-Normal attacker so STAB doesn't contaminate the
+  hand-computed base value; the random-factor test excludes crits (covered by its own test).
 
-4. **Check the import line** at the top of `tests/engine.test.js` — `createRng` may be
-   imported twice/garbled on one line.
-
-## 5. Engine Architecture (written, awaiting green tests)
+## 5. Engine Architecture (complete, tests green)
 
 All modules in `src/engine/` — pure JS, no DOM/Firebase/network, RNG always injected.
 
 | Module | Responsibility |
 |---|---|
 | `rng.js` | Seeded mulberry32: `createRng(seed)` → `next/int/range/chance(n,d)/shuffle`. Deterministic per seed. |
-| `typeChart.js` | Chart lookup + `categoryForType` (Gen III type-based split). **Case-normalization fix pending (§4.1).** |
+| `typeChart.js` | Chart lookup + `categoryForType` (Gen III type-based split) + `hasType`. Case-normalized lookups (§4.1). |
 | `stats.js` | Gen III formulas: HP `floor((2B+IV+EV/4)·L/100)+L+10`; other `floor(...)+5` ×nature. Defaults IV31/EV0/neutral. |
 | `statStages.js` | ±6 stages; `+n:(2+n)/2`, `−n:2/(2−n)`; `effectiveStat()`. |
 | `damage.js` | Gen III damage: `floor(floor(floor((2L/5+2)·P·A/D)/50)+2)` then burn-halving → STAB → effectiveness → crit ×2 → random 85–100%. Levitate immunity. Typeless = always Physical. Crit rates: standard 1/16, high-crit 1/8 (`move.critRate`). |
@@ -112,7 +101,9 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
 - **Water Spout IS a Gen III move** (Wailmer/Wailord/Kyogre learn it in RSE/FRLG). The national move
   index is NOT chronological (Water Spout holds #323) — never use move numbers for generation membership.
 - **Poison→Steel = 0** (Steel immune since Gen II; the Gen VI change only REMOVED Steel's Ghost/Dark
-  resistances). In Gen III: Steel resists Ghost 0.5 and Dark 0.5; Ice→Steel = 2.
+  resistances). In Gen III: Steel resists Ghost 0.5 and Dark 0.5. **Correction:** Steel RESISTS Ice
+  (Ice→Steel = 0.5); the 2× cell is Steel→Ice = 2. (The verified type-chart JSON was right;
+  an earlier handoff bullet had the direction backwards — fixed here and in the tests.)
 - **Dark→Ghost = 2**, Fighting→Dark = 2, Ground→Rock = 2, Bug→Dark = 2. No Fairy anywhere.
 - **Vine Whip / Mega Drain PP = 10** (gen3 override; NOT 25).
 - **Sleep = 1–4 turns** (PS gen3 mod overrides modern 1–3: counter `random(2,6)`, decremented pre-move).
@@ -126,6 +117,9 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
   Confusion-move confuse 10, Bubble spe− 10%.
 - **`src/data/gen3/type-chart.json` is fully verified** cell-by-cell against the pokenoha FRLG chart
   (3 transcription errors were caught and fixed). Trust it; do not regenerate from memory.
+- **Casing convention:** chart JSON = Title-Case (source of truth); Pokédex `types` = lowercase.
+  All engine lookups normalize via `typeChart.js` (`normalizeType`/`hasType`) — never compare
+  type strings with raw `includes()`.
 
 ## 7. Data Pipeline Notes (Phase 2, complete)
 
@@ -156,18 +150,15 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
 
 ## 9. Immediate Next Steps (for the new session)
 
-1. **Fix the 9 failing engine tests** per §4 (type-case normalization is the main fix).
-2. **Add `tests/battle.test.js`:** headless `simulateBattle` with fixed seeds; determinism
-   (same seed → identical winner + final state); faint → forced switch; Struggle when all PP=0;
-   status through `Battle` (e.g., burn on Fire → type-immune event); victory detection; no exceptions.
-3. **Full suite + build green** → update README dev log → commit + push
-   (suggested message: "Phase 3: Generation III battle engine — damage, statuses, turn order, AI, tests").
-4. **Report to the user** and await go-ahead before Phase 4 (per established workflow).
-5. **Phase 4 preview (not started):** wire Battle Arena UI to `Battle` via `onEvent`/`snapshot`;
-   persistent challenge state (HP/PP/status/faint persist; stat stages reset between encounters —
-   spec §2.4); recovery items (§2.5, ~3 selections, Gen III effects, quantities open for balancing);
-   data-driven gym config (§2.1, first gym = Pewter/Rock target); balancing via seeded simulation
-   harness across team combos (§13).
+1. **Await the user's go-ahead for Phase 4** — do NOT start it unprompted (established workflow).
+2. **Phase 4 preview (not started):** wire Battle Arena UI to `Battle` via `onEvent`/`snapshot`
+   (public surface: `src/engine/index.js`); persistent challenge state (HP/PP/status/faint persist;
+   stat stages reset between encounters — spec §2.4; engine already resets stages/confusion on
+   switch); recovery items (§2.5, ~3 selections, Gen III effects, quantities open for balancing);
+   data-driven gym config (§2.1, first gym = Pewter/Rock target); balancing via the seeded
+   `simulateBattle()` harness across team combos (§13).
+3. Keep the deferred-mechanics list (§5) enforced: unimplemented moves/abilities must be
+   rejected loudly, never approximated (spec §4.2).
 
 ## 10. Workflow & Tooling Gotchas
 
