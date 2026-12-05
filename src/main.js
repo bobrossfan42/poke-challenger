@@ -4,11 +4,14 @@
  */
 
 import './style.css';
+import { registerAllGyms } from './data/gyms/index.js';
 import { startRouter } from './ui/router.js';
 import { createShell } from './ui/shell.js';
 import { renderLoginPage } from './ui/pages/loginPage.js';
 import { renderProjectPage } from './ui/pages/projectPage.js';
 import { renderContactPage } from './ui/pages/contactPage.js';
+
+registerAllGyms();
 
 const app = document.querySelector('#app');
 

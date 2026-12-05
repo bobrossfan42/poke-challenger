@@ -46,12 +46,16 @@ Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
   `fetch-gen3-moves.mjs` (`GEN3_VALUE_OVERRIDES`).
 - **Trainer sprites DONE:** `scripts/fetch-trainers.mjs` + `src/data/trainerSprites.js`
   (authentic FRLG portraits); config `sprite` keys; `npm run data:trainers`.
-- **Open user questions (asked, awaiting answers):** (1) Brock's FRLG Geodude/Onix have Rock
-  Head (unimplemented) — config currently uses Sturdy on Geodude, null on Onix; implement Rock
-  Head or keep? (2) Leader fields exactly 3 per spec §2.3 — Graveler Lv16 added to Brock's
-  canonical Geodude/Onix. OK?
-- **Next:** 4.2 `src/state/challenge.js` persistent state; 4.3 items engine + item sprites;
-  4.4 Battle Arena wiring; 4.5 battle environment + attack animations; 4.6 balance harness.
+- **User decisions (ACCEPTED):** Brock's roster as configured — Sturdy Geodude / no-ability
+  Onix (Rock Head stays unimplemented) and Graveler Lv16 as the third leader Pokémon.
+- **4.2 DONE:** `src/state/challenge.js` — persistent challenge store (team selection validated
+  against pool; HP/PP/status/faint persist, stat stages/confusion/flinch reset per encounter;
+  fixed item allotment with depletion; linear route progression → won/lost). Gym registry:
+  `src/data/gyms/index.js` (`registerAllGyms()`, called in main.js). `tests/challenge.test.js`
+  (14 tests incl. a seeded engine battle recorded back into the challenge).
+- **Next:** 4.3 items engine (`src/engine/items.js`, Gen III effects, in-battle use costs the
+  turn) + item sprites/descriptions pipeline; 4.4 Battle Arena wiring; 4.5 battle environment +
+  attack animations; 4.6 balance harness (`scripts/balance.mjs`).
 
 ## 3a. Phase 3 detail (COMPLETE, committed + pushed)
 
