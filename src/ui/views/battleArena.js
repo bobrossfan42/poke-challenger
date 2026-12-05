@@ -1,16 +1,37 @@
 /**
- * Battle Arena view — presentation mockup of the battle interface.
+ * Battle Arena view — classic battle-scene layout.
  *
- * Phase 1: static layout using placeholder battle data. The real arena
- * is driven by the engine (Phase 3) and Gym Challenge state (Phase 4);
- * no battle logic lives in the UI.
+ * Layout (inspired by the original Pokémon games and PokeRogue's clear
+ * presentation — original implementation, no copied assets):
+ *
+ *   +------------------------+----------------------+
+ *   | opponent info panel    | opponent sprite      |
+ *   +------------------------+----------------------+
+ *   | player sprite (back)   | player info panel    |
+ *   +------------------------+----------------------+
+ *   | message / battle log                (full width)
+ *   +----------------------------------+-------------+
+ *   | moves 2x2 grid                  | move detail |
+ *   +----------------------------------+-------------+
+ *
+ * Phase 1–2: presentation only, driven by mock data. Phase 3 connects the
+ * engine; no battle calculations live in the UI.
  */
 
 import { MOCK_BATTLE } from '../../data/mock.js';
 import { typeBadges } from '../../components/typeBadge.js';
 import { hpBar } from '../../components/hpBar.js';
 import { notice } from '../../components/notice.js';
+import { pokemonSprite } from '../../data/sprites.js';
 import { navigate, ROUTES } from '../router.js';
+import { GEN3_TYPES } from '../../components/typeBadge.js';
+
+/** Gen III move table (Phase 2 dataset) for the move detail panel. */
+import gen3Moves from '../../data/gen3/gen3-moves.json';
+
+function findMove(slug) {
+  return gen3Moves.moves.find((m) => m.slug === slug);
+}
 
 export function renderBattleArena(el) {
   el.innerHTML = '';
@@ -19,103 +40,167 @@ export function renderBattleArena(el) {
   heading.className = 'page-heading';
   heading.innerHTML = `
     <h1>Battle Arena</h1>
-    <p>Encounter 1 of 6 — Gym Trainer battle. This is a layout preview;
-    the battle engine arrives in Phase 3.</p>
+    <p>Encounter 1 of 6 — Gym Trainer battle. Layout preview; the battle
+    engine arrives in Phase 3.</p>
   `;
   el.appendChild(heading);
 
   el.appendChild(notice('Moves are disabled — no battle calculations run in the UI by design.', 'info'));
 
-  el.appendChild(renderField());
-  el.appendChild(renderLog());
-  el.appendChild(renderMoveControls());
+  el.appendChild(renderScene());
+  el.appendChild(renderMessageBox());
+  el.appendChild(renderControls());
 }
 
-function renderField() {
-  const field = document.createElement('div');
-  field.className = 'battle-field';
+/* ---------------- Battle scene: 2x2 field quadrants ---------------- */
 
-  field.appendChild(renderCombatant(MOCK_BATTLE.player, 'player'));
-  field.appendChild(renderCombatant(MOCK_BATTLE.opponent, 'opponent'));
-  return field;
+function renderScene() {
+  const scene = document.createElement('div');
+  scene.className = 'battle-scene panel';
+
+  // Quadrant 1: opponent info panel (top-left)
+  const oppInfo = document.createElement('div');
+  oppInfo.className = 'battle-quadrant battle-quadrant--info';
+  oppInfo.appendChild(renderInfoPanel(MOCK_BATTLE.opponent, 'opponent'));
+  scene.appendChild(oppInfo);
+
+  // Quadrant 2: opponent sprite (top-right)
+  const oppSprite = document.createElement('div');
+  oppSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--enemy';
+  oppSprite.appendChild(
+    pokemonSprite(dexIdFromName(MOCK_BATTLE.opponent.name), {
+      alt: MOCK_BATTLE.opponent.name,
+      className: 'battle-sprite',
+    }),
+  );
+  scene.appendChild(oppSprite);
+
+  // Quadrant 3: player sprite, back view (bottom-left)
+  const playerSprite = document.createElement('div');
+  playerSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--player';
+  playerSprite.appendChild(
+    pokemonSprite(dexIdFromName(MOCK_BATTLE.player.name), {
+      alt: MOCK_BATTLE.player.name,
+      back: true,
+      className: 'battle-sprite',
+    }),
+  );
+  scene.appendChild(playerSprite);
+
+  // Quadrant 4: player info panel (bottom-right)
+  const playerInfo = document.createElement('div');
+  playerInfo.className = 'battle-quadrant battle-quadrant--info';
+  playerInfo.appendChild(renderInfoPanel(MOCK_BATTLE.player, 'player'));
+  scene.appendChild(playerInfo);
+
+  return scene;
 }
 
-function renderCombatant(data, side) {
+/** Map a display name to its dex number for sprite lookup (mock data only). */
+function dexIdFromName(name) {
+  const map = { Charizard: 6, Onix: 95 };
+  return map[name] ?? 1;
+}
+
+function renderInfoPanel(data, side) {
   const panel = document.createElement('div');
-  panel.className = `panel battle-combatant battle-combatant--${side}`;
+  panel.className = `combatant-info combatant-info--${side}`;
 
-  const img = document.createElement('img');
-  img.className = 'battle-combatant__sprite';
-  img.src = data.sprite;
-  img.alt = data.name;
-  panel.appendChild(img);
+  const row = document.createElement('div');
+  row.className = 'combatant-info__head';
 
-  const title = document.createElement('h3');
-  title.textContent = side === 'opponent' ? `${data.trainer} — ${data.name}` : data.name;
-  panel.appendChild(title);
+  const name = document.createElement('strong');
+  name.textContent = side === 'opponent' ? `${data.trainer ?? ''} ${data.name}`.trim() : data.name;
+  row.appendChild(name);
 
+  const lvl = document.createElement('span');
+  lvl.className = 'data-mono';
+  lvl.textContent = `Lv.${data.level}`;
+  row.appendChild(lvl);
+
+  panel.appendChild(row);
   panel.appendChild(typeBadges(data.types));
-
-  const lvl = document.createElement('p');
-  lvl.className = 'data-mono muted';
-  lvl.style.fontSize = '0.8rem';
-  lvl.textContent = `Lv. ${data.level}`;
-  panel.appendChild(lvl);
-
   panel.appendChild(hpBar(data.hp, data.maxHp));
 
-  const hpText = document.createElement('p');
-  hpText.className = 'data-mono';
-  hpText.style.fontSize = '0.8rem';
+  const hpText = document.createElement('div');
+  hpText.className = 'combatant-info__hp data-mono';
   hpText.textContent = `${data.hp} / ${data.maxHp} HP`;
   panel.appendChild(hpText);
 
   return panel;
 }
 
-function renderLog() {
-  const log = document.createElement('div');
-  log.className = 'battle-log';
-  log.setAttribute('aria-live', 'polite');
+/* ---------------- Message box (original-games text box role) ---------------- */
+
+function renderMessageBox() {
+  const box = document.createElement('div');
+  box.className = 'battle-message panel';
+  box.setAttribute('aria-live', 'polite');
   for (const line of MOCK_BATTLE.log) {
     const p = document.createElement('p');
     p.style.margin = '0 0 0.25rem';
-    p.textContent = `> ${line}`;
-    log.appendChild(p);
+    p.textContent = `▶ ${line}`;
+    box.appendChild(p);
   }
-  return log;
+  return box;
 }
 
-function renderMoveControls() {
-  const wrap = document.createElement('div');
-  wrap.className = 'panel';
-  wrap.style.marginTop = '1rem';
+/* ---------------- Controls: 2x2 move grid + detail panel ---------------- */
 
-  const h2 = document.createElement('h2');
-  h2.textContent = 'Moves';
-  wrap.appendChild(h2);
+function renderControls() {
+  const wrap = document.createElement('div');
+  wrap.className = 'battle-controls';
 
   const grid = document.createElement('div');
-  grid.className = 'move-grid';
+  grid.className = 'move-grid-2x2';
 
-  for (const move of MOCK_BATTLE.player.moves) {
+  const detail = document.createElement('div');
+  detail.className = 'move-detail panel';
+
+  let buttons = [];
+
+  function selectMove(move) {
+    buttons.forEach((b) => b.classList.toggle('move-btn--selected', b.dataset.slug === move.slug));
+    renderMoveDetail(detail, move);
+  }
+
+  for (const mockMove of MOCK_BATTLE.player.moves) {
+    const real = findMove(slugify(mockMove.name));
     const btn = document.createElement('button');
     btn.className = 'btn move-btn';
+    btn.dataset.slug = realSlug(mockMove.name, real);
     btn.disabled = true;
-    btn.innerHTML = `
-      <span>${move.name}</span>
-      <span class="move-btn__meta">
-        <span>${move.type}</span>
-        <span>PP ${move.pp}/${move.maxPp}</span>
-      </span>
-    `;
+
+    const label = document.createElement('span');
+    label.className = 'move-btn__label';
+    label.textContent = mockMove.name;
+
+    const meta = document.createElement('span');
+    meta.className = 'move-btn__meta data-mono';
+    meta.innerHTML = `<span>${mockMove.type}</span><span>PP ${mockMove.pp}/${mockMove.maxPp}</span>`;
+
+    btn.append(label, meta);
+
+    // Detail panel previews on hover/focus even while disabled.
+    const preview = () => {
+      if (real) renderMoveDetail(detail, real, mockMove);
+    };
+    btn.addEventListener('mouseenter', preview);
+    btn.addEventListener('focus', preview);
+
     grid.appendChild(btn);
+    buttons.push(btn);
   }
+
   wrap.appendChild(grid);
+  wrap.appendChild(detail);
+
+  // Default: show the first move.
+  const first = MOCK_BATTLE.player.moves[0];
+  renderMoveDetail(detail, findMove(slugify(first.name)), first);
 
   const actions = document.createElement('div');
-  actions.className = 'form__actions';
-  actions.style.marginTop = '1rem';
+  actions.className = 'battle-actions';
 
   const switchBtn = document.createElement('button');
   switchBtn.className = 'btn';
@@ -123,18 +208,92 @@ function renderMoveControls() {
   switchBtn.disabled = true;
   actions.appendChild(switchBtn);
 
-  const itemBtn = document.createElement('button');
-  itemBtn.className = 'btn';
-  itemBtn.textContent = 'Bag (2 items)';
-  itemBtn.disabled = true;
-  actions.appendChild(itemBtn);
+  const bagBtn = document.createElement('button');
+  bagBtn.className = 'btn';
+  bagBtn.textContent = `Bag (${2} items)`;
+  bagBtn.disabled = true;
+  actions.appendChild(bagBtn);
 
-  const runBtn = document.createElement('button');
-  runBtn.className = 'btn btn--danger';
-  runBtn.textContent = 'Skip preview → Results';
-  runBtn.addEventListener('click', () => navigate(ROUTES.PROJECT_RESULTS));
-  actions.appendChild(runBtn);
+  const resultsBtn = document.createElement('button');
+  resultsBtn.className = 'btn btn--danger';
+  resultsBtn.textContent = 'Skip preview → Results';
+  resultsBtn.addEventListener('click', () => navigate(ROUTES.PROJECT_RESULTS));
+  actions.appendChild(resultsBtn);
 
   wrap.appendChild(actions);
   return wrap;
+}
+
+function slugify(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function realSlug(name, real) {
+  return real?.slug ?? slugify(name);
+}
+
+function renderMoveDetail(container, real, mockMove) {
+  container.innerHTML = '';
+
+  if (!real) {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = 'Move data pending (Phase 2 dataset covers all Gen III moves).';
+    container.appendChild(p);
+    return;
+  }
+
+  const title = document.createElement('h3');
+  title.textContent =
+    mockMove?.name ?? real.slug[0].toUpperCase() + real.slug.slice(1);
+  container.appendChild(title);
+
+  const badges = document.createElement('div');
+  badges.className = 'type-badges';
+  const typeLower = real.type.toLowerCase();
+  if (GEN3_TYPES.includes(typeLower)) {
+    const badge = document.createElement('span');
+    badge.className = 'type-badge';
+    badge.style.backgroundColor = `var(--type-${typeLower})`;
+    badge.textContent = real.type;
+    badges.appendChild(badge);
+  }
+  const cat = document.createElement('span');
+  cat.className = 'type-badge';
+  cat.style.backgroundColor = 'var(--color-panel-border)';
+  cat.textContent = real.category ?? 'Status';
+  badges.appendChild(cat);
+  container.appendChild(badges);
+
+  const stats = document.createElement('table');
+  stats.className = 'move-detail__stats data-mono';
+  const rows = [
+    ['PP', mockMove ? `${mockMove.pp}/${mockMove.maxPp}` : String(real.pp)],
+    ['Power', typeof real.basePower === 'number' && real.basePower > 0 ? String(real.basePower) : '—'],
+    ['Accuracy', real.accuracy === 'always' ? '✓' : typeof real.accuracy === 'number' ? `${real.accuracy}%` : '—'],
+    ['Priority', String(real.priority ?? 0)],
+  ];
+  for (const [label, value] of rows) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = label;
+    const td = document.createElement('td');
+    td.textContent = value;
+    tr.append(th, td);
+    stats.appendChild(tr);
+  }
+  container.appendChild(stats);
+
+  if (real.secondary) {
+    const note = document.createElement('p');
+    note.className = 'muted';
+    note.style.fontSize = '0.78rem';
+    const parts = [];
+    if (real.secondary.chance) parts.push(`${real.secondary.chance}% chance`);
+    if (real.secondary.status) parts.push(real.secondary.status);
+    if (real.secondary.boosts) parts.push('stat change');
+    note.textContent = parts.length ? `Secondary effect: ${parts.join(', ')} (implemented in Phase 3).` : '';
+    if (note.textContent) container.appendChild(note);
+  }
 }

@@ -194,46 +194,110 @@
 .hp-bar__fill--mid { background: var(--color-accent); }
 .hp-bar__fill--low { background: var(--color-danger); }
 
-/* ---------- Battle arena ---------- */
+/* ---------- Battle arena: classic 2x2 battle scene ---------- */
 
-.battle-field {
+.battle-scene {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
   gap: var(--space-4);
-  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  background:
+    linear-gradient(var(--color-bg-raised), var(--color-bg-raised)) padding-box,
+    var(--color-bg-raised);
+  margin-bottom: var(--space-3);
+  overflow: hidden;
 }
 
-.battle-combatant--opponent { text-align: right; }
+.battle-quadrant {
+  display: flex;
+  min-height: 150px;
+}
 
-.battle-combatant__sprite {
-  width: 128px;
-  height: 128px;
+/* Info panels stretch; sprites anchor to the field edges like the games. */
+.battle-quadrant--info { align-items: center; }
+
+.battle-quadrant--sprite { align-items: flex-end; }
+
+.battle-quadrant--enemy { justify-content: flex-end; }
+
+.battle-quadrant--player { justify-content: flex-start; }
+
+.battle-sprite {
+  width: 160px;
+  height: 160px;
   image-rendering: pixelated;
 }
 
-.battle-combatant--player .battle-combatant__sprite { float: right; }
+.combatant-info {
+  width: 100%;
+  max-width: 340px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
 
-.battle-log {
+.combatant-info__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.combatant-info__head strong { font-size: 1rem; }
+
+.combatant-info__hp {
+  font-size: 0.78rem;
+  text-align: right;
+  color: var(--color-text-muted);
+}
+
+/* Message box — plays the role of the original games' text box */
+.battle-message {
   background: var(--color-bg);
   border: 1px solid var(--color-panel-border);
   border-radius: var(--radius-sm);
   padding: var(--space-3);
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  max-height: 180px;
+  max-height: 140px;
   overflow-y: auto;
+  margin-bottom: var(--space-3);
 }
 
-.move-grid {
+/* Controls: 2x2 move grid + detail panel + action row */
+.battle-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.move-grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
   gap: var(--space-2);
-  margin-top: var(--space-3);
 }
 
 .move-btn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   text-align: left;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  min-height: 64px;
+}
+
+.move-btn__label { font-weight: 700; }
+
+.move-btn--selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
 }
 
 .move-btn__meta {
@@ -241,7 +305,37 @@
   justify-content: space-between;
   font-size: 0.75rem;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
+}
+
+.move-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.move-detail__stats {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.move-detail__stats th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  padding: 0.15rem 0;
+}
+
+.move-detail__stats td {
+  text-align: right;
+  padding: 0.15rem 0;
+}
+
+.battle-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 /* ---------- Notices ---------- */
@@ -312,8 +406,10 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 640px) {
-  .battle-field { grid-template-columns: 1fr; }
-  .battle-combatant--player .battle-combatant__sprite { float: none; }
+  .battle-scene { grid-template-columns: 1fr; }
+  .battle-quadrant--sprite { min-height: 120px; }
+  .battle-sprite { width: 120px; height: 120px; }
+  .battle-controls { grid-template-columns: 1fr; }
   .app-header__inner { gap: var(--space-2); }
   .app-header__session { margin-left: 0; width: 100%; }
 }
