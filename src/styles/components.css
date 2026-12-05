@@ -565,20 +565,26 @@
 @media (prefers-reduced-motion: no-preference) {
   .battle-quadrant--sprite { will-change: transform, filter; }
 
-  /* Attacker lunges toward the foe — a committed hop with wind-up and
-  settle, deliberately larger than idle motion so it reads clearly against
-  the looping BW gifs. */
-  .sprite-anim--lunge.sprite-anim--player { animation: pbl-lunge-right 0.55s ease-out; }
-  .sprite-anim--lunge.sprite-anim--opponent { animation: pbl-lunge-left 0.55s ease-out; }
+  /* Camera weight: hits and crits shake the WHOLE scene (applied by the
+  view via sceneCueClass), so impacts register beyond the sprite. */
+  .battle-scene.scene-anim--shake { animation: pbl-scene-shake 0.4s ease-in-out; }
+  .battle-scene.scene-anim--shake-hard { animation: pbl-scene-shake-hard 0.5s ease-in-out; }
 
-  /* Defender shakes on being hit; super-effective hits shake harder.
-  (No flash — PokeRogue-style: motion alone communicates the hit.) */
-  .sprite-anim--hit { animation: pbl-shake 0.45s ease-in-out; }
-  .sprite-anim--hit.sprite-anim--super { animation: pbl-shake-hard 0.55s ease-in-out; }
-  .sprite-anim--hit.sprite-anim--weak { animation: pbl-shake-soft 0.35s ease-in-out; }
+  /* Attacker lunges toward the foe — a heavy committed strike with
+  wind-up, an impact HOLD at full extension, and a weighted settle.
+  Deliberately far larger than idle motion so it reads against the
+  looping BW gifs. */
+  .sprite-anim--lunge.sprite-anim--player { animation: pbl-lunge-right 0.65s cubic-bezier(0.3, 0, 0.2, 1); }
+  .sprite-anim--lunge.sprite-anim--opponent { animation: pbl-lunge-left 0.65s cubic-bezier(0.3, 0, 0.2, 1); }
 
-  /* Critical hit: bright flash. */
-  .sprite-anim--crit { animation: pbl-crit-flash 0.45s ease-out; }
+  /* Defender rocks back on being hit; super-effective hits rock harder.
+  (No flash anywhere — motion alone communicates the hit.) */
+  .sprite-anim--hit { animation: pbl-shake 0.5s ease-in-out; }
+  .sprite-anim--hit.sprite-anim--super { animation: pbl-shake-hard 0.6s ease-in-out; }
+  .sprite-anim--hit.sprite-anim--weak { animation: pbl-shake-soft 0.4s ease-in-out; }
+
+  /* Critical hit: a violent rocking slam (motion only, no flash). */
+  .sprite-anim--crit { animation: pbl-crit-slam 0.55s ease-in-out; }
 
   /* Faint: fade + drop out of the scene. */
   .sprite-anim--faint { animation: pbl-faint 0.8s ease-in forwards; }
@@ -596,43 +602,67 @@
   /* Sturdy: held-ground jolt. */
   .sprite-anim--sturdy { animation: pbl-sturdy-jolt 0.35s ease-out; }
 
-  /* Lunge: brief wind-up away from the foe, then a long committed hop
-  toward it with slight overshoot and settle (~40px amplitude — unmistakable
-  beside idle GIF loops). */
+  /* Lunge: deep wind-up away from the foe, then a heavy strike that
+  HOLDS at full extension (~48px, scaled up, tilted) before a weighted
+  settle. The hold is what gives attacks weight. */
   @keyframes pbl-lunge-right {
-    15% { transform: translate(-10px, 0) scale(0.97); }
-    40% { transform: translate(38px, -12px) scale(1.09); }
-    60% { transform: translate(26px, -5px) scale(1.03); }
-    80% { transform: translate(8px, 0) scale(1.01); }
-    100% { transform: translate(0, 0) scale(1); }
+    14% { transform: translate(-14px, 2px) scale(0.94) rotate(-3deg); }
+    34% { transform: translate(44px, -14px) scale(1.14) rotate(6deg); }
+    46% { transform: translate(48px, -12px) scale(1.12) rotate(5deg); }
+    58% { transform: translate(46px, -13px) scale(1.13) rotate(6deg); }
+    78% { transform: translate(16px, -3px) scale(1.02) rotate(1deg); }
+    100% { transform: translate(0, 0) scale(1) rotate(0); }
   }
   @keyframes pbl-lunge-left {
-    15% { transform: translate(10px, 0) scale(0.97); }
-    40% { transform: translate(-38px, -12px) scale(1.09); }
-    60% { transform: translate(-26px, -5px) scale(1.03); }
-    80% { transform: translate(-8px, 0) scale(1.01); }
-    100% { transform: translate(0, 0) scale(1); }
+    14% { transform: translate(14px, 2px) scale(0.94) rotate(3deg); }
+    34% { transform: translate(-44px, -14px) scale(1.14) rotate(-6deg); }
+    46% { transform: translate(-48px, -12px) scale(1.12) rotate(-5deg); }
+    58% { transform: translate(-46px, -13px) scale(1.13) rotate(-6deg); }
+    78% { transform: translate(-16px, -3px) scale(1.02) rotate(-1deg); }
+    100% { transform: translate(0, 0) scale(1) rotate(0); }
   }
 
+  /* Sprite rock-back: heavier amplitude + slight rotation than a plain
+  shake, so a hit reads as impact rather than vibration. */
   @keyframes pbl-shake {
-    20%, 60% { transform: translateX(-6px); }
-    40%, 80% { transform: translateX(6px); }
-    100% { transform: translateX(0); }
+    18%, 58% { transform: translateX(-9px) rotate(-2deg); }
+    38%, 78% { transform: translateX(9px) rotate(2deg); }
+    100% { transform: translateX(0) rotate(0); }
   }
   @keyframes pbl-shake-hard {
-    15%, 55% { transform: translate(-9px, 2px); }
-    35%, 75% { transform: translate(9px, -2px); }
-    100% { transform: translate(0, 0); }
+    12%, 52% { transform: translate(-14px, 3px) rotate(-3.5deg); }
+    32%, 72% { transform: translate(14px, -3px) rotate(3.5deg); }
+    100% { transform: translate(0, 0) rotate(0); }
   }
   @keyframes pbl-shake-soft {
-    30%, 70% { transform: translateX(-3px); }
-    50% { transform: translateX(3px); }
+    30%, 70% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
     100% { transform: translateX(0); }
   }
-  @keyframes pbl-crit-flash {
-    0% { filter: brightness(1) drop-shadow(0 6px 4px rgb(0 0 0 / 0.45)); }
-    35% { filter: brightness(2.4) saturate(0.4) drop-shadow(0 0 14px rgb(255 255 220 / 0.9)); }
-    100% { filter: brightness(1) drop-shadow(0 6px 4px rgb(0 0 0 / 0.45)); }
+  /* Critical: violent slam — bigger travel and rotation than any hit. */
+  @keyframes pbl-crit-slam {
+    12% { transform: translate(-16px, 5px) rotate(-5deg) scale(1.03); }
+    30% { transform: translate(16px, -6px) rotate(5deg) scale(1.06); }
+    48% { transform: translate(-13px, 4px) rotate(-4deg) scale(1.02); }
+    66% { transform: translate(10px, -3px) rotate(3deg); }
+    100% { transform: translate(0, 0) scale(1) rotate(0); }
+  }
+
+  /* Camera (whole-scene) shake — the weight comes from the ENTIRE field
+  moving, not just the struck sprite. */
+  @keyframes pbl-scene-shake {
+    20% { transform: translate(-5px, 2px); }
+    40% { transform: translate(5px, -2px); }
+    60% { transform: translate(-3px, 1px); }
+    80% { transform: translate(2px, -1px); }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes pbl-scene-shake-hard {
+    12% { transform: translate(-9px, 5px) rotate(-0.5deg); }
+    30% { transform: translate(9px, -5px) rotate(0.5deg); }
+    50% { transform: translate(-7px, 4px) rotate(-0.3deg); }
+    70% { transform: translate(5px, -3px) rotate(0.3deg); }
+    100% { transform: translate(0, 0) rotate(0); }
   }
   @keyframes pbl-faint {
     to { opacity: 0; transform: translateY(18px); }

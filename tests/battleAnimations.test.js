@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { eventToCue, cueClass, prefersReducedMotion } from '../src/ui/battleAnimations.js';
+import { eventToCue, cueClass, sceneCueClass, prefersReducedMotion } from '../src/ui/battleAnimations.js';
 import { registerAllGyms } from '../src/data/gyms/index.js';
 import { startChallenge, resetChallenge } from '../src/state/challenge.js';
 import { createBattleController } from '../src/ui/battleController.js';
@@ -65,6 +65,26 @@ describe('cueClass', () => {
       .toBe('sprite-anim sprite-anim--hit sprite-anim--super');
     expect(cueClass({ kind: 'crit', side: 'player' }))
       .toBe('sprite-anim sprite-anim--crit');
+  });
+});
+
+describe('sceneCueClass (camera shake)', () => {
+  it('shakes the scene on hits, harder when super-effective', () => {
+    expect(sceneCueClass({ kind: 'hit', side: 'player', strength: 'normal' }))
+      .toBe('scene-anim--shake');
+    expect(sceneCueClass({ kind: 'hit', side: 'player', strength: 'super' }))
+      .toBe('scene-anim--shake-hard');
+  });
+
+  it('shakes the scene hard on crits and on Sturdy holds', () => {
+    expect(sceneCueClass({ kind: 'crit', side: 'opponent' })).toBe('scene-anim--shake-hard');
+    expect(sceneCueClass({ kind: 'sturdy', side: 'player' })).toBe('scene-anim--shake');
+  });
+
+  it('does not shake the scene for non-impact cues', () => {
+    expect(sceneCueClass({ kind: 'lunge', side: 'player' })).toBeNull();
+    expect(sceneCueClass({ kind: 'heal', side: 'player' })).toBeNull();
+    expect(sceneCueClass({ kind: 'faint', side: 'player' })).toBeNull();
   });
 });
 

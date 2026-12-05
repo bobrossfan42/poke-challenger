@@ -28,7 +28,7 @@ import { itemDisplay } from '../../data/items.js';
 import { getMove } from '../../engine/moveCatalog.js';
 import { getChallenge, resetChallenge } from '../../state/challenge.js';
 import { createBattleController } from '../battleController.js';
-import { cueClass, prefersReducedMotion } from '../battleAnimations.js';
+import { cueClass, prefersReducedMotion, sceneCueClass } from '../battleAnimations.js';
 import { navigate, ROUTES } from '../router.js';
 
 const STATUS_LABELS = { psn: 'PSN', brn: 'BRN', par: 'PAR', slp: 'SLP', frz: 'FRZ' };
@@ -260,6 +260,13 @@ function playCues(scene, s) {
     if (!quadrant) return;
     // Stagger so multi-event turns read as a sequence, not a mess.
     window.setTimeout(() => {
+      // Camera weight: hits/crits also shake the whole scene.
+      const sceneCls = sceneCueClass(cue);
+      if (sceneCls) {
+        scene.classList.add(sceneCls);
+        window.setTimeout(() => scene.classList.remove(sceneCls), 900);
+      }
+
       const cls = cueClass(cue);
       quadrant.classList.add(...cls.split(' '));
       // Cleanup by timer, not animationend: a cue can carry several

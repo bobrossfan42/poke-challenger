@@ -63,3 +63,17 @@ export function cueClass(cue) {
   if (cue.kind === 'hit' && cue.strength) return `${base} sprite-anim--${cue.strength}`;
   return base;
 }
+
+/**
+ * Scene-level ("camera") class for a cue — applied to the whole battle
+ * scene so hits carry weight beyond the sprite itself. Returns null for
+ * cues that don't shake the camera.
+ */
+export function sceneCueClass(cue) {
+  if (cue.kind === 'hit') {
+    return cue.strength === 'super' ? 'scene-anim--shake-hard' : 'scene-anim--shake';
+  }
+  if (cue.kind === 'crit') return 'scene-anim--shake-hard';
+  if (cue.kind === 'sturdy') return 'scene-anim--shake';
+  return null;
+}
