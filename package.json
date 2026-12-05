@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "data:pokedex": "node scripts/fetch-pokedex.mjs",
+    "data:sprites": "node scripts/fetch-sprites.mjs",
+    "data:gen3-moves": "node scripts/fetch-gen3-moves.mjs"
   },
   "devDependencies": {
     "vite": "^8.4.0",

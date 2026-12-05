@@ -1,0 +1,5421 @@
+[
+  {
+    "id": 1,
+    "name": "bulbasaur",
+    "displayName": "Bulbasaur",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 49,
+      "defense": 49,
+      "specialAttack": 65,
+      "specialDefense": 65,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "overgrow",
+        "hidden": false
+      },
+      {
+        "name": "chlorophyll",
+        "hidden": true
+      }
+    ],
+    "description": "There is a plant seed on its back right from the day this POKéMON is born. The seed slowly grows larger.",
+    "genus": "Seed Pokémon",
+    "heightDm": 7,
+    "weightHg": 69,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 2,
+    "name": "ivysaur",
+    "displayName": "Ivysaur",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 62,
+      "defense": 63,
+      "specialAttack": 80,
+      "specialDefense": 80,
+      "speed": 60
+    },
+    "abilities": [
+      {
+        "name": "overgrow",
+        "hidden": false
+      },
+      {
+        "name": "chlorophyll",
+        "hidden": true
+      }
+    ],
+    "description": "There is a plant bulb on its back. When it absorbs nutrients, the bulb is said to blossom into a large flower.",
+    "genus": "Seed Pokémon",
+    "heightDm": 10,
+    "weightHg": 130,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 3,
+    "name": "venusaur",
+    "displayName": "Venusaur",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 82,
+      "defense": 83,
+      "specialAttack": 100,
+      "specialDefense": 100,
+      "speed": 80
+    },
+    "abilities": [
+      {
+        "name": "overgrow",
+        "hidden": false
+      },
+      {
+        "name": "chlorophyll",
+        "hidden": true
+      }
+    ],
+    "description": "A bewitching aroma wafts from its flower. The fragrance becalms those engaged in a battle.",
+    "genus": "Seed Pokémon",
+    "heightDm": 20,
+    "weightHg": 1000,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 4,
+    "name": "charmander",
+    "displayName": "Charmander",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 39,
+      "attack": 52,
+      "defense": 43,
+      "specialAttack": 60,
+      "specialDefense": 50,
+      "speed": 65
+    },
+    "abilities": [
+      {
+        "name": "blaze",
+        "hidden": false
+      },
+      {
+        "name": "solar-power",
+        "hidden": true
+      }
+    ],
+    "description": "From the time it is born, a flame burns at the tip of its tail. Its life would end if the flame were to go out.",
+    "genus": "Lizard Pokémon",
+    "heightDm": 6,
+    "weightHg": 85,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 5,
+    "name": "charmeleon",
+    "displayName": "Charmeleon",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 58,
+      "attack": 64,
+      "defense": 58,
+      "specialAttack": 80,
+      "specialDefense": 65,
+      "speed": 80
+    },
+    "abilities": [
+      {
+        "name": "blaze",
+        "hidden": false
+      },
+      {
+        "name": "solar-power",
+        "hidden": true
+      }
+    ],
+    "description": "It lashes about with its tail to knock down its foe. It then tears up the fallen opponent with sharp claws.",
+    "genus": "Flame Pokémon",
+    "heightDm": 11,
+    "weightHg": 190,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 6,
+    "name": "charizard",
+    "displayName": "Charizard",
+    "generation": 1,
+    "types": [
+      "fire",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 78,
+      "attack": 84,
+      "defense": 78,
+      "specialAttack": 109,
+      "specialDefense": 85,
+      "speed": 100
+    },
+    "abilities": [
+      {
+        "name": "blaze",
+        "hidden": false
+      },
+      {
+        "name": "solar-power",
+        "hidden": true
+      }
+    ],
+    "description": "Its wings can carry this POKéMON close to an altitude of 4,600 feet. It blows out fire at very high temperatures.",
+    "genus": "Flame Pokémon",
+    "heightDm": 17,
+    "weightHg": 905,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 7,
+    "name": "squirtle",
+    "displayName": "Squirtle",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 44,
+      "attack": 48,
+      "defense": 65,
+      "specialAttack": 50,
+      "specialDefense": 64,
+      "speed": 43
+    },
+    "abilities": [
+      {
+        "name": "torrent",
+        "hidden": false
+      },
+      {
+        "name": "rain-dish",
+        "hidden": true
+      }
+    ],
+    "description": "When it retracts its long neck into its shell, it squirts out water with vigorous force.",
+    "genus": "Tiny Turtle Pokémon",
+    "heightDm": 5,
+    "weightHg": 90,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 8,
+    "name": "wartortle",
+    "displayName": "Wartortle",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 59,
+      "attack": 63,
+      "defense": 80,
+      "specialAttack": 65,
+      "specialDefense": 80,
+      "speed": 58
+    },
+    "abilities": [
+      {
+        "name": "torrent",
+        "hidden": false
+      },
+      {
+        "name": "rain-dish",
+        "hidden": true
+      }
+    ],
+    "description": "This POKéMON is very popular as a pet. Its fur-covered tail is a symbol of its longevity.",
+    "genus": "Turtle Pokémon",
+    "heightDm": 10,
+    "weightHg": 225,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 9,
+    "name": "blastoise",
+    "displayName": "Blastoise",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 79,
+      "attack": 83,
+      "defense": 100,
+      "specialAttack": 85,
+      "specialDefense": 105,
+      "speed": 78
+    },
+    "abilities": [
+      {
+        "name": "torrent",
+        "hidden": false
+      },
+      {
+        "name": "rain-dish",
+        "hidden": true
+      }
+    ],
+    "description": "It crushes its foe under its heavy body to cause fainting. In a pinch, it will withdraw inside its shell.",
+    "genus": "Shellfish Pokémon",
+    "heightDm": 16,
+    "weightHg": 855,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 10,
+    "name": "caterpie",
+    "displayName": "Caterpie",
+    "generation": 1,
+    "types": [
+      "bug"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 30,
+      "defense": 35,
+      "specialAttack": 20,
+      "specialDefense": 20,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "shield-dust",
+        "hidden": false
+      },
+      {
+        "name": "run-away",
+        "hidden": true
+      }
+    ],
+    "description": "It is covered with a green skin. When it grows, it sheds the skin, covers itself with silk, and becomes a cocoon.",
+    "genus": "Worm Pokémon",
+    "heightDm": 3,
+    "weightHg": 29,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 11,
+    "name": "metapod",
+    "displayName": "Metapod",
+    "generation": 1,
+    "types": [
+      "bug"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 20,
+      "defense": 55,
+      "specialAttack": 25,
+      "specialDefense": 25,
+      "speed": 30
+    },
+    "abilities": [
+      {
+        "name": "shed-skin",
+        "hidden": false
+      }
+    ],
+    "description": "Even though it is encased in a sturdy shell, the body inside is tender. It can’t withstand a harsh attack.",
+    "genus": "Cocoon Pokémon",
+    "heightDm": 7,
+    "weightHg": 99,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 12,
+    "name": "butterfree",
+    "displayName": "Butterfree",
+    "generation": 1,
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 45,
+      "defense": 50,
+      "specialAttack": 90,
+      "specialDefense": 80,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "compound-eyes",
+        "hidden": false
+      },
+      {
+        "name": "tinted-lens",
+        "hidden": true
+      }
+    ],
+    "description": "The wings are protected by rain-repellent dust. As a result, this POKéMON can fly about even in rain.",
+    "genus": "Butterfly Pokémon",
+    "heightDm": 11,
+    "weightHg": 320,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 13,
+    "name": "weedle",
+    "displayName": "Weedle",
+    "generation": 1,
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 35,
+      "defense": 30,
+      "specialAttack": 20,
+      "specialDefense": 20,
+      "speed": 50
+    },
+    "abilities": [
+      {
+        "name": "shield-dust",
+        "hidden": false
+      },
+      {
+        "name": "run-away",
+        "hidden": true
+      }
+    ],
+    "description": "Often found in forests and grasslands. It has a sharp, toxic barb of around two inches on top of its head.",
+    "genus": "Hairy Bug Pokémon",
+    "heightDm": 3,
+    "weightHg": 32,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 14,
+    "name": "kakuna",
+    "displayName": "Kakuna",
+    "generation": 1,
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 25,
+      "defense": 50,
+      "specialAttack": 25,
+      "specialDefense": 25,
+      "speed": 35
+    },
+    "abilities": [
+      {
+        "name": "shed-skin",
+        "hidden": false
+      }
+    ],
+    "description": "This POKéMON is in a temporary stage while making its body. It is almost completely unable to move on its own.",
+    "genus": "Cocoon Pokémon",
+    "heightDm": 6,
+    "weightHg": 100,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 15,
+    "name": "beedrill",
+    "displayName": "Beedrill",
+    "generation": 1,
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 40,
+      "specialAttack": 45,
+      "specialDefense": 80,
+      "speed": 75
+    },
+    "abilities": [
+      {
+        "name": "swarm",
+        "hidden": false
+      },
+      {
+        "name": "sniper",
+        "hidden": true
+      }
+    ],
+    "description": "May appear in a swarm. Flies at violent speeds, all the while stabbing with the toxic stinger on its rear.",
+    "genus": "Poison Bee Pokémon",
+    "heightDm": 10,
+    "weightHg": 295,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 16,
+    "name": "pidgey",
+    "displayName": "Pidgey",
+    "generation": 1,
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 40,
+      "specialAttack": 35,
+      "specialDefense": 35,
+      "speed": 56
+    },
+    "abilities": [
+      {
+        "name": "keen-eye",
+        "hidden": false
+      },
+      {
+        "name": "tangled-feet",
+        "hidden": false
+      },
+      {
+        "name": "big-pecks",
+        "hidden": true
+      }
+    ],
+    "description": "Does not like to fight. It hides in tall grass and so on, foraging for food such as small bugs.",
+    "genus": "Tiny Bird Pokémon",
+    "heightDm": 3,
+    "weightHg": 18,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 17,
+    "name": "pidgeotto",
+    "displayName": "Pidgeotto",
+    "generation": 1,
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 63,
+      "attack": 60,
+      "defense": 55,
+      "specialAttack": 50,
+      "specialDefense": 50,
+      "speed": 71
+    },
+    "abilities": [
+      {
+        "name": "keen-eye",
+        "hidden": false
+      },
+      {
+        "name": "tangled-feet",
+        "hidden": false
+      },
+      {
+        "name": "big-pecks",
+        "hidden": true
+      }
+    ],
+    "description": "The claws on its feet are well developed. It can carry prey such as an EXEGGCUTE to its nest over 60 miles away.",
+    "genus": "Bird Pokémon",
+    "heightDm": 11,
+    "weightHg": 300,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 18,
+    "name": "pidgeot",
+    "displayName": "Pidgeot",
+    "generation": 1,
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 83,
+      "attack": 80,
+      "defense": 75,
+      "specialAttack": 70,
+      "specialDefense": 70,
+      "speed": 101
+    },
+    "abilities": [
+      {
+        "name": "keen-eye",
+        "hidden": false
+      },
+      {
+        "name": "tangled-feet",
+        "hidden": false
+      },
+      {
+        "name": "big-pecks",
+        "hidden": true
+      }
+    ],
+    "description": "It spreads its gorgeous wings widely to intimidate enemies. It races through the skies at Mach-2 speed.",
+    "genus": "Bird Pokémon",
+    "heightDm": 15,
+    "weightHg": 395,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 19,
+    "name": "rattata",
+    "displayName": "Rattata",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 56,
+      "defense": 35,
+      "specialAttack": 25,
+      "specialDefense": 35,
+      "speed": 72
+    },
+    "abilities": [
+      {
+        "name": "run-away",
+        "hidden": false
+      },
+      {
+        "name": "guts",
+        "hidden": false
+      },
+      {
+        "name": "hustle",
+        "hidden": true
+      }
+    ],
+    "description": "Its fangs are long and very sharp. They grow continuously, so it gnaws on hard things to whittle them down.",
+    "genus": "Mouse Pokémon",
+    "heightDm": 3,
+    "weightHg": 35,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 20,
+    "name": "raticate",
+    "displayName": "Raticate",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 81,
+      "defense": 60,
+      "specialAttack": 50,
+      "specialDefense": 70,
+      "speed": 97
+    },
+    "abilities": [
+      {
+        "name": "run-away",
+        "hidden": false
+      },
+      {
+        "name": "guts",
+        "hidden": false
+      },
+      {
+        "name": "hustle",
+        "hidden": true
+      }
+    ],
+    "description": "Its rear feet have three toes each. They are webbed, enabling it to swim across rivers.",
+    "genus": "Mouse Pokémon",
+    "heightDm": 7,
+    "weightHg": 185,
+    "captureRate": 127,
+    "battleReady": false
+  },
+  {
+    "id": 21,
+    "name": "spearow",
+    "displayName": "Spearow",
+    "generation": 1,
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 60,
+      "defense": 30,
+      "specialAttack": 31,
+      "specialDefense": 31,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "keen-eye",
+        "hidden": false
+      },
+      {
+        "name": "sniper",
+        "hidden": true
+      }
+    ],
+    "description": "It busily flits around here and there. Even if it is frail, it can be a tough foe that uses MIRROR MOVE.",
+    "genus": "Tiny Bird Pokémon",
+    "heightDm": 3,
+    "weightHg": 20,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 22,
+    "name": "fearow",
+    "displayName": "Fearow",
+    "generation": 1,
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 65,
+      "specialAttack": 61,
+      "specialDefense": 61,
+      "speed": 100
+    },
+    "abilities": [
+      {
+        "name": "keen-eye",
+        "hidden": false
+      },
+      {
+        "name": "sniper",
+        "hidden": true
+      }
+    ],
+    "description": "Its huge and magnificent wings can keep it aloft in the sky. It can remain flying a whole day without landing.",
+    "genus": "Beak Pokémon",
+    "heightDm": 12,
+    "weightHg": 380,
+    "captureRate": 90,
+    "battleReady": false
+  },
+  {
+    "id": 23,
+    "name": "ekans",
+    "displayName": "Ekans",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 60,
+      "defense": 44,
+      "specialAttack": 40,
+      "specialDefense": 54,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "intimidate",
+        "hidden": false
+      },
+      {
+        "name": "shed-skin",
+        "hidden": false
+      },
+      {
+        "name": "unnerve",
+        "hidden": true
+      }
+    ],
+    "description": "A very common sight in grassland, etc. It flicks its tongue in and out to sense danger in its surroundings.",
+    "genus": "Snake Pokémon",
+    "heightDm": 20,
+    "weightHg": 69,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 24,
+    "name": "arbok",
+    "displayName": "Arbok",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 95,
+      "defense": 69,
+      "specialAttack": 65,
+      "specialDefense": 79,
+      "speed": 80
+    },
+    "abilities": [
+      {
+        "name": "intimidate",
+        "hidden": false
+      },
+      {
+        "name": "shed-skin",
+        "hidden": false
+      },
+      {
+        "name": "unnerve",
+        "hidden": true
+      }
+    ],
+    "description": "The pattern on its belly appears to be a frightening face. Weak foes will flee just at the sight of the pattern.",
+    "genus": "Cobra Pokémon",
+    "heightDm": 35,
+    "weightHg": 650,
+    "captureRate": 90,
+    "battleReady": false
+  },
+  {
+    "id": 25,
+    "name": "pikachu",
+    "displayName": "Pikachu",
+    "generation": 1,
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 55,
+      "defense": 40,
+      "specialAttack": 50,
+      "specialDefense": 50,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "static",
+        "hidden": false
+      },
+      {
+        "name": "lightning-rod",
+        "hidden": true
+      }
+    ],
+    "description": "It has small electric sacs on both its cheeks. If threatened, it looses electric charges from the sacs.",
+    "genus": "Mouse Pokémon",
+    "heightDm": 4,
+    "weightHg": 60,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 26,
+    "name": "raichu",
+    "displayName": "Raichu",
+    "generation": 1,
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 90,
+      "defense": 55,
+      "specialAttack": 90,
+      "specialDefense": 80,
+      "speed": 110
+    },
+    "abilities": [
+      {
+        "name": "static",
+        "hidden": false
+      },
+      {
+        "name": "lightning-rod",
+        "hidden": true
+      }
+    ],
+    "description": "Its electric charges can reach even 100,000 volts. Careless contact can cause even an Indian elephant to faint.",
+    "genus": "Mouse Pokémon",
+    "heightDm": 8,
+    "weightHg": 300,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 27,
+    "name": "sandshrew",
+    "displayName": "Sandshrew",
+    "generation": 1,
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 75,
+      "defense": 85,
+      "specialAttack": 20,
+      "specialDefense": 30,
+      "speed": 40
+    },
+    "abilities": [
+      {
+        "name": "sand-veil",
+        "hidden": false
+      },
+      {
+        "name": "sand-rush",
+        "hidden": true
+      }
+    ],
+    "description": "It burrows and lives underground. If threatened, it curls itself up into a ball for protection.",
+    "genus": "Mouse Pokémon",
+    "heightDm": 6,
+    "weightHg": 120,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 28,
+    "name": "sandslash",
+    "displayName": "Sandslash",
+    "generation": 1,
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "attack": 100,
+      "defense": 110,
+      "specialAttack": 45,
+      "specialDefense": 55,
+      "speed": 65
+    },
+    "abilities": [
+      {
+        "name": "sand-veil",
+        "hidden": false
+      },
+      {
+        "name": "sand-rush",
+        "hidden": true
+      }
+    ],
+    "description": "It is adept at attacking with the spines on its back and its sharp claws while quickly scurrying about.",
+    "genus": "Mouse Pokémon",
+    "heightDm": 10,
+    "weightHg": 295,
+    "captureRate": 90,
+    "battleReady": false
+  },
+  {
+    "id": 29,
+    "name": "nidoran-f",
+    "displayName": "Nidoran♀",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 47,
+      "defense": 52,
+      "specialAttack": 40,
+      "specialDefense": 40,
+      "speed": 41
+    },
+    "abilities": [
+      {
+        "name": "poison-point",
+        "hidden": false
+      },
+      {
+        "name": "rivalry",
+        "hidden": false
+      },
+      {
+        "name": "hustle",
+        "hidden": true
+      }
+    ],
+    "description": "Though small, it must be treated with caution because of its powerfully toxic barbs. The female has smaller horns.",
+    "genus": "Poison Pin Pokémon",
+    "heightDm": 4,
+    "weightHg": 70,
+    "captureRate": 235,
+    "battleReady": false
+  },
+  {
+    "id": 30,
+    "name": "nidorina",
+    "displayName": "Nidorina",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 62,
+      "defense": 67,
+      "specialAttack": 55,
+      "specialDefense": 55,
+      "speed": 56
+    },
+    "abilities": [
+      {
+        "name": "poison-point",
+        "hidden": false
+      },
+      {
+        "name": "rivalry",
+        "hidden": false
+      },
+      {
+        "name": "hustle",
+        "hidden": true
+      }
+    ],
+    "description": "The female has a gentle temperament. It emits ultrasonic cries that have the power to befuddle foes.",
+    "genus": "Poison Pin Pokémon",
+    "heightDm": 8,
+    "weightHg": 200,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 31,
+    "name": "nidoqueen",
+    "displayName": "Nidoqueen",
+    "generation": 1,
+    "types": [
+      "poison",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 92,
+      "defense": 87,
+      "specialAttack": 75,
+      "specialDefense": 85,
+      "speed": 76
+    },
+    "abilities": [
+      {
+        "name": "poison-point",
+        "hidden": false
+      },
+      {
+        "name": "rivalry",
+        "hidden": false
+      },
+      {
+        "name": "sheer-force",
+        "hidden": true
+      }
+    ],
+    "description": "The body is covered by stiff, needle- like scales. If it becomes excited, the needles bristle outwards.",
+    "genus": "Drill Pokémon",
+    "heightDm": 13,
+    "weightHg": 600,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 32,
+    "name": "nidoran-m",
+    "displayName": "Nidoran♂",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 46,
+      "attack": 57,
+      "defense": 40,
+      "specialAttack": 40,
+      "specialDefense": 40,
+      "speed": 50
+    },
+    "abilities": [
+      {
+        "name": "poison-point",
+        "hidden": false
+      },
+      {
+        "name": "rivalry",
+        "hidden": false
+      },
+      {
+        "name": "hustle",
+        "hidden": true
+      }
+    ],
+    "description": "Its large ears are flapped like wings when it is listening to distant sounds. It extends toxic barbs when angered.",
+    "genus": "Poison Pin Pokémon",
+    "heightDm": 5,
+    "weightHg": 90,
+    "captureRate": 235,
+    "battleReady": false
+  },
+  {
+    "id": 33,
+    "name": "nidorino",
+    "displayName": "Nidorino",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 61,
+      "attack": 72,
+      "defense": 57,
+      "specialAttack": 55,
+      "specialDefense": 55,
+      "speed": 65
+    },
+    "abilities": [
+      {
+        "name": "poison-point",
+        "hidden": false
+      },
+      {
+        "name": "rivalry",
+        "hidden": false
+      },
+      {
+        "name": "hustle",
+        "hidden": true
+      }
+    ],
+    "description": "It is easily angered. By swinging its well- developed horn wildly, it can even punch through diamond.",
+    "genus": "Poison Pin Pokémon",
+    "heightDm": 9,
+    "weightHg": 195,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 34,
+    "name": "nidoking",
+    "displayName": "Nidoking",
+    "generation": 1,
+    "types": [
+      "poison",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 81,
+      "attack": 102,
+      "defense": 77,
+      "specialAttack": 85,
+      "specialDefense": 75,
+      "speed": 85
+    },
+    "abilities": [
+      {
+        "name": "poison-point",
+        "hidden": false
+      },
+      {
+        "name": "rivalry",
+        "hidden": false
+      },
+      {
+        "name": "sheer-force",
+        "hidden": true
+      }
+    ],
+    "description": "It is recognized by its rock-hard hide and its extended horn. Be careful with the horn as it contains venom.",
+    "genus": "Drill Pokémon",
+    "heightDm": 14,
+    "weightHg": 620,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 35,
+    "name": "clefairy",
+    "displayName": "Clefairy",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 45,
+      "defense": 48,
+      "specialAttack": 60,
+      "specialDefense": 65,
+      "speed": 35
+    },
+    "abilities": [
+      {
+        "name": "cute-charm",
+        "hidden": false
+      },
+      {
+        "name": "magic-guard",
+        "hidden": false
+      },
+      {
+        "name": "friend-guard",
+        "hidden": true
+      }
+    ],
+    "description": "Its adorable appearance makes it popular as a pet. However, it is rare and difficult to find.",
+    "genus": "Fairy Pokémon",
+    "heightDm": 6,
+    "weightHg": 75,
+    "captureRate": 150,
+    "battleReady": false
+  },
+  {
+    "id": 36,
+    "name": "clefable",
+    "displayName": "Clefable",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "attack": 70,
+      "defense": 73,
+      "specialAttack": 95,
+      "specialDefense": 90,
+      "speed": 60
+    },
+    "abilities": [
+      {
+        "name": "cute-charm",
+        "hidden": false
+      },
+      {
+        "name": "magic-guard",
+        "hidden": false
+      },
+      {
+        "name": "unaware",
+        "hidden": true
+      }
+    ],
+    "description": "It has an acute sense of hearing. It can easily hear a pin being dropped nearly 1,100 yards away.",
+    "genus": "Fairy Pokémon",
+    "heightDm": 13,
+    "weightHg": 400,
+    "captureRate": 25,
+    "battleReady": false
+  },
+  {
+    "id": 37,
+    "name": "vulpix",
+    "displayName": "Vulpix",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 38,
+      "attack": 41,
+      "defense": 40,
+      "specialAttack": 50,
+      "specialDefense": 65,
+      "speed": 65
+    },
+    "abilities": [
+      {
+        "name": "flash-fire",
+        "hidden": false
+      },
+      {
+        "name": "drought",
+        "hidden": true
+      }
+    ],
+    "description": "While young, it has six gorgeous tails. When it grows, several new tails are sprouted.",
+    "genus": "Fox Pokémon",
+    "heightDm": 6,
+    "weightHg": 99,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 38,
+    "name": "ninetales",
+    "displayName": "Ninetales",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 73,
+      "attack": 76,
+      "defense": 75,
+      "specialAttack": 81,
+      "specialDefense": 100,
+      "speed": 100
+    },
+    "abilities": [
+      {
+        "name": "flash-fire",
+        "hidden": false
+      },
+      {
+        "name": "drought",
+        "hidden": true
+      }
+    ],
+    "description": "It has nine long tails and fur that gleams gold. It is said to live for 1,000 years.",
+    "genus": "Fox Pokémon",
+    "heightDm": 11,
+    "weightHg": 199,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 39,
+    "name": "jigglypuff",
+    "displayName": "Jigglypuff",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 115,
+      "attack": 45,
+      "defense": 20,
+      "specialAttack": 45,
+      "specialDefense": 25,
+      "speed": 20
+    },
+    "abilities": [
+      {
+        "name": "cute-charm",
+        "hidden": false
+      },
+      {
+        "name": "competitive",
+        "hidden": false
+      },
+      {
+        "name": "friend-guard",
+        "hidden": true
+      }
+    ],
+    "description": "It captivates foes with its huge, round eyes, then lulls them to sleep by singing a soothing melody.",
+    "genus": "Balloon Pokémon",
+    "heightDm": 5,
+    "weightHg": 55,
+    "captureRate": 170,
+    "battleReady": false
+  },
+  {
+    "id": 40,
+    "name": "wigglytuff",
+    "displayName": "Wigglytuff",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 140,
+      "attack": 70,
+      "defense": 45,
+      "specialAttack": 85,
+      "specialDefense": 50,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "cute-charm",
+        "hidden": false
+      },
+      {
+        "name": "competitive",
+        "hidden": false
+      },
+      {
+        "name": "frisk",
+        "hidden": true
+      }
+    ],
+    "description": "Its fur is extremely fine, dense, and supple. The exquisitely pleasant fur conveys an image of luxury.",
+    "genus": "Balloon Pokémon",
+    "heightDm": 10,
+    "weightHg": 120,
+    "captureRate": 50,
+    "battleReady": false
+  },
+  {
+    "id": 41,
+    "name": "zubat",
+    "displayName": "Zubat",
+    "generation": 1,
+    "types": [
+      "poison",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 35,
+      "specialAttack": 30,
+      "specialDefense": 40,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "inner-focus",
+        "hidden": false
+      },
+      {
+        "name": "infiltrator",
+        "hidden": true
+      }
+    ],
+    "description": "It has no eyes. Instead, it relies on its ultrasonic cries for echo location to flit about in darkness.",
+    "genus": "Bat Pokémon",
+    "heightDm": 8,
+    "weightHg": 75,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 42,
+    "name": "golbat",
+    "displayName": "Golbat",
+    "generation": 1,
+    "types": [
+      "poison",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "attack": 80,
+      "defense": 70,
+      "specialAttack": 65,
+      "specialDefense": 75,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "inner-focus",
+        "hidden": false
+      },
+      {
+        "name": "infiltrator",
+        "hidden": true
+      }
+    ],
+    "description": "It clamps down on its prey with needle- sharp fangs and drains over 10 ounces of blood in one gulp.",
+    "genus": "Bat Pokémon",
+    "heightDm": 16,
+    "weightHg": 550,
+    "captureRate": 90,
+    "battleReady": false
+  },
+  {
+    "id": 43,
+    "name": "oddish",
+    "displayName": "Oddish",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 50,
+      "defense": 55,
+      "specialAttack": 75,
+      "specialDefense": 65,
+      "speed": 30
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "run-away",
+        "hidden": true
+      }
+    ],
+    "description": "Its scientific name is “Oddium Wanderus.” At night, it is said to walk nearly 1,000 feet on its two roots.",
+    "genus": "Weed Pokémon",
+    "heightDm": 5,
+    "weightHg": 54,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 44,
+    "name": "gloom",
+    "displayName": "Gloom",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 65,
+      "defense": 70,
+      "specialAttack": 85,
+      "specialDefense": 75,
+      "speed": 40
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "stench",
+        "hidden": true
+      }
+    ],
+    "description": "Its pistils exude an incredibly foul odor. The horrid stench can cause fainting at a distance of 1.25 miles.",
+    "genus": "Weed Pokémon",
+    "heightDm": 8,
+    "weightHg": 86,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 45,
+    "name": "vileplume",
+    "displayName": "Vileplume",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "attack": 80,
+      "defense": 85,
+      "specialAttack": 110,
+      "specialDefense": 90,
+      "speed": 50
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "effect-spore",
+        "hidden": true
+      }
+    ],
+    "description": "Its petals are the largest in the world. It fiendishly scatters allergy-causing pollen from its petals.",
+    "genus": "Flower Pokémon",
+    "heightDm": 12,
+    "weightHg": 186,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 46,
+    "name": "paras",
+    "displayName": "Paras",
+    "generation": 1,
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 70,
+      "defense": 55,
+      "specialAttack": 45,
+      "specialDefense": 55,
+      "speed": 25
+    },
+    "abilities": [
+      {
+        "name": "effect-spore",
+        "hidden": false
+      },
+      {
+        "name": "dry-skin",
+        "hidden": false
+      },
+      {
+        "name": "damp",
+        "hidden": true
+      }
+    ],
+    "description": "Growing out of the bug’s back are mushrooms called tochukaso. The mushrooms grow with the bug host.",
+    "genus": "Mushroom Pokémon",
+    "heightDm": 3,
+    "weightHg": 54,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 47,
+    "name": "parasect",
+    "displayName": "Parasect",
+    "generation": 1,
+    "types": [
+      "bug",
+      "grass"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 95,
+      "defense": 80,
+      "specialAttack": 60,
+      "specialDefense": 80,
+      "speed": 30
+    },
+    "abilities": [
+      {
+        "name": "effect-spore",
+        "hidden": false
+      },
+      {
+        "name": "dry-skin",
+        "hidden": false
+      },
+      {
+        "name": "damp",
+        "hidden": true
+      }
+    ],
+    "description": "It scatters toxic spores from the mushroom cap. In China, the spores are used as herbal medicine.",
+    "genus": "Mushroom Pokémon",
+    "heightDm": 10,
+    "weightHg": 295,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 48,
+    "name": "venonat",
+    "displayName": "Venonat",
+    "generation": 1,
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 55,
+      "defense": 50,
+      "specialAttack": 40,
+      "specialDefense": 55,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "compound-eyes",
+        "hidden": false
+      },
+      {
+        "name": "tinted-lens",
+        "hidden": false
+      },
+      {
+        "name": "run-away",
+        "hidden": true
+      }
+    ],
+    "description": "Its eyes act as radar, enabling it to be active in darkness. The eyes can also shoot powerful beams.",
+    "genus": "Insect Pokémon",
+    "heightDm": 10,
+    "weightHg": 300,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 49,
+    "name": "venomoth",
+    "displayName": "Venomoth",
+    "generation": 1,
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 65,
+      "defense": 60,
+      "specialAttack": 90,
+      "specialDefense": 75,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "shield-dust",
+        "hidden": false
+      },
+      {
+        "name": "tinted-lens",
+        "hidden": false
+      },
+      {
+        "name": "wonder-skin",
+        "hidden": true
+      }
+    ],
+    "description": "The wings are covered with dustlike scales. Every time it flaps its wings, it looses highly toxic dust.",
+    "genus": "Poison Moth Pokémon",
+    "heightDm": 15,
+    "weightHg": 125,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 50,
+    "name": "diglett",
+    "displayName": "Diglett",
+    "generation": 1,
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 10,
+      "attack": 55,
+      "defense": 25,
+      "specialAttack": 35,
+      "specialDefense": 45,
+      "speed": 95
+    },
+    "abilities": [
+      {
+        "name": "sand-veil",
+        "hidden": false
+      },
+      {
+        "name": "arena-trap",
+        "hidden": false
+      },
+      {
+        "name": "sand-force",
+        "hidden": true
+      }
+    ],
+    "description": "It burrows through the ground at a shallow depth. It leaves raised earth in its wake, making it easy to spot.",
+    "genus": "Mole Pokémon",
+    "heightDm": 2,
+    "weightHg": 8,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 51,
+    "name": "dugtrio",
+    "displayName": "Dugtrio",
+    "generation": 1,
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 100,
+      "defense": 50,
+      "specialAttack": 50,
+      "specialDefense": 70,
+      "speed": 120
+    },
+    "abilities": [
+      {
+        "name": "sand-veil",
+        "hidden": false
+      },
+      {
+        "name": "arena-trap",
+        "hidden": false
+      },
+      {
+        "name": "sand-force",
+        "hidden": true
+      }
+    ],
+    "description": "In battle, it digs through the ground and strikes the unsuspecting foe from an unexpected direction.",
+    "genus": "Mole Pokémon",
+    "heightDm": 7,
+    "weightHg": 333,
+    "captureRate": 50,
+    "battleReady": false
+  },
+  {
+    "id": 52,
+    "name": "meowth",
+    "displayName": "Meowth",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 35,
+      "specialAttack": 40,
+      "specialDefense": 40,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "pickup",
+        "hidden": false
+      },
+      {
+        "name": "technician",
+        "hidden": false
+      },
+      {
+        "name": "unnerve",
+        "hidden": true
+      }
+    ],
+    "description": "All it does is sleep during the daytime. At night, it patrols its territory with its eyes aglow.",
+    "genus": "Scratch Cat Pokémon",
+    "heightDm": 4,
+    "weightHg": 42,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 53,
+    "name": "persian",
+    "displayName": "Persian",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 70,
+      "defense": 60,
+      "specialAttack": 65,
+      "specialDefense": 65,
+      "speed": 115
+    },
+    "abilities": [
+      {
+        "name": "limber",
+        "hidden": false
+      },
+      {
+        "name": "technician",
+        "hidden": false
+      },
+      {
+        "name": "unnerve",
+        "hidden": true
+      }
+    ],
+    "description": "Has a vicious temperament. Beware if it raises its tail straight up. It is a signal that it is about to pounce and bite.",
+    "genus": "Classy Cat Pokémon",
+    "heightDm": 10,
+    "weightHg": 320,
+    "captureRate": 90,
+    "battleReady": false
+  },
+  {
+    "id": 54,
+    "name": "psyduck",
+    "displayName": "Psyduck",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 52,
+      "defense": 48,
+      "specialAttack": 65,
+      "specialDefense": 50,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "damp",
+        "hidden": false
+      },
+      {
+        "name": "cloud-nine",
+        "hidden": false
+      },
+      {
+        "name": "swift-swim",
+        "hidden": true
+      }
+    ],
+    "description": "It is constantly wracked by a headache. When the headache turns intense, it begins using mysterious powers.",
+    "genus": "Duck Pokémon",
+    "heightDm": 8,
+    "weightHg": 196,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 55,
+    "name": "golduck",
+    "displayName": "Golduck",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 82,
+      "defense": 78,
+      "specialAttack": 95,
+      "specialDefense": 80,
+      "speed": 85
+    },
+    "abilities": [
+      {
+        "name": "damp",
+        "hidden": false
+      },
+      {
+        "name": "cloud-nine",
+        "hidden": false
+      },
+      {
+        "name": "swift-swim",
+        "hidden": true
+      }
+    ],
+    "description": "The forelegs are webbed, helping to make it an adept swimmer. It can be seen swimming elegantly in lakes, etc.",
+    "genus": "Duck Pokémon",
+    "heightDm": 17,
+    "weightHg": 766,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 56,
+    "name": "mankey",
+    "displayName": "Mankey",
+    "generation": 1,
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 80,
+      "defense": 35,
+      "specialAttack": 35,
+      "specialDefense": 45,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "vital-spirit",
+        "hidden": false
+      },
+      {
+        "name": "anger-point",
+        "hidden": false
+      },
+      {
+        "name": "defiant",
+        "hidden": true
+      }
+    ],
+    "description": "Light and agile on its feet, and ferocious in temperament. When angered, it flies into an uncontrollable frenzy.",
+    "genus": "Pig Monkey Pokémon",
+    "heightDm": 5,
+    "weightHg": 280,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 57,
+    "name": "primeape",
+    "displayName": "Primeape",
+    "generation": 1,
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 105,
+      "defense": 60,
+      "specialAttack": 60,
+      "specialDefense": 70,
+      "speed": 95
+    },
+    "abilities": [
+      {
+        "name": "vital-spirit",
+        "hidden": false
+      },
+      {
+        "name": "anger-point",
+        "hidden": false
+      },
+      {
+        "name": "defiant",
+        "hidden": true
+      }
+    ],
+    "description": "It is always outrageously furious. If it gives chase, it will tenaciously track the target no matter how far.",
+    "genus": "Pig Monkey Pokémon",
+    "heightDm": 10,
+    "weightHg": 320,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 58,
+    "name": "growlithe",
+    "displayName": "Growlithe",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 70,
+      "defense": 45,
+      "specialAttack": 70,
+      "specialDefense": 50,
+      "speed": 60
+    },
+    "abilities": [
+      {
+        "name": "intimidate",
+        "hidden": false
+      },
+      {
+        "name": "flash-fire",
+        "hidden": false
+      },
+      {
+        "name": "justified",
+        "hidden": true
+      }
+    ],
+    "description": "Very friendly and faithful to people. It will try to repel enemies by barking and biting.",
+    "genus": "Puppy Pokémon",
+    "heightDm": 7,
+    "weightHg": 190,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 59,
+    "name": "arcanine",
+    "displayName": "Arcanine",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 110,
+      "defense": 80,
+      "specialAttack": 100,
+      "specialDefense": 80,
+      "speed": 95
+    },
+    "abilities": [
+      {
+        "name": "intimidate",
+        "hidden": false
+      },
+      {
+        "name": "flash-fire",
+        "hidden": false
+      },
+      {
+        "name": "justified",
+        "hidden": true
+      }
+    ],
+    "description": "A POKéMON that is described in Chinese legends. It is said to race at an unbelievable speed.",
+    "genus": "Legendary Pokémon",
+    "heightDm": 19,
+    "weightHg": 1550,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 60,
+    "name": "poliwag",
+    "displayName": "Poliwag",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 50,
+      "defense": 40,
+      "specialAttack": 40,
+      "specialDefense": 40,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "water-absorb",
+        "hidden": false
+      },
+      {
+        "name": "damp",
+        "hidden": false
+      },
+      {
+        "name": "swift-swim",
+        "hidden": true
+      }
+    ],
+    "description": "Its slick black skin is thin and damp. A part of its internal organs can be seen through the skin as a spiral pattern.",
+    "genus": "Tadpole Pokémon",
+    "heightDm": 6,
+    "weightHg": 124,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 61,
+    "name": "poliwhirl",
+    "displayName": "Poliwhirl",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 65,
+      "defense": 65,
+      "specialAttack": 50,
+      "specialDefense": 50,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "water-absorb",
+        "hidden": false
+      },
+      {
+        "name": "damp",
+        "hidden": false
+      },
+      {
+        "name": "swift-swim",
+        "hidden": true
+      }
+    ],
+    "description": "Its two legs are well developed. Even though it can live on the ground, it prefers living in water.",
+    "genus": "Tadpole Pokémon",
+    "heightDm": 10,
+    "weightHg": 200,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 62,
+    "name": "poliwrath",
+    "displayName": "Poliwrath",
+    "generation": 1,
+    "types": [
+      "water",
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 95,
+      "defense": 95,
+      "specialAttack": 70,
+      "specialDefense": 90,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "water-absorb",
+        "hidden": false
+      },
+      {
+        "name": "damp",
+        "hidden": false
+      },
+      {
+        "name": "swift-swim",
+        "hidden": true
+      }
+    ],
+    "description": "An adept swimmer, it knows the front crawl, butterfly, and more. It is faster than the best human swimmers.",
+    "genus": "Tadpole Pokémon",
+    "heightDm": 13,
+    "weightHg": 540,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 63,
+    "name": "abra",
+    "displayName": "Abra",
+    "generation": 1,
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 25,
+      "attack": 20,
+      "defense": 15,
+      "specialAttack": 105,
+      "specialDefense": 55,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "synchronize",
+        "hidden": false
+      },
+      {
+        "name": "inner-focus",
+        "hidden": false
+      },
+      {
+        "name": "magic-guard",
+        "hidden": true
+      }
+    ],
+    "description": "It sleeps for 18 hours a day. It uses a variety of extrasensory powers even while asleep.",
+    "genus": "Psi Pokémon",
+    "heightDm": 9,
+    "weightHg": 195,
+    "captureRate": 200,
+    "battleReady": false
+  },
+  {
+    "id": 64,
+    "name": "kadabra",
+    "displayName": "Kadabra",
+    "generation": 1,
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 35,
+      "defense": 30,
+      "specialAttack": 120,
+      "specialDefense": 70,
+      "speed": 105
+    },
+    "abilities": [
+      {
+        "name": "synchronize",
+        "hidden": false
+      },
+      {
+        "name": "inner-focus",
+        "hidden": false
+      },
+      {
+        "name": "magic-guard",
+        "hidden": true
+      }
+    ],
+    "description": "It happened one morning - a boy with extrasensory powers awoke in bed transformed into KADABRA.",
+    "genus": "Psi Pokémon",
+    "heightDm": 13,
+    "weightHg": 565,
+    "captureRate": 100,
+    "battleReady": false
+  },
+  {
+    "id": 65,
+    "name": "alakazam",
+    "displayName": "Alakazam",
+    "generation": 1,
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 50,
+      "defense": 45,
+      "specialAttack": 135,
+      "specialDefense": 95,
+      "speed": 120
+    },
+    "abilities": [
+      {
+        "name": "synchronize",
+        "hidden": false
+      },
+      {
+        "name": "inner-focus",
+        "hidden": false
+      },
+      {
+        "name": "magic-guard",
+        "hidden": true
+      }
+    ],
+    "description": "It does not like physical attacks very much. Instead, it freely uses extra­ sensory powers to defeat foes.",
+    "genus": "Psi Pokémon",
+    "heightDm": 15,
+    "weightHg": 480,
+    "captureRate": 50,
+    "battleReady": false
+  },
+  {
+    "id": 66,
+    "name": "machop",
+    "displayName": "Machop",
+    "generation": 1,
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 80,
+      "defense": 50,
+      "specialAttack": 35,
+      "specialDefense": 35,
+      "speed": 35
+    },
+    "abilities": [
+      {
+        "name": "guts",
+        "hidden": false
+      },
+      {
+        "name": "no-guard",
+        "hidden": false
+      },
+      {
+        "name": "steadfast",
+        "hidden": true
+      }
+    ],
+    "description": "Its whole body is composed of muscles. Even though it’s the size of a human child, it can hurl 100 grown-ups.",
+    "genus": "Superpower Pokémon",
+    "heightDm": 8,
+    "weightHg": 195,
+    "captureRate": 180,
+    "battleReady": false
+  },
+  {
+    "id": 67,
+    "name": "machoke",
+    "displayName": "Machoke",
+    "generation": 1,
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 100,
+      "defense": 70,
+      "specialAttack": 50,
+      "specialDefense": 60,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "guts",
+        "hidden": false
+      },
+      {
+        "name": "no-guard",
+        "hidden": false
+      },
+      {
+        "name": "steadfast",
+        "hidden": true
+      }
+    ],
+    "description": "Its formidable body never gets tired. It helps people by doing work such as the moving of heavy goods.",
+    "genus": "Superpower Pokémon",
+    "heightDm": 15,
+    "weightHg": 705,
+    "captureRate": 90,
+    "battleReady": false
+  },
+  {
+    "id": 68,
+    "name": "machamp",
+    "displayName": "Machamp",
+    "generation": 1,
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 130,
+      "defense": 80,
+      "specialAttack": 65,
+      "specialDefense": 85,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "guts",
+        "hidden": false
+      },
+      {
+        "name": "no-guard",
+        "hidden": false
+      },
+      {
+        "name": "steadfast",
+        "hidden": true
+      }
+    ],
+    "description": "Its four ruggedly developed arms can launch a flurry of 1,000 punches in just two seconds.",
+    "genus": "Superpower Pokémon",
+    "heightDm": 16,
+    "weightHg": 1300,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 69,
+    "name": "bellsprout",
+    "displayName": "Bellsprout",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 75,
+      "defense": 35,
+      "specialAttack": 70,
+      "specialDefense": 30,
+      "speed": 40
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "gluttony",
+        "hidden": true
+      }
+    ],
+    "description": "Its bud looks like a human face. Because of the bud, it is rumored to be a type of legendary mandrake plant.",
+    "genus": "Flower Pokémon",
+    "heightDm": 7,
+    "weightHg": 40,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 70,
+    "name": "weepinbell",
+    "displayName": "Weepinbell",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 50,
+      "specialAttack": 85,
+      "specialDefense": 45,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "gluttony",
+        "hidden": true
+      }
+    ],
+    "description": "The leafy parts act as cutters for slashing foes. It spits a fluid that dissolves everything.",
+    "genus": "Flycatcher Pokémon",
+    "heightDm": 10,
+    "weightHg": 64,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 71,
+    "name": "victreebel",
+    "displayName": "Victreebel",
+    "generation": 1,
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 105,
+      "defense": 65,
+      "specialAttack": 100,
+      "specialDefense": 70,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "gluttony",
+        "hidden": true
+      }
+    ],
+    "description": "Lures prey into its mouth with a honeylike aroma. The helpless prey is melted with a dissolving fluid.",
+    "genus": "Flycatcher Pokémon",
+    "heightDm": 17,
+    "weightHg": 155,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 72,
+    "name": "tentacool",
+    "displayName": "Tentacool",
+    "generation": 1,
+    "types": [
+      "water",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 40,
+      "defense": 35,
+      "specialAttack": 50,
+      "specialDefense": 100,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "clear-body",
+        "hidden": false
+      },
+      {
+        "name": "liquid-ooze",
+        "hidden": false
+      },
+      {
+        "name": "rain-dish",
+        "hidden": true
+      }
+    ],
+    "description": "Its eyes are as transparent as crystals. From them, it shoots mysterious beams of light.",
+    "genus": "Jellyfish Pokémon",
+    "heightDm": 9,
+    "weightHg": 455,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 73,
+    "name": "tentacruel",
+    "displayName": "Tentacruel",
+    "generation": 1,
+    "types": [
+      "water",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 70,
+      "defense": 65,
+      "specialAttack": 80,
+      "specialDefense": 120,
+      "speed": 100
+    },
+    "abilities": [
+      {
+        "name": "clear-body",
+        "hidden": false
+      },
+      {
+        "name": "liquid-ooze",
+        "hidden": false
+      },
+      {
+        "name": "rain-dish",
+        "hidden": true
+      }
+    ],
+    "description": "It has 80 tentacles that move about freely. They can sting, causing poisoning and sharp, stabbing pain.",
+    "genus": "Jellyfish Pokémon",
+    "heightDm": 16,
+    "weightHg": 550,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 74,
+    "name": "geodude",
+    "displayName": "Geodude",
+    "generation": 1,
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 80,
+      "defense": 100,
+      "specialAttack": 30,
+      "specialDefense": 30,
+      "speed": 20
+    },
+    "abilities": [
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "sturdy",
+        "hidden": false
+      },
+      {
+        "name": "sand-veil",
+        "hidden": true
+      }
+    ],
+    "description": "Its round form makes it easy to pick up. Some people have used them to hurl at each other in a snowball fight.",
+    "genus": "Rock Pokémon",
+    "heightDm": 4,
+    "weightHg": 200,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 75,
+    "name": "graveler",
+    "displayName": "Graveler",
+    "generation": 1,
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 95,
+      "defense": 115,
+      "specialAttack": 45,
+      "specialDefense": 45,
+      "speed": 35
+    },
+    "abilities": [
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "sturdy",
+        "hidden": false
+      },
+      {
+        "name": "sand-veil",
+        "hidden": true
+      }
+    ],
+    "description": "Be careful while hiking on mountain trails. GRAVELER may come rolling down the path without slowing.",
+    "genus": "Rock Pokémon",
+    "heightDm": 10,
+    "weightHg": 1050,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 76,
+    "name": "golem",
+    "displayName": "Golem",
+    "generation": 1,
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 120,
+      "defense": 130,
+      "specialAttack": 55,
+      "specialDefense": 65,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "sturdy",
+        "hidden": false
+      },
+      {
+        "name": "sand-veil",
+        "hidden": true
+      }
+    ],
+    "description": "It is enclosed in a hard shell that is as rugged as slabs of rock. It sheds skin once a year to grow larger.",
+    "genus": "Megaton Pokémon",
+    "heightDm": 14,
+    "weightHg": 3000,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 77,
+    "name": "ponyta",
+    "displayName": "Ponyta",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 85,
+      "defense": 55,
+      "specialAttack": 65,
+      "specialDefense": 65,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "run-away",
+        "hidden": false
+      },
+      {
+        "name": "flash-fire",
+        "hidden": false
+      },
+      {
+        "name": "flame-body",
+        "hidden": true
+      }
+    ],
+    "description": "Its body is light, and its legs are incredibly powerful. It can clear Ayers Rock in one leap.",
+    "genus": "Fire Horse Pokémon",
+    "heightDm": 10,
+    "weightHg": 300,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 78,
+    "name": "rapidash",
+    "displayName": "Rapidash",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 100,
+      "defense": 70,
+      "specialAttack": 80,
+      "specialDefense": 80,
+      "speed": 105
+    },
+    "abilities": [
+      {
+        "name": "run-away",
+        "hidden": false
+      },
+      {
+        "name": "flash-fire",
+        "hidden": false
+      },
+      {
+        "name": "flame-body",
+        "hidden": true
+      }
+    ],
+    "description": "It can gallop at a top speed of 150 miles per hour. It can race as fast as a bullet train while ablaze.",
+    "genus": "Fire Horse Pokémon",
+    "heightDm": 17,
+    "weightHg": 950,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 79,
+    "name": "slowpoke",
+    "displayName": "Slowpoke",
+    "generation": 1,
+    "types": [
+      "water",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 65,
+      "defense": 65,
+      "specialAttack": 40,
+      "specialDefense": 40,
+      "speed": 15
+    },
+    "abilities": [
+      {
+        "name": "oblivious",
+        "hidden": false
+      },
+      {
+        "name": "own-tempo",
+        "hidden": false
+      },
+      {
+        "name": "regenerator",
+        "hidden": true
+      }
+    ],
+    "description": "It is always vacantly lost in thought, but no one knows what it is thinking about. It is good at fishing with its tail.",
+    "genus": "Dopey Pokémon",
+    "heightDm": 12,
+    "weightHg": 360,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 80,
+    "name": "slowbro",
+    "displayName": "Slowbro",
+    "generation": 1,
+    "types": [
+      "water",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "attack": 75,
+      "defense": 110,
+      "specialAttack": 100,
+      "specialDefense": 80,
+      "speed": 30
+    },
+    "abilities": [
+      {
+        "name": "oblivious",
+        "hidden": false
+      },
+      {
+        "name": "own-tempo",
+        "hidden": false
+      },
+      {
+        "name": "regenerator",
+        "hidden": true
+      }
+    ],
+    "description": "When a SLOWPOKE went hunting in the sea, its tail was bitten by a SHELLDER. That made it evolve into SLOWBRO.",
+    "genus": "Hermit Crab Pokémon",
+    "heightDm": 16,
+    "weightHg": 785,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 81,
+    "name": "magnemite",
+    "displayName": "Magnemite",
+    "generation": 1,
+    "types": [
+      "electric",
+      "steel"
+    ],
+    "baseStats": {
+      "hp": 25,
+      "attack": 35,
+      "defense": 70,
+      "specialAttack": 95,
+      "specialDefense": 55,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "magnet-pull",
+        "hidden": false
+      },
+      {
+        "name": "sturdy",
+        "hidden": false
+      },
+      {
+        "name": "analytic",
+        "hidden": true
+      }
+    ],
+    "description": "It moves while constantly hovering. It discharges THUNDER WAVE and so on from the units at its sides.",
+    "genus": "Magnet Pokémon",
+    "heightDm": 3,
+    "weightHg": 60,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 82,
+    "name": "magneton",
+    "displayName": "Magneton",
+    "generation": 1,
+    "types": [
+      "electric",
+      "steel"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 60,
+      "defense": 95,
+      "specialAttack": 120,
+      "specialDefense": 70,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "magnet-pull",
+        "hidden": false
+      },
+      {
+        "name": "sturdy",
+        "hidden": false
+      },
+      {
+        "name": "analytic",
+        "hidden": true
+      }
+    ],
+    "description": "A linked cluster formed of several MAGNEMITE. It discharges powerful magnetic waves at high voltage.",
+    "genus": "Magnet Pokémon",
+    "heightDm": 10,
+    "weightHg": 600,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 83,
+    "name": "farfetchd",
+    "displayName": "Farfetch’d",
+    "generation": 1,
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 52,
+      "attack": 90,
+      "defense": 55,
+      "specialAttack": 58,
+      "specialDefense": 62,
+      "speed": 60
+    },
+    "abilities": [
+      {
+        "name": "keen-eye",
+        "hidden": false
+      },
+      {
+        "name": "inner-focus",
+        "hidden": false
+      },
+      {
+        "name": "defiant",
+        "hidden": true
+      }
+    ],
+    "description": "It always walks about with a plant stalk clamped in its beak. The stalk is used for building its nest.",
+    "genus": "Wild Duck Pokémon",
+    "heightDm": 8,
+    "weightHg": 150,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 84,
+    "name": "doduo",
+    "displayName": "Doduo",
+    "generation": 1,
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 85,
+      "defense": 45,
+      "specialAttack": 35,
+      "specialDefense": 35,
+      "speed": 75
+    },
+    "abilities": [
+      {
+        "name": "run-away",
+        "hidden": false
+      },
+      {
+        "name": "early-bird",
+        "hidden": false
+      },
+      {
+        "name": "tangled-feet",
+        "hidden": true
+      }
+    ],
+    "description": "A two-headed POKéMON that was discovered as a sudden mutation. It runs at a pace of over 60 miles per hour.",
+    "genus": "Twin Bird Pokémon",
+    "heightDm": 14,
+    "weightHg": 392,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 85,
+    "name": "dodrio",
+    "displayName": "Dodrio",
+    "generation": 1,
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 110,
+      "defense": 70,
+      "specialAttack": 60,
+      "specialDefense": 60,
+      "speed": 110
+    },
+    "abilities": [
+      {
+        "name": "run-away",
+        "hidden": false
+      },
+      {
+        "name": "early-bird",
+        "hidden": false
+      },
+      {
+        "name": "tangled-feet",
+        "hidden": true
+      }
+    ],
+    "description": "An odd species that is rarely found. The three heads respectively represent joy, sadness, and anger.",
+    "genus": "Triple Bird Pokémon",
+    "heightDm": 18,
+    "weightHg": 852,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 86,
+    "name": "seel",
+    "displayName": "Seel",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 45,
+      "defense": 55,
+      "specialAttack": 45,
+      "specialDefense": 70,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "thick-fat",
+        "hidden": false
+      },
+      {
+        "name": "hydration",
+        "hidden": false
+      },
+      {
+        "name": "ice-body",
+        "hidden": true
+      }
+    ],
+    "description": "Covered with light blue fur, its hide is thick and tough. It is active in bitter cold of minus 40 degrees Fahrenheit.",
+    "genus": "Sea Lion Pokémon",
+    "heightDm": 11,
+    "weightHg": 900,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 87,
+    "name": "dewgong",
+    "displayName": "Dewgong",
+    "generation": 1,
+    "types": [
+      "water",
+      "ice"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 70,
+      "defense": 80,
+      "specialAttack": 70,
+      "specialDefense": 95,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "thick-fat",
+        "hidden": false
+      },
+      {
+        "name": "hydration",
+        "hidden": false
+      },
+      {
+        "name": "ice-body",
+        "hidden": true
+      }
+    ],
+    "description": "Its body is covered with a pure white fur. The colder the weather, the more active it becomes.",
+    "genus": "Sea Lion Pokémon",
+    "heightDm": 17,
+    "weightHg": 1200,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 88,
+    "name": "grimer",
+    "displayName": "Grimer",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 80,
+      "defense": 50,
+      "specialAttack": 40,
+      "specialDefense": 50,
+      "speed": 25
+    },
+    "abilities": [
+      {
+        "name": "stench",
+        "hidden": false
+      },
+      {
+        "name": "sticky-hold",
+        "hidden": false
+      },
+      {
+        "name": "poison-touch",
+        "hidden": true
+      }
+    ],
+    "description": "Sludge exposed to X rays from the moon transformed into GRIMER. It loves feeding on filthy things.",
+    "genus": "Sludge Pokémon",
+    "heightDm": 9,
+    "weightHg": 300,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 89,
+    "name": "muk",
+    "displayName": "Muk",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 105,
+      "attack": 105,
+      "defense": 75,
+      "specialAttack": 65,
+      "specialDefense": 100,
+      "speed": 50
+    },
+    "abilities": [
+      {
+        "name": "stench",
+        "hidden": false
+      },
+      {
+        "name": "sticky-hold",
+        "hidden": false
+      },
+      {
+        "name": "poison-touch",
+        "hidden": true
+      }
+    ],
+    "description": "It is usually undetectable because it blends in with the ground. Touching it can cause terrible poisoning.",
+    "genus": "Sludge Pokémon",
+    "heightDm": 12,
+    "weightHg": 300,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 90,
+    "name": "shellder",
+    "displayName": "Shellder",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 65,
+      "defense": 100,
+      "specialAttack": 45,
+      "specialDefense": 25,
+      "speed": 40
+    },
+    "abilities": [
+      {
+        "name": "shell-armor",
+        "hidden": false
+      },
+      {
+        "name": "skill-link",
+        "hidden": false
+      },
+      {
+        "name": "overcoat",
+        "hidden": true
+      }
+    ],
+    "description": "It is encased in a shell that is harder than diamond. Inside, however, it is surprisingly tender.",
+    "genus": "Bivalve Pokémon",
+    "heightDm": 3,
+    "weightHg": 40,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 91,
+    "name": "cloyster",
+    "displayName": "Cloyster",
+    "generation": 1,
+    "types": [
+      "water",
+      "ice"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 95,
+      "defense": 180,
+      "specialAttack": 85,
+      "specialDefense": 45,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "shell-armor",
+        "hidden": false
+      },
+      {
+        "name": "skill-link",
+        "hidden": false
+      },
+      {
+        "name": "overcoat",
+        "hidden": true
+      }
+    ],
+    "description": "Its shell is extremely hard. It cannot be shattered, even with a bomb. The shell opens only when it is attacking.",
+    "genus": "Bivalve Pokémon",
+    "heightDm": 15,
+    "weightHg": 1325,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 92,
+    "name": "gastly",
+    "displayName": "Gastly",
+    "generation": 1,
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 35,
+      "defense": 30,
+      "specialAttack": 100,
+      "specialDefense": 35,
+      "speed": 80
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "hidden": false
+      }
+    ],
+    "description": "A being that exists as a thin gas. It can topple an Indian elephant by enveloping the prey in two seconds.",
+    "genus": "Gas Pokémon",
+    "heightDm": 13,
+    "weightHg": 1,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 93,
+    "name": "haunter",
+    "displayName": "Haunter",
+    "generation": 1,
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 50,
+      "defense": 45,
+      "specialAttack": 115,
+      "specialDefense": 55,
+      "speed": 95
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "hidden": false
+      }
+    ],
+    "description": "If you get the feeling of being watched in darkness when nobody is around, HAUNTER is there.",
+    "genus": "Gas Pokémon",
+    "heightDm": 16,
+    "weightHg": 1,
+    "captureRate": 90,
+    "battleReady": false
+  },
+  {
+    "id": 94,
+    "name": "gengar",
+    "displayName": "Gengar",
+    "generation": 1,
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 65,
+      "defense": 60,
+      "specialAttack": 130,
+      "specialDefense": 75,
+      "speed": 110
+    },
+    "abilities": [
+      {
+        "name": "cursed-body",
+        "hidden": false
+      }
+    ],
+    "description": "It is said to emerge from darkness to steal the lives of those who become lost in mountains.",
+    "genus": "Shadow Pokémon",
+    "heightDm": 15,
+    "weightHg": 405,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 95,
+    "name": "onix",
+    "displayName": "Onix",
+    "generation": 1,
+    "types": [
+      "rock",
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 45,
+      "defense": 160,
+      "specialAttack": 30,
+      "specialDefense": 45,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "sturdy",
+        "hidden": false
+      },
+      {
+        "name": "weak-armor",
+        "hidden": true
+      }
+    ],
+    "description": "It usually lives underground. It searches for food while boring its way through the ground at 50 miles per hour.",
+    "genus": "Rock Snake Pokémon",
+    "heightDm": 88,
+    "weightHg": 2100,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 96,
+    "name": "drowzee",
+    "displayName": "Drowzee",
+    "generation": 1,
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 48,
+      "defense": 45,
+      "specialAttack": 43,
+      "specialDefense": 90,
+      "speed": 42
+    },
+    "abilities": [
+      {
+        "name": "insomnia",
+        "hidden": false
+      },
+      {
+        "name": "forewarn",
+        "hidden": false
+      },
+      {
+        "name": "inner-focus",
+        "hidden": true
+      }
+    ],
+    "description": "A descendent of the legendary animal baku, which is said to eat dreams. It is skilled at hypnotism.",
+    "genus": "Hypnosis Pokémon",
+    "heightDm": 10,
+    "weightHg": 324,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 97,
+    "name": "hypno",
+    "displayName": "Hypno",
+    "generation": 1,
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 85,
+      "attack": 73,
+      "defense": 70,
+      "specialAttack": 73,
+      "specialDefense": 115,
+      "speed": 67
+    },
+    "abilities": [
+      {
+        "name": "insomnia",
+        "hidden": false
+      },
+      {
+        "name": "forewarn",
+        "hidden": false
+      },
+      {
+        "name": "inner-focus",
+        "hidden": true
+      }
+    ],
+    "description": "It carries a pendulum-like device. There once was an incident in which it took away a child it hypnotized.",
+    "genus": "Hypnosis Pokémon",
+    "heightDm": 16,
+    "weightHg": 756,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 98,
+    "name": "krabby",
+    "displayName": "Krabby",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 105,
+      "defense": 90,
+      "specialAttack": 25,
+      "specialDefense": 25,
+      "speed": 50
+    },
+    "abilities": [
+      {
+        "name": "hyper-cutter",
+        "hidden": false
+      },
+      {
+        "name": "shell-armor",
+        "hidden": false
+      },
+      {
+        "name": "sheer-force",
+        "hidden": true
+      }
+    ],
+    "description": "It can be found near the sea. The large pincers grow back if they are torn out of their sockets.",
+    "genus": "River Crab Pokémon",
+    "heightDm": 4,
+    "weightHg": 65,
+    "captureRate": 225,
+    "battleReady": false
+  },
+  {
+    "id": 99,
+    "name": "kingler",
+    "displayName": "Kingler",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 130,
+      "defense": 115,
+      "specialAttack": 50,
+      "specialDefense": 50,
+      "speed": 75
+    },
+    "abilities": [
+      {
+        "name": "hyper-cutter",
+        "hidden": false
+      },
+      {
+        "name": "shell-armor",
+        "hidden": false
+      },
+      {
+        "name": "sheer-force",
+        "hidden": true
+      }
+    ],
+    "description": "Its large and hard pincer has 10,000- horsepower strength. However, being so big, it is unwieldy to move.",
+    "genus": "Pincer Pokémon",
+    "heightDm": 13,
+    "weightHg": 600,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 100,
+    "name": "voltorb",
+    "displayName": "Voltorb",
+    "generation": 1,
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 30,
+      "defense": 50,
+      "specialAttack": 55,
+      "specialDefense": 55,
+      "speed": 100
+    },
+    "abilities": [
+      {
+        "name": "soundproof",
+        "hidden": false
+      },
+      {
+        "name": "static",
+        "hidden": false
+      },
+      {
+        "name": "aftermath",
+        "hidden": true
+      }
+    ],
+    "description": "A life-form whose identity is unknown. It is said to SCREECH or suddenly SELFDESTRUCT.",
+    "genus": "Ball Pokémon",
+    "heightDm": 5,
+    "weightHg": 104,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 101,
+    "name": "electrode",
+    "displayName": "Electrode",
+    "generation": 1,
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 50,
+      "defense": 70,
+      "specialAttack": 80,
+      "specialDefense": 80,
+      "speed": 150
+    },
+    "abilities": [
+      {
+        "name": "soundproof",
+        "hidden": false
+      },
+      {
+        "name": "static",
+        "hidden": false
+      },
+      {
+        "name": "aftermath",
+        "hidden": true
+      }
+    ],
+    "description": "It explodes in response to even minor stimuli. It is feared, with the nickname of “The Bomb Ball.”",
+    "genus": "Ball Pokémon",
+    "heightDm": 12,
+    "weightHg": 666,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 102,
+    "name": "exeggcute",
+    "displayName": "Exeggcute",
+    "generation": 1,
+    "types": [
+      "grass",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 40,
+      "defense": 80,
+      "specialAttack": 60,
+      "specialDefense": 45,
+      "speed": 40
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "harvest",
+        "hidden": true
+      }
+    ],
+    "description": "Even though it appears to be eggs of some sort, it was discovered to be a life- form more like plant seeds.",
+    "genus": "Egg Pokémon",
+    "heightDm": 4,
+    "weightHg": 25,
+    "captureRate": 90,
+    "battleReady": false
+  },
+  {
+    "id": 103,
+    "name": "exeggutor",
+    "displayName": "Exeggutor",
+    "generation": 1,
+    "types": [
+      "grass",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "attack": 95,
+      "defense": 85,
+      "specialAttack": 125,
+      "specialDefense": 75,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "harvest",
+        "hidden": true
+      }
+    ],
+    "description": "It is called “The Walking Tropical Rainforest.” Each of the nuts has a face and a will of its own.",
+    "genus": "Coconut Pokémon",
+    "heightDm": 20,
+    "weightHg": 1200,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 104,
+    "name": "cubone",
+    "displayName": "Cubone",
+    "generation": 1,
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 50,
+      "defense": 95,
+      "specialAttack": 40,
+      "specialDefense": 50,
+      "speed": 35
+    },
+    "abilities": [
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "lightning-rod",
+        "hidden": false
+      },
+      {
+        "name": "battle-armor",
+        "hidden": true
+      }
+    ],
+    "description": "It wears the skull of its dead mother on its head. When it becomes lonesome, it is said to cry loudly.",
+    "genus": "Lonely Pokémon",
+    "heightDm": 4,
+    "weightHg": 65,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 105,
+    "name": "marowak",
+    "displayName": "Marowak",
+    "generation": 1,
+    "types": [
+      "ground"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 80,
+      "defense": 110,
+      "specialAttack": 50,
+      "specialDefense": 80,
+      "speed": 45
+    },
+    "abilities": [
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "lightning-rod",
+        "hidden": false
+      },
+      {
+        "name": "battle-armor",
+        "hidden": true
+      }
+    ],
+    "description": "It is small and was originally very weak. Its temperament turned ferocious when it began using bones.",
+    "genus": "Bone Keeper Pokémon",
+    "heightDm": 10,
+    "weightHg": 450,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 106,
+    "name": "hitmonlee",
+    "displayName": "Hitmonlee",
+    "generation": 1,
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 120,
+      "defense": 53,
+      "specialAttack": 35,
+      "specialDefense": 110,
+      "speed": 87
+    },
+    "abilities": [
+      {
+        "name": "limber",
+        "hidden": false
+      },
+      {
+        "name": "reckless",
+        "hidden": false
+      },
+      {
+        "name": "unburden",
+        "hidden": true
+      }
+    ],
+    "description": "The legs freely contract and stretch. The stretchy legs allow it to hit a distant foe with a rising kick.",
+    "genus": "Kicking Pokémon",
+    "heightDm": 15,
+    "weightHg": 498,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 107,
+    "name": "hitmonchan",
+    "displayName": "Hitmonchan",
+    "generation": 1,
+    "types": [
+      "fighting"
+    ],
+    "baseStats": {
+      "hp": 50,
+      "attack": 105,
+      "defense": 79,
+      "specialAttack": 35,
+      "specialDefense": 110,
+      "speed": 76
+    },
+    "abilities": [
+      {
+        "name": "keen-eye",
+        "hidden": false
+      },
+      {
+        "name": "iron-fist",
+        "hidden": false
+      },
+      {
+        "name": "inner-focus",
+        "hidden": true
+      }
+    ],
+    "description": "The spirit of a pro boxer has infused this POKéMON. It throws punches that are faster than a bullet train.",
+    "genus": "Punching Pokémon",
+    "heightDm": 14,
+    "weightHg": 502,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 108,
+    "name": "lickitung",
+    "displayName": "Lickitung",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 55,
+      "defense": 75,
+      "specialAttack": 60,
+      "specialDefense": 75,
+      "speed": 30
+    },
+    "abilities": [
+      {
+        "name": "own-tempo",
+        "hidden": false
+      },
+      {
+        "name": "oblivious",
+        "hidden": false
+      },
+      {
+        "name": "cloud-nine",
+        "hidden": true
+      }
+    ],
+    "description": "Its tongue is twice the length of its body. It can be moved like an arm for grabbing food and attacking.",
+    "genus": "Licking Pokémon",
+    "heightDm": 12,
+    "weightHg": 655,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 109,
+    "name": "koffing",
+    "displayName": "Koffing",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 65,
+      "defense": 95,
+      "specialAttack": 60,
+      "specialDefense": 45,
+      "speed": 35
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "hidden": false
+      },
+      {
+        "name": "neutralizing-gas",
+        "hidden": false
+      },
+      {
+        "name": "stench",
+        "hidden": true
+      }
+    ],
+    "description": "Its thin, balloon-like body is inflated by horribly toxic gases. It reeks when it is nearby.",
+    "genus": "Poison Gas Pokémon",
+    "heightDm": 6,
+    "weightHg": 10,
+    "captureRate": 190,
+    "battleReady": false
+  },
+  {
+    "id": 110,
+    "name": "weezing",
+    "displayName": "Weezing",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 120,
+      "specialAttack": 85,
+      "specialDefense": 70,
+      "speed": 60
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "hidden": false
+      },
+      {
+        "name": "neutralizing-gas",
+        "hidden": false
+      },
+      {
+        "name": "stench",
+        "hidden": true
+      }
+    ],
+    "description": "Very rarely, a sudden mutation can result in two small KOFFING twins becoming conjoined as a WEEZING.",
+    "genus": "Poison Gas Pokémon",
+    "heightDm": 12,
+    "weightHg": 95,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 111,
+    "name": "rhyhorn",
+    "displayName": "Rhyhorn",
+    "generation": 1,
+    "types": [
+      "ground",
+      "rock"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 85,
+      "defense": 95,
+      "specialAttack": 30,
+      "specialDefense": 30,
+      "speed": 25
+    },
+    "abilities": [
+      {
+        "name": "lightning-rod",
+        "hidden": false
+      },
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "reckless",
+        "hidden": true
+      }
+    ],
+    "description": "Strong, but not too bright, this POKéMON can shatter even a skyscraper with its charging TACKLES.",
+    "genus": "Spikes Pokémon",
+    "heightDm": 10,
+    "weightHg": 1150,
+    "captureRate": 120,
+    "battleReady": false
+  },
+  {
+    "id": 112,
+    "name": "rhydon",
+    "displayName": "Rhydon",
+    "generation": 1,
+    "types": [
+      "ground",
+      "rock"
+    ],
+    "baseStats": {
+      "hp": 105,
+      "attack": 130,
+      "defense": 120,
+      "specialAttack": 45,
+      "specialDefense": 45,
+      "speed": 40
+    },
+    "abilities": [
+      {
+        "name": "lightning-rod",
+        "hidden": false
+      },
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "reckless",
+        "hidden": true
+      }
+    ],
+    "description": "It begins walking on its hind legs after evolution. It can punch holes through boulders with its horn.",
+    "genus": "Drill Pokémon",
+    "heightDm": 19,
+    "weightHg": 1200,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 113,
+    "name": "chansey",
+    "displayName": "Chansey",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 250,
+      "attack": 5,
+      "defense": 5,
+      "specialAttack": 35,
+      "specialDefense": 105,
+      "speed": 50
+    },
+    "abilities": [
+      {
+        "name": "natural-cure",
+        "hidden": false
+      },
+      {
+        "name": "serene-grace",
+        "hidden": false
+      },
+      {
+        "name": "healer",
+        "hidden": true
+      }
+    ],
+    "description": "It lays several eggs a day. The eggs are apparently rich in nutrients and extremely delicious.",
+    "genus": "Egg Pokémon",
+    "heightDm": 11,
+    "weightHg": 346,
+    "captureRate": 30,
+    "battleReady": false
+  },
+  {
+    "id": 114,
+    "name": "tangela",
+    "displayName": "Tangela",
+    "generation": 1,
+    "types": [
+      "grass"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 55,
+      "defense": 115,
+      "specialAttack": 100,
+      "specialDefense": 40,
+      "speed": 60
+    },
+    "abilities": [
+      {
+        "name": "chlorophyll",
+        "hidden": false
+      },
+      {
+        "name": "leaf-guard",
+        "hidden": false
+      },
+      {
+        "name": "regenerator",
+        "hidden": true
+      }
+    ],
+    "description": "Blue plant vines cloak the POKéMON’s identity in a tangled mass. It entangles anything that gets close.",
+    "genus": "Vine Pokémon",
+    "heightDm": 10,
+    "weightHg": 350,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 115,
+    "name": "kangaskhan",
+    "displayName": "Kangaskhan",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 105,
+      "attack": 95,
+      "defense": 80,
+      "specialAttack": 40,
+      "specialDefense": 80,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "early-bird",
+        "hidden": false
+      },
+      {
+        "name": "scrappy",
+        "hidden": false
+      },
+      {
+        "name": "inner-focus",
+        "hidden": true
+      }
+    ],
+    "description": "The female raises its offspring in a pouch on its belly. It is skilled at attacking using COMET PUNCH.",
+    "genus": "Parent Pokémon",
+    "heightDm": 22,
+    "weightHg": 800,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 116,
+    "name": "horsea",
+    "displayName": "Horsea",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 40,
+      "defense": 70,
+      "specialAttack": 70,
+      "specialDefense": 25,
+      "speed": 60
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "hidden": false
+      },
+      {
+        "name": "sniper",
+        "hidden": false
+      },
+      {
+        "name": "damp",
+        "hidden": true
+      }
+    ],
+    "description": "It maintains balance using its tail, which is wound up like a coil. It may spray ink from its mouth.",
+    "genus": "Dragon Pokémon",
+    "heightDm": 4,
+    "weightHg": 80,
+    "captureRate": 225,
+    "battleReady": false
+  },
+  {
+    "id": 117,
+    "name": "seadra",
+    "displayName": "Seadra",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 65,
+      "defense": 95,
+      "specialAttack": 95,
+      "specialDefense": 45,
+      "speed": 85
+    },
+    "abilities": [
+      {
+        "name": "poison-point",
+        "hidden": false
+      },
+      {
+        "name": "sniper",
+        "hidden": false
+      },
+      {
+        "name": "damp",
+        "hidden": true
+      }
+    ],
+    "description": "Its body bristles with sharp spikes. Carelessly trying to touch it could cause fainting from the spikes.",
+    "genus": "Dragon Pokémon",
+    "heightDm": 12,
+    "weightHg": 250,
+    "captureRate": 75,
+    "battleReady": false
+  },
+  {
+    "id": 118,
+    "name": "goldeen",
+    "displayName": "Goldeen",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 45,
+      "attack": 67,
+      "defense": 60,
+      "specialAttack": 35,
+      "specialDefense": 50,
+      "speed": 63
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "hidden": false
+      },
+      {
+        "name": "water-veil",
+        "hidden": false
+      },
+      {
+        "name": "lightning-rod",
+        "hidden": true
+      }
+    ],
+    "description": "Its dorsal and pectoral fins are strongly developed like muscles. It can swim at a speed of five knots.",
+    "genus": "Goldfish Pokémon",
+    "heightDm": 6,
+    "weightHg": 150,
+    "captureRate": 225,
+    "battleReady": false
+  },
+  {
+    "id": 119,
+    "name": "seaking",
+    "displayName": "Seaking",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 92,
+      "defense": 65,
+      "specialAttack": 65,
+      "specialDefense": 80,
+      "speed": 68
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "hidden": false
+      },
+      {
+        "name": "water-veil",
+        "hidden": false
+      },
+      {
+        "name": "lightning-rod",
+        "hidden": true
+      }
+    ],
+    "description": "The horn on its head is sharp like a drill. It bores a hole in a boulder to make its nest.",
+    "genus": "Goldfish Pokémon",
+    "heightDm": 13,
+    "weightHg": 390,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 120,
+    "name": "staryu",
+    "displayName": "Staryu",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 45,
+      "defense": 55,
+      "specialAttack": 70,
+      "specialDefense": 55,
+      "speed": 85
+    },
+    "abilities": [
+      {
+        "name": "illuminate",
+        "hidden": false
+      },
+      {
+        "name": "natural-cure",
+        "hidden": false
+      },
+      {
+        "name": "analytic",
+        "hidden": true
+      }
+    ],
+    "description": "It appears in large numbers by seashores. At night, its central core flashes with a red light.",
+    "genus": "Star Shape Pokémon",
+    "heightDm": 8,
+    "weightHg": 345,
+    "captureRate": 225,
+    "battleReady": false
+  },
+  {
+    "id": 121,
+    "name": "starmie",
+    "displayName": "Starmie",
+    "generation": 1,
+    "types": [
+      "water",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 75,
+      "defense": 85,
+      "specialAttack": 100,
+      "specialDefense": 85,
+      "speed": 115
+    },
+    "abilities": [
+      {
+        "name": "illuminate",
+        "hidden": false
+      },
+      {
+        "name": "natural-cure",
+        "hidden": false
+      },
+      {
+        "name": "analytic",
+        "hidden": true
+      }
+    ],
+    "description": "This POKéMON has a geometric body. Because of its body, the locals suspect that it is an alien creature.",
+    "genus": "Mysterious Pokémon",
+    "heightDm": 11,
+    "weightHg": 800,
+    "captureRate": 60,
+    "battleReady": false
+  },
+  {
+    "id": 122,
+    "name": "mr-mime",
+    "displayName": "Mr. Mime",
+    "generation": 1,
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 65,
+      "specialAttack": 100,
+      "specialDefense": 120,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "soundproof",
+        "hidden": false
+      },
+      {
+        "name": "filter",
+        "hidden": false
+      },
+      {
+        "name": "technician",
+        "hidden": true
+      }
+    ],
+    "description": "It is adept at conning people. It is said to be able to create walls out of thin air by miming.",
+    "genus": "Barrier Pokémon",
+    "heightDm": 13,
+    "weightHg": 545,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 123,
+    "name": "scyther",
+    "displayName": "Scyther",
+    "generation": 1,
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 110,
+      "defense": 80,
+      "specialAttack": 55,
+      "specialDefense": 80,
+      "speed": 105
+    },
+    "abilities": [
+      {
+        "name": "swarm",
+        "hidden": false
+      },
+      {
+        "name": "technician",
+        "hidden": false
+      },
+      {
+        "name": "steadfast",
+        "hidden": true
+      }
+    ],
+    "description": "It tears and shreds prey with its wickedly sharp scythes. It very rarely spreads its wings to fly.",
+    "genus": "Mantis Pokémon",
+    "heightDm": 15,
+    "weightHg": 560,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 124,
+    "name": "jynx",
+    "displayName": "Jynx",
+    "generation": 1,
+    "types": [
+      "ice",
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 50,
+      "defense": 35,
+      "specialAttack": 115,
+      "specialDefense": 95,
+      "speed": 95
+    },
+    "abilities": [
+      {
+        "name": "oblivious",
+        "hidden": false
+      },
+      {
+        "name": "forewarn",
+        "hidden": false
+      },
+      {
+        "name": "dry-skin",
+        "hidden": true
+      }
+    ],
+    "description": "It speaks using a language that sounds human. Research is under way to determine what is being said.",
+    "genus": "Human Shape Pokémon",
+    "heightDm": 14,
+    "weightHg": 406,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 125,
+    "name": "electabuzz",
+    "displayName": "Electabuzz",
+    "generation": 1,
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 83,
+      "defense": 57,
+      "specialAttack": 95,
+      "specialDefense": 85,
+      "speed": 105
+    },
+    "abilities": [
+      {
+        "name": "static",
+        "hidden": false
+      },
+      {
+        "name": "vital-spirit",
+        "hidden": true
+      }
+    ],
+    "description": "It loves to feed on strong electricity. It occasionally appears around large power plants and so on.",
+    "genus": "Electric Pokémon",
+    "heightDm": 11,
+    "weightHg": 300,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 126,
+    "name": "magmar",
+    "displayName": "Magmar",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 95,
+      "defense": 57,
+      "specialAttack": 100,
+      "specialDefense": 85,
+      "speed": 93
+    },
+    "abilities": [
+      {
+        "name": "flame-body",
+        "hidden": false
+      },
+      {
+        "name": "vital-spirit",
+        "hidden": true
+      }
+    ],
+    "description": "Found near the mouth of a volcano. This fire-breather’s body temperature is nearly 2,200 degrees Fahrenheit.",
+    "genus": "Spitfire Pokémon",
+    "heightDm": 13,
+    "weightHg": 445,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 127,
+    "name": "pinsir",
+    "displayName": "Pinsir",
+    "generation": 1,
+    "types": [
+      "bug"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 125,
+      "defense": 100,
+      "specialAttack": 55,
+      "specialDefense": 70,
+      "speed": 85
+    },
+    "abilities": [
+      {
+        "name": "hyper-cutter",
+        "hidden": false
+      },
+      {
+        "name": "mold-breaker",
+        "hidden": false
+      },
+      {
+        "name": "moxie",
+        "hidden": true
+      }
+    ],
+    "description": "Its two long pincer horns are powerful. Once they grip an enemy, they won’t release until the foe is torn.",
+    "genus": "Stag Beetle Pokémon",
+    "heightDm": 15,
+    "weightHg": 550,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 128,
+    "name": "tauros",
+    "displayName": "Tauros",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 75,
+      "attack": 100,
+      "defense": 95,
+      "specialAttack": 40,
+      "specialDefense": 70,
+      "speed": 110
+    },
+    "abilities": [
+      {
+        "name": "intimidate",
+        "hidden": false
+      },
+      {
+        "name": "anger-point",
+        "hidden": false
+      },
+      {
+        "name": "sheer-force",
+        "hidden": true
+      }
+    ],
+    "description": "When it is about to TACKLE, it whips its body repeatedly with its three long tails.",
+    "genus": "Wild Bull Pokémon",
+    "heightDm": 14,
+    "weightHg": 884,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 129,
+    "name": "magikarp",
+    "displayName": "Magikarp",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 20,
+      "attack": 10,
+      "defense": 55,
+      "specialAttack": 15,
+      "specialDefense": 20,
+      "speed": 80
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "hidden": false
+      },
+      {
+        "name": "rattled",
+        "hidden": true
+      }
+    ],
+    "description": "It is virtually worthless in terms of both power and speed. It is the most weak and pathetic POKéMON in the world.",
+    "genus": "Fish Pokémon",
+    "heightDm": 9,
+    "weightHg": 100,
+    "captureRate": 255,
+    "battleReady": false
+  },
+  {
+    "id": 130,
+    "name": "gyarados",
+    "displayName": "Gyarados",
+    "generation": 1,
+    "types": [
+      "water",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 95,
+      "attack": 125,
+      "defense": 79,
+      "specialAttack": 60,
+      "specialDefense": 100,
+      "speed": 81
+    },
+    "abilities": [
+      {
+        "name": "intimidate",
+        "hidden": false
+      },
+      {
+        "name": "moxie",
+        "hidden": true
+      }
+    ],
+    "description": "It has an extremely aggressive nature. The HYPER BEAM it shoots from its mouth totally incinerates all targets.",
+    "genus": "Atrocious Pokémon",
+    "heightDm": 65,
+    "weightHg": 2350,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 131,
+    "name": "lapras",
+    "displayName": "Lapras",
+    "generation": 1,
+    "types": [
+      "water",
+      "ice"
+    ],
+    "baseStats": {
+      "hp": 130,
+      "attack": 85,
+      "defense": 80,
+      "specialAttack": 85,
+      "specialDefense": 95,
+      "speed": 60
+    },
+    "abilities": [
+      {
+        "name": "water-absorb",
+        "hidden": false
+      },
+      {
+        "name": "shell-armor",
+        "hidden": false
+      },
+      {
+        "name": "hydration",
+        "hidden": true
+      }
+    ],
+    "description": "Its high intelligence enables it to understand human speech. It likes to ferry people on its back.",
+    "genus": "Transport Pokémon",
+    "heightDm": 25,
+    "weightHg": 2200,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 132,
+    "name": "ditto",
+    "displayName": "Ditto",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 48,
+      "attack": 48,
+      "defense": 48,
+      "specialAttack": 48,
+      "specialDefense": 48,
+      "speed": 48
+    },
+    "abilities": [
+      {
+        "name": "limber",
+        "hidden": false
+      },
+      {
+        "name": "imposter",
+        "hidden": true
+      }
+    ],
+    "description": "It can freely recombine its own cellular structure to transform into other life- forms.",
+    "genus": "Transform Pokémon",
+    "heightDm": 3,
+    "weightHg": 40,
+    "captureRate": 35,
+    "battleReady": false
+  },
+  {
+    "id": 133,
+    "name": "eevee",
+    "displayName": "Eevee",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 55,
+      "attack": 55,
+      "defense": 50,
+      "specialAttack": 45,
+      "specialDefense": 65,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "run-away",
+        "hidden": false
+      },
+      {
+        "name": "adaptability",
+        "hidden": false
+      },
+      {
+        "name": "anticipation",
+        "hidden": true
+      }
+    ],
+    "description": "An extremely rare POKéMON that may evolve in a number of different ways depending on stimuli.",
+    "genus": "Evolution Pokémon",
+    "heightDm": 3,
+    "weightHg": 65,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 134,
+    "name": "vaporeon",
+    "displayName": "Vaporeon",
+    "generation": 1,
+    "types": [
+      "water"
+    ],
+    "baseStats": {
+      "hp": 130,
+      "attack": 65,
+      "defense": 60,
+      "specialAttack": 110,
+      "specialDefense": 95,
+      "speed": 65
+    },
+    "abilities": [
+      {
+        "name": "water-absorb",
+        "hidden": false
+      },
+      {
+        "name": "hydration",
+        "hidden": true
+      }
+    ],
+    "description": "Its body’s cellular structure is similar to the molecular composition of water. It can melt invisibly in water.",
+    "genus": "Bubble Jet Pokémon",
+    "heightDm": 10,
+    "weightHg": 290,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 135,
+    "name": "jolteon",
+    "displayName": "Jolteon",
+    "generation": 1,
+    "types": [
+      "electric"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 65,
+      "defense": 60,
+      "specialAttack": 110,
+      "specialDefense": 95,
+      "speed": 130
+    },
+    "abilities": [
+      {
+        "name": "volt-absorb",
+        "hidden": false
+      },
+      {
+        "name": "quick-feet",
+        "hidden": true
+      }
+    ],
+    "description": "If it is angered or startled, the fur all over its body bristles like sharp needles that pierce foes.",
+    "genus": "Lightning Pokémon",
+    "heightDm": 8,
+    "weightHg": 245,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 136,
+    "name": "flareon",
+    "displayName": "Flareon",
+    "generation": 1,
+    "types": [
+      "fire"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 130,
+      "defense": 60,
+      "specialAttack": 95,
+      "specialDefense": 110,
+      "speed": 65
+    },
+    "abilities": [
+      {
+        "name": "flash-fire",
+        "hidden": false
+      },
+      {
+        "name": "guts",
+        "hidden": true
+      }
+    ],
+    "description": "It has a flame bag inside its body. After inhaling deeply, it blows out flames of nearly 3,100 degrees Fahrenheit.",
+    "genus": "Flame Pokémon",
+    "heightDm": 9,
+    "weightHg": 250,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 137,
+    "name": "porygon",
+    "displayName": "Porygon",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 65,
+      "attack": 60,
+      "defense": 70,
+      "specialAttack": 85,
+      "specialDefense": 75,
+      "speed": 40
+    },
+    "abilities": [
+      {
+        "name": "trace",
+        "hidden": false
+      },
+      {
+        "name": "download",
+        "hidden": false
+      },
+      {
+        "name": "analytic",
+        "hidden": true
+      }
+    ],
+    "description": "Using the most advanced technologies, scientists finally succeeded in making the first artificial POKéMON.",
+    "genus": "Virtual Pokémon",
+    "heightDm": 8,
+    "weightHg": 365,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 138,
+    "name": "omanyte",
+    "displayName": "Omanyte",
+    "generation": 1,
+    "types": [
+      "rock",
+      "water"
+    ],
+    "baseStats": {
+      "hp": 35,
+      "attack": 40,
+      "defense": 100,
+      "specialAttack": 90,
+      "specialDefense": 55,
+      "speed": 35
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "hidden": false
+      },
+      {
+        "name": "shell-armor",
+        "hidden": false
+      },
+      {
+        "name": "weak-armor",
+        "hidden": true
+      }
+    ],
+    "description": "A prehistoric POKéMON that lived in the primordial sea, it swims by twisting its 10 tentacles about.",
+    "genus": "Spiral Pokémon",
+    "heightDm": 4,
+    "weightHg": 75,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 139,
+    "name": "omastar",
+    "displayName": "Omastar",
+    "generation": 1,
+    "types": [
+      "rock",
+      "water"
+    ],
+    "baseStats": {
+      "hp": 70,
+      "attack": 60,
+      "defense": 125,
+      "specialAttack": 115,
+      "specialDefense": 70,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "hidden": false
+      },
+      {
+        "name": "shell-armor",
+        "hidden": false
+      },
+      {
+        "name": "weak-armor",
+        "hidden": true
+      }
+    ],
+    "description": "Its tentacles are highly developed as if they are hands and feet. As soon as it ensnares prey, it bites.",
+    "genus": "Spiral Pokémon",
+    "heightDm": 10,
+    "weightHg": 350,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 140,
+    "name": "kabuto",
+    "displayName": "Kabuto",
+    "generation": 1,
+    "types": [
+      "rock",
+      "water"
+    ],
+    "baseStats": {
+      "hp": 30,
+      "attack": 80,
+      "defense": 90,
+      "specialAttack": 55,
+      "specialDefense": 45,
+      "speed": 55
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "hidden": false
+      },
+      {
+        "name": "battle-armor",
+        "hidden": false
+      },
+      {
+        "name": "weak-armor",
+        "hidden": true
+      }
+    ],
+    "description": "This POKéMON was regenerated from the fossil of an ancient creature. It protects itself with a hard shell.",
+    "genus": "Shellfish Pokémon",
+    "heightDm": 5,
+    "weightHg": 115,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 141,
+    "name": "kabutops",
+    "displayName": "Kabutops",
+    "generation": 1,
+    "types": [
+      "rock",
+      "water"
+    ],
+    "baseStats": {
+      "hp": 60,
+      "attack": 115,
+      "defense": 105,
+      "specialAttack": 65,
+      "specialDefense": 70,
+      "speed": 80
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "hidden": false
+      },
+      {
+        "name": "battle-armor",
+        "hidden": false
+      },
+      {
+        "name": "weak-armor",
+        "hidden": true
+      }
+    ],
+    "description": "It swims freely through water. It catches prey with its scythe-like arms and drains the victim’s fluids.",
+    "genus": "Shellfish Pokémon",
+    "heightDm": 13,
+    "weightHg": 405,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 142,
+    "name": "aerodactyl",
+    "displayName": "Aerodactyl",
+    "generation": 1,
+    "types": [
+      "rock",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 80,
+      "attack": 105,
+      "defense": 65,
+      "specialAttack": 60,
+      "specialDefense": 75,
+      "speed": 130
+    },
+    "abilities": [
+      {
+        "name": "rock-head",
+        "hidden": false
+      },
+      {
+        "name": "pressure",
+        "hidden": false
+      },
+      {
+        "name": "unnerve",
+        "hidden": true
+      }
+    ],
+    "description": "It was regenerated from a dinosaur’s genetic matter that was found in amber. It flies with high-pitched cries.",
+    "genus": "Fossil Pokémon",
+    "heightDm": 18,
+    "weightHg": 590,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 143,
+    "name": "snorlax",
+    "displayName": "Snorlax",
+    "generation": 1,
+    "types": [
+      "normal"
+    ],
+    "baseStats": {
+      "hp": 160,
+      "attack": 110,
+      "defense": 65,
+      "specialAttack": 65,
+      "specialDefense": 110,
+      "speed": 30
+    },
+    "abilities": [
+      {
+        "name": "immunity",
+        "hidden": false
+      },
+      {
+        "name": "thick-fat",
+        "hidden": false
+      },
+      {
+        "name": "gluttony",
+        "hidden": true
+      }
+    ],
+    "description": "It is not satisfied unless it eats over 880 pounds of food every day. When it is done eating, it goes promptly to sleep.",
+    "genus": "Sleeping Pokémon",
+    "heightDm": 21,
+    "weightHg": 4600,
+    "captureRate": 25,
+    "battleReady": false
+  },
+  {
+    "id": 144,
+    "name": "articuno",
+    "displayName": "Articuno",
+    "generation": 1,
+    "types": [
+      "ice",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 85,
+      "defense": 100,
+      "specialAttack": 95,
+      "specialDefense": 125,
+      "speed": 85
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "hidden": false
+      },
+      {
+        "name": "snow-cloak",
+        "hidden": true
+      }
+    ],
+    "description": "One of the legendary bird POKéMON. With its long tail trailing behind, its flying form is magnificent.",
+    "genus": "Freeze Pokémon",
+    "heightDm": 17,
+    "weightHg": 554,
+    "captureRate": 3,
+    "battleReady": false
+  },
+  {
+    "id": 145,
+    "name": "zapdos",
+    "displayName": "Zapdos",
+    "generation": 1,
+    "types": [
+      "electric",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 90,
+      "defense": 85,
+      "specialAttack": 125,
+      "specialDefense": 90,
+      "speed": 100
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "hidden": false
+      },
+      {
+        "name": "static",
+        "hidden": true
+      }
+    ],
+    "description": "One of the legendary bird POKéMON. While it is flying, it makes crackling and snapping sounds.",
+    "genus": "Electric Pokémon",
+    "heightDm": 16,
+    "weightHg": 526,
+    "captureRate": 3,
+    "battleReady": false
+  },
+  {
+    "id": 146,
+    "name": "moltres",
+    "displayName": "Moltres",
+    "generation": 1,
+    "types": [
+      "fire",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 90,
+      "attack": 100,
+      "defense": 90,
+      "specialAttack": 125,
+      "specialDefense": 85,
+      "speed": 90
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "hidden": false
+      },
+      {
+        "name": "flame-body",
+        "hidden": true
+      }
+    ],
+    "description": "One of the legendary bird POKéMON. Those seeing it are overwhelmed by its orange wings that seem to be on fire.",
+    "genus": "Flame Pokémon",
+    "heightDm": 20,
+    "weightHg": 600,
+    "captureRate": 3,
+    "battleReady": false
+  },
+  {
+    "id": 147,
+    "name": "dratini",
+    "displayName": "Dratini",
+    "generation": 1,
+    "types": [
+      "dragon"
+    ],
+    "baseStats": {
+      "hp": 41,
+      "attack": 64,
+      "defense": 45,
+      "specialAttack": 50,
+      "specialDefense": 50,
+      "speed": 50
+    },
+    "abilities": [
+      {
+        "name": "shed-skin",
+        "hidden": false
+      },
+      {
+        "name": "marvel-scale",
+        "hidden": true
+      }
+    ],
+    "description": "Even the young can exceed 6.5 feet in length. It grows larger by repeatedly shedding skin.",
+    "genus": "Dragon Pokémon",
+    "heightDm": 18,
+    "weightHg": 33,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 148,
+    "name": "dragonair",
+    "displayName": "Dragonair",
+    "generation": 1,
+    "types": [
+      "dragon"
+    ],
+    "baseStats": {
+      "hp": 61,
+      "attack": 84,
+      "defense": 65,
+      "specialAttack": 70,
+      "specialDefense": 70,
+      "speed": 70
+    },
+    "abilities": [
+      {
+        "name": "shed-skin",
+        "hidden": false
+      },
+      {
+        "name": "marvel-scale",
+        "hidden": true
+      }
+    ],
+    "description": "It is said to live in seas and lakes. Even though it has no wings, it has been seen flying occasionally.",
+    "genus": "Dragon Pokémon",
+    "heightDm": 40,
+    "weightHg": 165,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 149,
+    "name": "dragonite",
+    "displayName": "Dragonite",
+    "generation": 1,
+    "types": [
+      "dragon",
+      "flying"
+    ],
+    "baseStats": {
+      "hp": 91,
+      "attack": 134,
+      "defense": 95,
+      "specialAttack": 100,
+      "specialDefense": 100,
+      "speed": 80
+    },
+    "abilities": [
+      {
+        "name": "inner-focus",
+        "hidden": false
+      },
+      {
+        "name": "multiscale",
+        "hidden": true
+      }
+    ],
+    "description": "It can fly in spite of its big and bulky physique. It circles the globe in just 16 hours.",
+    "genus": "Dragon Pokémon",
+    "heightDm": 22,
+    "weightHg": 2100,
+    "captureRate": 45,
+    "battleReady": false
+  },
+  {
+    "id": 150,
+    "name": "mewtwo",
+    "displayName": "Mewtwo",
+    "generation": 1,
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 106,
+      "attack": 110,
+      "defense": 90,
+      "specialAttack": 154,
+      "specialDefense": 90,
+      "speed": 130
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "hidden": false
+      },
+      {
+        "name": "unnerve",
+        "hidden": true
+      }
+    ],
+    "description": "A POKéMON whose genetic code was repeatedly recombined for research. It turned vicious as a result.",
+    "genus": "Genetic Pokémon",
+    "heightDm": 20,
+    "weightHg": 1220,
+    "captureRate": 3,
+    "battleReady": false
+  },
+  {
+    "id": 151,
+    "name": "mew",
+    "displayName": "Mew",
+    "generation": 1,
+    "types": [
+      "psychic"
+    ],
+    "baseStats": {
+      "hp": 100,
+      "attack": 100,
+      "defense": 100,
+      "specialAttack": 100,
+      "specialDefense": 100,
+      "speed": 100
+    },
+    "abilities": [
+      {
+        "name": "synchronize",
+        "hidden": false
+      }
+    ],
+    "description": "A POKéMON of South America that was thought to have been extinct. It is very intelligent and learns any move.",
+    "genus": "New Species Pokémon",
+    "heightDm": 4,
+    "weightHg": 40,
+    "captureRate": 45,
+    "battleReady": false
+  }
+]

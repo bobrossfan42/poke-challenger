@@ -1,0 +1,7039 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-05T01:03:21.302Z",
+    "source": "Pokémon Showdown data (master branch): data/moves.ts + data/mods/gen3/moves.ts; learnsets from PokéAPI",
+    "membershipRule": "learnable by a Gen I–III Pokémon in RSE/FRLG/E version groups, or overridden by the PS Gen 3 mod",
+    "categoryRule": "Gen III physical/special split is by move type",
+    "physicalTypes": [
+      "Normal",
+      "Fighting",
+      "Flying",
+      "Poison",
+      "Ground",
+      "Rock",
+      "Bug",
+      "Ghost",
+      "Steel"
+    ],
+    "note": "Secondary effects are summaries. Phase 3 must hand-curate and validate effects for moves that become selectable; unvalidated mechanics are excluded, not approximated."
+  },
+  "count": 353,
+  "moves": [
+    {
+      "slug": "pound",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 1,
+      "type": "Normal",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "karatechop",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 2,
+      "type": "Fighting",
+      "basePower": 50,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "doubleslap",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 3,
+      "type": "Normal",
+      "basePower": 15,
+      "accuracy": 85,
+      "pp": 10,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "cometpunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 4,
+      "type": "Normal",
+      "basePower": 18,
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "megapunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 5,
+      "type": "Normal",
+      "basePower": 80,
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "payday",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 6,
+      "type": "Normal",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "firepunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 7,
+      "type": "Fire",
+      "basePower": 75,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "brn"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "icepunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 8,
+      "type": "Ice",
+      "basePower": 75,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "frz"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "thunderpunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 9,
+      "type": "Electric",
+      "basePower": 75,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "par"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "scratch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 10,
+      "type": "Normal",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "guillotine",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 12,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 30,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "razorwind",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 13,
+      "type": "Normal",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "charge",
+        "failinstruct",
+        "metronome",
+        "mirror",
+        "nosleeptalk",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "swordsdance",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 14,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "dance",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "cut",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 15,
+      "type": "Normal",
+      "basePower": 50,
+      "accuracy": 95,
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "slicing"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "gust",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 16,
+      "type": "Flying",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "distance",
+        "metronome",
+        "mirror",
+        "protect",
+        "wind"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "wingattack",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 17,
+      "type": "Flying",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "distance",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "whirlwind",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 18,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": -6,
+      "flags": [
+        "allyanim",
+        "bypasssub",
+        "failcopycat",
+        "metronome",
+        "mirror",
+        "noassist",
+        "reflectable",
+        "wind"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "fly",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 19,
+      "type": "Flying",
+      "basePower": 70,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "bind",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 20,
+      "type": "Normal",
+      "basePower": 15,
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "slam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 21,
+      "type": "Normal",
+      "basePower": 80,
+      "accuracy": 75,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "nonsky",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "vinewhip",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 22,
+      "type": "Grass",
+      "basePower": 45,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "stomp",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 23,
+      "type": "Normal",
+      "basePower": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "minimize",
+        "mirror",
+        "nonsky",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "doublekick",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 24,
+      "type": "Fighting",
+      "basePower": 30,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "multihit": "2",
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "megakick",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 25,
+      "type": "Normal",
+      "basePower": 120,
+      "accuracy": 75,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "jumpkick",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 26,
+      "type": "Fighting",
+      "basePower": 70,
+      "accuracy": 95,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "rollingkick",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 27,
+      "type": "Fighting",
+      "basePower": 60,
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "sandattack",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 28,
+      "type": "Ground",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "headbutt",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 29,
+      "type": "Normal",
+      "basePower": 70,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "hornattack",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 30,
+      "type": "Normal",
+      "basePower": 65,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "furyattack",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 31,
+      "type": "Normal",
+      "basePower": 15,
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "horndrill",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 32,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 30,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "tackle",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 33,
+      "type": "Normal",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "bodyslam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 34,
+      "type": "Normal",
+      "basePower": 85,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "minimize",
+        "mirror",
+        "nonsky",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "par"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "wrap",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 35,
+      "type": "Normal",
+      "basePower": 15,
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "takedown",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 36,
+      "type": "Normal",
+      "basePower": 90,
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "thrash",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 37,
+      "type": "Normal",
+      "basePower": 120,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "failinstruct",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "doubleedge",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 38,
+      "type": "Normal",
+      "basePower": 120,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "tailwhip",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 39,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "poisonsting",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 40,
+      "type": "Poison",
+      "basePower": 15,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "psn"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "twineedle",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 41,
+      "type": "Bug",
+      "basePower": 25,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "multihit": "2",
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 20,
+        "status": "psn"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "pinmissile",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 42,
+      "type": "Bug",
+      "basePower": 25,
+      "accuracy": 95,
+      "pp": 20,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "leer",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 43,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "bite",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 44,
+      "type": "Dark",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "bite",
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "growl",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 45,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "roar",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 46,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": -6,
+      "flags": [
+        "allyanim",
+        "bypasssub",
+        "failcopycat",
+        "metronome",
+        "mirror",
+        "noassist",
+        "reflectable",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "sing",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 47,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 55,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "supersonic",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 48,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 55,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "sonicboom",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 49,
+      "type": "Normal",
+      "basePower": 20,
+      "fixedDamage": true,
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "disable",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 50,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 55,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "acid",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 51,
+      "type": "Poison",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "flags": [],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "def": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "ember",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 52,
+      "type": "Fire",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "brn"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "flamethrower",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 53,
+      "type": "Fire",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "brn"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "mist",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 54,
+      "type": "Ice",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "watergun",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 55,
+      "type": "Water",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "hydropump",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 56,
+      "type": "Water",
+      "basePower": 110,
+      "accuracy": 80,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "surf",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 57,
+      "type": "Water",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "icebeam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 58,
+      "type": "Ice",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "frz"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "blizzard",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 59,
+      "type": "Ice",
+      "basePower": 110,
+      "accuracy": 70,
+      "pp": 5,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "psybeam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 60,
+      "type": "Psychic",
+      "basePower": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "complex": true
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "bubblebeam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 61,
+      "type": "Water",
+      "basePower": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "spe": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "aurorabeam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 62,
+      "type": "Ice",
+      "basePower": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "atk": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "hyperbeam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 63,
+      "type": "Normal",
+      "basePower": 150,
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "recharge"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "peck",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 64,
+      "type": "Flying",
+      "basePower": 35,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "distance",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "drillpeck",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 65,
+      "type": "Flying",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "distance",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "submission",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 66,
+      "type": "Fighting",
+      "basePower": 80,
+      "accuracy": 80,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "lowkick",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 67,
+      "type": "Fighting",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "counter",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 68,
+      "type": "Fighting",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "seismictoss",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 69,
+      "type": "Fighting",
+      "basePower": "level",
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "nonsky",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "strength",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 70,
+      "type": "Normal",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "absorb",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 71,
+      "type": "Grass",
+      "basePower": 20,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "megadrain",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 72,
+      "type": "Grass",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "leechseed",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 73,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "growth",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 74,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "razorleaf",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 75,
+      "type": "Grass",
+      "basePower": 55,
+      "accuracy": 95,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "slicing"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "solarbeam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 76,
+      "type": "Grass",
+      "basePower": 120,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "charge",
+        "failinstruct",
+        "metronome",
+        "mirror",
+        "nosleeptalk",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "poisonpowder",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 77,
+      "type": "Poison",
+      "basePower": 0,
+      "accuracy": 75,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "powder",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "stunspore",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 78,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": 75,
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "powder",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "sleeppowder",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 79,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": 75,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "powder",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "petaldance",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 80,
+      "type": "Grass",
+      "basePower": 70,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "stringshot",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 81,
+      "type": "Bug",
+      "basePower": 0,
+      "accuracy": 95,
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "dragonrage",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 82,
+      "type": "Dragon",
+      "basePower": 40,
+      "fixedDamage": true,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "firespin",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 83,
+      "type": "Fire",
+      "basePower": 35,
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "thundershock",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 84,
+      "type": "Electric",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "par"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "thunderbolt",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 85,
+      "type": "Electric",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "par"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "thunderwave",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 86,
+      "type": "Electric",
+      "basePower": 0,
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "thunder",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 87,
+      "type": "Electric",
+      "basePower": 110,
+      "accuracy": 70,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "par"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "rockthrow",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 88,
+      "type": "Rock",
+      "basePower": 50,
+      "accuracy": 90,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "earthquake",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 89,
+      "type": "Ground",
+      "basePower": 100,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "nonsky",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "fissure",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 90,
+      "type": "Ground",
+      "basePower": 0,
+      "accuracy": 30,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "nonsky",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "dig",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 91,
+      "type": "Ground",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "toxic",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 92,
+      "type": "Poison",
+      "basePower": 0,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "confusion",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 93,
+      "type": "Psychic",
+      "basePower": 50,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "complex": true
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "psychic",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 94,
+      "type": "Psychic",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "spd": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "hypnosis",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 95,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": 60,
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "meditate",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 96,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "agility",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 97,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "quickattack",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 98,
+      "type": "Normal",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 1,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "rage",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 99,
+      "type": "Normal",
+      "basePower": 20,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "teleport",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 100,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": -6,
+      "flags": [
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "nightshade",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 101,
+      "type": "Ghost",
+      "basePower": "level",
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "mimic",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 102,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "bypasssub",
+        "failencore",
+        "failmimic",
+        "noassist",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "screech",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 103,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 85,
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "doubleteam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 104,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "recover",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 105,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "harden",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 106,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "minimize",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 107,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "smokescreen",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 108,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "confuseray",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 109,
+      "type": "Ghost",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "withdraw",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 110,
+      "type": "Water",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "defensecurl",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 111,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "barrier",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 112,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "lightscreen",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 113,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "haze",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 114,
+      "type": "Ice",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "reflect",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 115,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "focusenergy",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 116,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "bide",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 117,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "metronome",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 118,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "failcopycat",
+        "failencore",
+        "failinstruct",
+        "failmimic",
+        "noassist",
+        "nosleeptalk"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "mirrormove",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 119,
+      "type": "Flying",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "failencore",
+        "metronome",
+        "noassist",
+        "nosleeptalk"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "selfdestruct",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 120,
+      "type": "Normal",
+      "basePower": 200,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "noparentalbond",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "eggbomb",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 121,
+      "type": "Normal",
+      "basePower": 100,
+      "accuracy": 75,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "bullet",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "lick",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 122,
+      "type": "Ghost",
+      "basePower": 30,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "par"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "smog",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 123,
+      "type": "Poison",
+      "basePower": 30,
+      "accuracy": 70,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 40,
+        "status": "psn"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "sludge",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 124,
+      "type": "Poison",
+      "basePower": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "psn"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "boneclub",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 125,
+      "type": "Ground",
+      "basePower": 65,
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "fireblast",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 126,
+      "type": "Fire",
+      "basePower": 110,
+      "accuracy": 85,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "brn"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "waterfall",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 127,
+      "type": "Water",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "clamp",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 128,
+      "type": "Water",
+      "basePower": 35,
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "swift",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 129,
+      "type": "Normal",
+      "basePower": 60,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "skullbash",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 130,
+      "type": "Normal",
+      "basePower": 130,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "charge",
+        "contact",
+        "failinstruct",
+        "metronome",
+        "mirror",
+        "nosleeptalk",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "spikecannon",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 131,
+      "type": "Normal",
+      "basePower": 20,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "constrict",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 132,
+      "type": "Normal",
+      "basePower": 10,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "spe": -1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "amnesia",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 133,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "kinesis",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 134,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": 80,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "softboiled",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 135,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "highjumpkick",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 136,
+      "type": "Fighting",
+      "basePower": 85,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "glare",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 137,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "dreameater",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 138,
+      "type": "Psychic",
+      "basePower": 100,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "poisongas",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 139,
+      "type": "Poison",
+      "basePower": 0,
+      "accuracy": 90,
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "barrage",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 140,
+      "type": "Normal",
+      "basePower": 15,
+      "accuracy": 85,
+      "pp": 20,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "bullet",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "leechlife",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 141,
+      "type": "Bug",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "heal",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "lovelykiss",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 142,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 75,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "skyattack",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 143,
+      "type": "Flying",
+      "basePower": 140,
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "charge",
+        "distance",
+        "failinstruct",
+        "metronome",
+        "mirror",
+        "nosleeptalk",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "transform",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 144,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "failcopycat",
+        "failencore",
+        "failinstruct",
+        "failmimic",
+        "noassist"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "bubble",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 145,
+      "type": "Water",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "spe": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "dizzypunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 146,
+      "type": "Normal",
+      "basePower": 70,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": {
+        "chance": 20,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "spore",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 147,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "powder",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "flash",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 148,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 70,
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "psywave",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 149,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "splash",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 150,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "gravity",
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "acidarmor",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 151,
+      "type": "Poison",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "crabhammer",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 152,
+      "type": "Water",
+      "basePower": 100,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "explosion",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 153,
+      "type": "Normal",
+      "basePower": 250,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "noparentalbond",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "furyswipes",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 154,
+      "type": "Normal",
+      "basePower": 18,
+      "accuracy": 80,
+      "pp": 15,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "bonemerang",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 155,
+      "type": "Ground",
+      "basePower": 50,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "multihit": "2",
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "rest",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 156,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "rockslide",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 157,
+      "type": "Rock",
+      "basePower": 75,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "hyperfang",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 158,
+      "type": "Normal",
+      "basePower": 80,
+      "accuracy": 90,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "bite",
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "sharpen",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 159,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "conversion",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 160,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "triattack",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 161,
+      "type": "Normal",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 20,
+        "complex": true
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "superfang",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 162,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "slash",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 163,
+      "type": "Normal",
+      "basePower": 70,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "slicing"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "substitute",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 164,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "nonsky",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "struggle",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 165,
+      "type": "Normal",
+      "basePower": 50,
+      "accuracy": 100,
+      "pp": 1,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "failencore",
+        "failmimic",
+        "noassist",
+        "nosketch",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "sketch",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 166,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 1,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "failencore",
+        "failmimic",
+        "noassist",
+        "nosketch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "triplekick",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 167,
+      "type": "Fighting",
+      "basePower": 10,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "multihit": "3",
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "thief",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 168,
+      "type": "Dark",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "failcopycat",
+        "failmefirst",
+        "mirror",
+        "noassist",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "spiderweb",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 169,
+      "type": "Bug",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "mindreader",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 170,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "nightmare",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 171,
+      "type": "Ghost",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "flamewheel",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 172,
+      "type": "Fire",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "defrost",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "brn"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "snore",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 173,
+      "type": "Normal",
+      "basePower": 50,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "mirror",
+        "protect",
+        "sound"
+      ],
+      "secondary": {
+        "chance": 30,
+        "complex": true
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "curse",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 174,
+      "type": "Ghost",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "flail",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 175,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "conversion2",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 176,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 30,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "aeroblast",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 177,
+      "type": "Flying",
+      "basePower": 100,
+      "accuracy": 95,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "distance",
+        "metronome",
+        "mirror",
+        "protect",
+        "wind"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "cottonspore",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 178,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "powder",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "reversal",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 179,
+      "type": "Fighting",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "spite",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 180,
+      "type": "Ghost",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "powdersnow",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 181,
+      "type": "Ice",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "frz"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "protect",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 182,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 4,
+      "flags": [
+        "failcopycat",
+        "noassist"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "machpunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 183,
+      "type": "Fighting",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 1,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "scaryface",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 184,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "feintattack",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 185,
+      "type": "Dark",
+      "basePower": 60,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "sweetkiss",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 186,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 75,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "bellydrum",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 187,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "sludgebomb",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 188,
+      "type": "Poison",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "bullet",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "psn"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "mudslap",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 189,
+      "type": "Ground",
+      "basePower": 20,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 100,
+        "boosts": {
+          "accuracy": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "octazooka",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 190,
+      "type": "Water",
+      "basePower": 65,
+      "accuracy": 85,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "bullet",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 50,
+        "boosts": {
+          "accuracy": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "spikes",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 191,
+      "type": "Ground",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mustpressure",
+        "nonsky",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "zapcannon",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 192,
+      "type": "Electric",
+      "basePower": 100,
+      "accuracy": 50,
+      "pp": 5,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "foresight",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 193,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "destinybond",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 194,
+      "type": "Ghost",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "failcopycat",
+        "noassist"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "perishsong",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 195,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "distance",
+        "metronome",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "icywind",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 196,
+      "type": "Ice",
+      "basePower": 55,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "wind"
+      ],
+      "secondary": {
+        "chance": 100,
+        "boosts": {
+          "spe": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "detect",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 197,
+      "type": "Fighting",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 4,
+      "flags": [
+        "failcopycat",
+        "noassist"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "bonerush",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 198,
+      "type": "Ground",
+      "basePower": 25,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "lockon",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 199,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "outrage",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 200,
+      "type": "Dragon",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "sandstorm",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 201,
+      "type": "Rock",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "wind"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "gigadrain",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 202,
+      "type": "Grass",
+      "basePower": 75,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "endure",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 203,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 4,
+      "flags": [
+        "failcopycat",
+        "noassist"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "charm",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 204,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "rollout",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 205,
+      "type": "Rock",
+      "basePower": 30,
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "failinstruct",
+        "metronome",
+        "mirror",
+        "noparentalbond",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "falseswipe",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 206,
+      "type": "Normal",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "swagger",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 207,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "milkdrink",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 208,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "spark",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 209,
+      "type": "Electric",
+      "basePower": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "par"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "furycutter",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 210,
+      "type": "Bug",
+      "basePower": 40,
+      "accuracy": 95,
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "steelwing",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 211,
+      "type": "Steel",
+      "basePower": 70,
+      "accuracy": 90,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "def": 1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "meanlook",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 212,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "attract",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 213,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "sleeptalk",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 214,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "healbell",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 215,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "distance",
+        "metronome",
+        "snatch",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "return",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 216,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "present",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 217,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 90,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "frustration",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 218,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "safeguard",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 219,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "painsplit",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 220,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "sacredfire",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 221,
+      "type": "Fire",
+      "basePower": 100,
+      "accuracy": 95,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "defrost",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 50,
+        "status": "brn"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "magnitude",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 222,
+      "type": "Ground",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "nonsky",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "dynamicpunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 223,
+      "type": "Fighting",
+      "basePower": 100,
+      "accuracy": 50,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": {
+        "chance": 100,
+        "complex": true
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "megahorn",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 224,
+      "type": "Bug",
+      "basePower": 120,
+      "accuracy": 85,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "dragonbreath",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 225,
+      "type": "Dragon",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "par"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "batonpass",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 226,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "encore",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 227,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "pursuit",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 228,
+      "type": "Dark",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "rapidspin",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 229,
+      "type": "Normal",
+      "basePower": 50,
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 100,
+        "boosts": {
+          "spe": 1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "sweetscent",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 230,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "irontail",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 231,
+      "type": "Steel",
+      "basePower": 100,
+      "accuracy": 75,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "boosts": {
+          "def": -1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "metalclaw",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 232,
+      "type": "Steel",
+      "basePower": 50,
+      "accuracy": 95,
+      "pp": 35,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "atk": 1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "vitalthrow",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 233,
+      "type": "Fighting",
+      "basePower": 70,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": -1,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "morningsun",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 234,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "synthesis",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 235,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "moonlight",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 236,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "hiddenpower",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 237,
+      "type": "Normal",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "crosschop",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 238,
+      "type": "Fighting",
+      "basePower": 100,
+      "accuracy": 80,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "twister",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 239,
+      "type": "Dragon",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "wind"
+      ],
+      "secondary": {
+        "chance": 20,
+        "complex": true
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "raindance",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 240,
+      "type": "Water",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "sunnyday",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 241,
+      "type": "Fire",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "crunch",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 242,
+      "type": "Dark",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": {
+        "chance": 20,
+        "boosts": {
+          "spd": -1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "mirrorcoat",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 243,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "psychup",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 244,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "bypasssub",
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "extremespeed",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 245,
+      "type": "Normal",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 2,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "ancientpower",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 246,
+      "type": "Rock",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "shadowball",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 247,
+      "type": "Ghost",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "bullet",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 20,
+        "boosts": {
+          "spd": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "futuresight",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 248,
+      "type": "Psychic",
+      "basePower": 120,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "futuremove",
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "rocksmash",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 249,
+      "type": "Fighting",
+      "basePower": 20,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "whirlpool",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 250,
+      "type": "Water",
+      "basePower": 35,
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "beatup",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 251,
+      "type": "Dark",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "fakeout",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 252,
+      "type": "Normal",
+      "basePower": 40,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "uproar",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 253,
+      "type": "Normal",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "stockpile",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 254,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "spitup",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 255,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "swallow",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 256,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "heatwave",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 257,
+      "type": "Fire",
+      "basePower": 95,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "wind"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "brn"
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "hail",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 258,
+      "type": "Ice",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "torment",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 259,
+      "type": "Dark",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "flatter",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 260,
+      "type": "Dark",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "willowisp",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 261,
+      "type": "Fire",
+      "basePower": 0,
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "memento",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 262,
+      "type": "Dark",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "facade",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 263,
+      "type": "Normal",
+      "basePower": 70,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "focuspunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 264,
+      "type": "Fighting",
+      "basePower": 150,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": -3,
+      "flags": [
+        "contact",
+        "failcopycat",
+        "failinstruct",
+        "failmefirst",
+        "noassist",
+        "nosleeptalk",
+        "protect",
+        "punch"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "smellingsalts",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 265,
+      "type": "Normal",
+      "basePower": 70,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "followme",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 266,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "naturepower",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 267,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 95,
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "charge",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 268,
+      "type": "Electric",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "taunt",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 269,
+      "type": "Dark",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "helpinghand",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 270,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 5,
+      "flags": [
+        "bypasssub",
+        "failcopycat",
+        "noassist"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "trick",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 271,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "failcopycat",
+        "mirror",
+        "noassist",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "roleplay",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 272,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "bypasssub",
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "wish",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 273,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "assist",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 274,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "noassist",
+        "nosleeptalk"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "ingrain",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 275,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "nonsky",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "superpower",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 276,
+      "type": "Fighting",
+      "basePower": 120,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "magiccoat",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 277,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 15,
+      "priority": 4,
+      "flags": [
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "recycle",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 278,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "revenge",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 279,
+      "type": "Fighting",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": -4,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "brickbreak",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 280,
+      "type": "Fighting",
+      "basePower": 75,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "yawn",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 281,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "knockoff",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 282,
+      "type": "Dark",
+      "basePower": 65,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "endeavor",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 283,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "noparentalbond",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "eruption",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 284,
+      "type": "Fire",
+      "basePower": 150,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "skillswap",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 285,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "imprison",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 286,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mustpressure",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "refresh",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 287,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "grudge",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 288,
+      "type": "Ghost",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "snatch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 289,
+      "type": "Dark",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 10,
+      "priority": 4,
+      "flags": [
+        "bypasssub",
+        "failcopycat",
+        "mustpressure",
+        "noassist"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "secretpower",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 290,
+      "type": "Normal",
+      "basePower": 70,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "par"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "dive",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 291,
+      "type": "Water",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "armthrust",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 292,
+      "type": "Fighting",
+      "basePower": 15,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "camouflage",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 293,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "tailglow",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 294,
+      "type": "Bug",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "lusterpurge",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 295,
+      "type": "Psychic",
+      "basePower": 95,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 50,
+        "boosts": {
+          "spd": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "mistball",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 296,
+      "type": "Psychic",
+      "basePower": 95,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "bullet",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 50,
+        "boosts": {
+          "spa": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "featherdance",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 297,
+      "type": "Flying",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "dance",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "teeterdance",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 298,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "blazekick",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 299,
+      "type": "Fire",
+      "basePower": 85,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "brn"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "mudsport",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 300,
+      "type": "Ground",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "nonsky"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "iceball",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 301,
+      "type": "Ice",
+      "basePower": 30,
+      "accuracy": 90,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "bullet",
+        "contact",
+        "failinstruct",
+        "metronome",
+        "mirror",
+        "noparentalbond",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "needlearm",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 302,
+      "type": "Grass",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "minimize",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "slackoff",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 303,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "heal",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "hypervoice",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 304,
+      "type": "Normal",
+      "basePower": 90,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "poisonfang",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 305,
+      "type": "Poison",
+      "basePower": 50,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "bite",
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 50,
+        "status": "tox"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "crushclaw",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 306,
+      "type": "Normal",
+      "basePower": 75,
+      "accuracy": 95,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 50,
+        "boosts": {
+          "def": -1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "blastburn",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 307,
+      "type": "Fire",
+      "basePower": 150,
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "recharge"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "hydrocannon",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 308,
+      "type": "Water",
+      "basePower": 150,
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "recharge"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "meteormash",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 309,
+      "type": "Steel",
+      "basePower": 90,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": {
+        "chance": 20,
+        "boosts": {
+          "atk": 1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "astonish",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 310,
+      "type": "Ghost",
+      "basePower": 30,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "minimize",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "weatherball",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 311,
+      "type": "Normal",
+      "basePower": 50,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "aromatherapy",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 312,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "distance",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "faketears",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 313,
+      "type": "Dark",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "aircutter",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 314,
+      "type": "Flying",
+      "basePower": 60,
+      "accuracy": 95,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect",
+        "slicing",
+        "wind"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "overheat",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 315,
+      "type": "Fire",
+      "basePower": 130,
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "odorsleuth",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 316,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "rocktomb",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 317,
+      "type": "Rock",
+      "basePower": 60,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 100,
+        "boosts": {
+          "spe": -1
+        }
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "silverwind",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 318,
+      "type": "Bug",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "boosts": {
+          "atk": 1,
+          "def": 1,
+          "spa": 1,
+          "spd": 1,
+          "spe": 1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "metalsound",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 319,
+      "type": "Steel",
+      "basePower": 0,
+      "accuracy": 85,
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "allyanim",
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "grasswhistle",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 320,
+      "type": "Grass",
+      "basePower": 0,
+      "accuracy": 55,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "tickle",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 321,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "bypasssub",
+        "metronome",
+        "mirror",
+        "protect",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "cosmicpower",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 322,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "waterspout",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 323,
+      "type": "Water",
+      "basePower": 150,
+      "accuracy": 100,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "signalbeam",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 324,
+      "type": "Bug",
+      "basePower": 75,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "complex": true
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "shadowpunch",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 325,
+      "type": "Ghost",
+      "basePower": 60,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "extrasensory",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 326,
+      "type": "Psychic",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "minimize",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "skyuppercut",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 327,
+      "type": "Fighting",
+      "basePower": 85,
+      "accuracy": 90,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect",
+        "punch"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "sandtomb",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 328,
+      "type": "Ground",
+      "basePower": 35,
+      "accuracy": 85,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "sheercold",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 329,
+      "type": "Ice",
+      "basePower": 0,
+      "accuracy": 30,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "muddywater",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 330,
+      "type": "Water",
+      "basePower": 90,
+      "accuracy": 85,
+      "pp": 10,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "nonsky",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "boosts": {
+          "accuracy": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "bulletseed",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 331,
+      "type": "Grass",
+      "basePower": 25,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "bullet",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "aerialace",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 332,
+      "type": "Flying",
+      "basePower": 60,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "distance",
+        "metronome",
+        "mirror",
+        "protect",
+        "slicing"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "iciclespear",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 333,
+      "type": "Ice",
+      "basePower": 25,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "irondefense",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 334,
+      "type": "Steel",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "block",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 335,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "reflectable"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "howl",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 336,
+      "type": "Normal",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 40,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch",
+        "sound"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "dragonclaw",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 337,
+      "type": "Dragon",
+      "basePower": 80,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "frenzyplant",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 338,
+      "type": "Grass",
+      "basePower": 150,
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "nonsky",
+        "protect",
+        "recharge"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "bulkup",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 339,
+      "type": "Fighting",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "bounce",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 340,
+      "type": "Flying",
+      "basePower": 85,
+      "accuracy": 85,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "charge",
+        "contact",
+        "distance",
+        "failinstruct",
+        "gravity",
+        "metronome",
+        "mirror",
+        "noassist",
+        "nosleeptalk",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 30,
+        "status": "par"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "mudshot",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 341,
+      "type": "Ground",
+      "basePower": 55,
+      "accuracy": 95,
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 100,
+        "boosts": {
+          "spe": -1
+        }
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "poisontail",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 342,
+      "type": "Poison",
+      "basePower": 50,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "contact",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": {
+        "chance": 10,
+        "status": "psn"
+      },
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "covet",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Physical",
+      "num": 343,
+      "type": "Normal",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "flags": [
+        "mirror",
+        "noassist",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "volttackle",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 344,
+      "type": "Electric",
+      "basePower": 120,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "magicalleaf",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 345,
+      "type": "Grass",
+      "basePower": 60,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "watersport",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 346,
+      "type": "Water",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 15,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "nonsky"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "calmmind",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 347,
+      "type": "Psychic",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "leafblade",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 348,
+      "type": "Grass",
+      "basePower": 70,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "flags": [],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "dragondance",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 349,
+      "type": "Dragon",
+      "basePower": 0,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "dance",
+        "metronome",
+        "snatch"
+      ],
+      "secondary": null,
+      "modernCategory": "Status"
+    },
+    {
+      "slug": "rockblast",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Physical",
+      "num": 350,
+      "type": "Rock",
+      "basePower": 25,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "multihit": " ",
+      "flags": [
+        "bullet",
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "shockwave",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 351,
+      "type": "Electric",
+      "basePower": 60,
+      "accuracy": "always",
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "waterpulse",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 352,
+      "type": "Water",
+      "basePower": 60,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "flags": [
+        "distance",
+        "metronome",
+        "mirror",
+        "protect",
+        "pulse"
+      ],
+      "secondary": {
+        "chance": 20,
+        "complex": true
+      },
+      "modernCategory": "Special"
+    },
+    {
+      "slug": "doomdesire",
+      "inGen3": true,
+      "gen3Override": true,
+      "category": "Special",
+      "num": 353,
+      "type": "???",
+      "basePower": 120,
+      "accuracy": 85,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "futuremove",
+        "metronome"
+      ],
+      "secondary": null,
+      "modernCategory": "Physical"
+    },
+    {
+      "slug": "psychoboost",
+      "inGen3": true,
+      "gen3Override": false,
+      "category": "Special",
+      "num": 354,
+      "type": "Psychic",
+      "basePower": 140,
+      "accuracy": 90,
+      "pp": 5,
+      "priority": 0,
+      "flags": [
+        "metronome",
+        "mirror",
+        "protect"
+      ],
+      "secondary": null,
+      "modernCategory": "Special"
+    }
+  ]
+}

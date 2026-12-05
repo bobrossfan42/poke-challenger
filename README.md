@@ -78,6 +78,31 @@ npm test          # Run automated tests once
 npm run test:watch  # Run tests in watch mode
 ```
 
+### Data Pipeline (build-time only)
+
+Pokémon data is fetched and normalized into local datasets — **the app and
+battle engine never call external APIs at runtime**:
+
+```bash
+npm run data:pokedex     # 151-species Pokédex → src/data/pokedex/pokedex-151.json
+npm run data:sprites     # Gen V BW animated sprites → public/sprites/bw/
+npm run data:gen3-moves  # Gen III move table → src/data/gen3/gen3-moves.json
+```
+
+Sources and historical-accuracy rules:
+
+- **PokéAPI** — species data; FireRed/LeafGreen flavor text preferred; Gen III
+  type overrides applied for species retyped in Gen VI (no Fairy type).
+- **Pokémon Showdown data (master branch)** — `data/moves.ts` merged with the
+  Gen 3 mod (`data/mods/gen3/moves.ts`), which is an override layer with
+  Gen III values (e.g. Dig = 60 power in Gen II–III). Gen III membership is
+  determined by Gen III learnsets across the Gen I–III roster, not move numbers
+  (the national move index is not chronological).
+- **PokeAPI/sprites** — Black/White animated front and back sprites, hosted
+  locally with a remote fallback.
+
+Data integrity is enforced by `tests/data.test.js`.
+
 ## Development Roadmap
 
 1. **Phase 1 — Foundation and Core UI:** project structure, Vite, design system, pages and navigation, views. *(in progress)*
@@ -94,6 +119,7 @@ Prompts used at each development stage and their outcomes are documented here as
 
 - **Project setup:** Initialized Git, Vite vanilla JavaScript scaffold, Vitest, base project structure, and this README.
 - **Phase 1, Step 2 — Core UI:** Built the three pages (Login, Main Project, Contact), hash-based navigation, the "lab console" design system (CSS custom properties, Gen III type colors), and the five Main Project views (Gym Selection, Team Preparation, Battle Arena, Results, Pokédex) using clearly-marked placeholder data. Added unit tests for the router and form validation. Authentication is mocked in-memory until Phase 5 (Firebase); all battle surfaces are presentation-only until Phase 3 (engine).
+- **Phase 2 — Pokémon Data:** Built the build-time data pipeline: normalized 151-species Pokédex (PokéAPI, FireRed/LeafGreen flavor text, Gen III type corrections for Gen VI Fairy retypes), 353-move Generation III move table (Pokémon Showdown base data + Gen 3 override layer, category derived from type, special damage rules captured), and 302 locally hosted animated Black/White sprites with remote fallback. Rewrote the Pokédex view for the full 151 with search, type filter, and a detail panel. Added data integrity tests (20 tests total).
 
 ## Notes
 

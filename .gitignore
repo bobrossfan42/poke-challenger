@@ -20,6 +20,9 @@ dist-ssr
 # Test coverage
 coverage
 
+# Build-time fetch caches (regenerable via npm run data:*)
+scripts/cache
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

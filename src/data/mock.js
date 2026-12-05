@@ -10,12 +10,11 @@
  * PokeAPI/sprites repository (Gen V Black/White animated) for preview only.
  */
 
-const SPRITE_BASE =
-  'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated';
+import { frontSpritePath } from './sprites.js';
 
-/** Animated Gen V front sprite URL for a national dex number (placeholder). */
+/** Animated Gen V front sprite path for a national dex number (placeholder views). */
 export function spriteUrl(id) {
-  return `${SPRITE_BASE}/${id}.gif`;
+  return frontSpritePath(id);
 }
 
 /* ------------------------------------------------------------------ */
