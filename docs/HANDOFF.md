@@ -33,11 +33,27 @@
 | Dev server | `npm run dev` → http://localhost:5173 (user watches progress live; HMR) |
 | Tests | `npm test` (or `npm run test:watch`) |
 | Build | `npm run build` — must stay green |
-| Data pipeline | `npm run data:pokedex` / `data:sprites` / `data:gen3-moves` (build-time only; no runtime API calls) |
+| Data pipeline | `npm run data:pokedex` / `data:sprites` / `data:gen3-moves` / `data:trainers` (build-time only; no runtime API calls) |
 
 Git history (newest first): `c6f854f` spec doc → `548cd2e` arena hover fix → `4db471c` 2×2 arena → `9e5fa9e` Phase 2 data → `f0184aa` core UI → `a0a7b48` scaffold.
 
-## 3. Current Stage: PHASE 3 — BATTLE ENGINE (COMPLETE, committed + pushed)
+## 3. Current Stage: PHASE 4 — GYM CHALLENGE SYSTEM (in progress)
+
+Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
+- **4.1 DONE:** `src/data/gyms/pewter-gym.json` (linear 5-trainer route + Brock leader,
+  9-species player pool, fixed item allotment 2×Potion+1×Full Heal) + `tests/gym.test.js`;
+  Gen III move-value corrections (Tackle 35/95, Bubble 20, Vine Whip 35) in
+  `fetch-gen3-moves.mjs` (`GEN3_VALUE_OVERRIDES`).
+- **Trainer sprites DONE:** `scripts/fetch-trainers.mjs` + `src/data/trainerSprites.js`
+  (authentic FRLG portraits); config `sprite` keys; `npm run data:trainers`.
+- **Open user questions (asked, awaiting answers):** (1) Brock's FRLG Geodude/Onix have Rock
+  Head (unimplemented) — config currently uses Sturdy on Geodude, null on Onix; implement Rock
+  Head or keep? (2) Leader fields exactly 3 per spec §2.3 — Graveler Lv16 added to Brock's
+  canonical Geodude/Onix. OK?
+- **Next:** 4.2 `src/state/challenge.js` persistent state; 4.3 items engine + item sprites;
+  4.4 Battle Arena wiring; 4.5 battle environment + attack animations; 4.6 balance harness.
+
+## 3a. Phase 3 detail (COMPLETE, committed + pushed)
 
 ### Test state
 
@@ -143,6 +159,12 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
   (Seismic Toss='level', Dragon Rage=40 fixed).
 - `scripts/fetch-sprites.mjs` → `public/sprites/bw/{front,back}/{id}.gif` (302 files, 12 MB, committed).
   `src/data/sprites.js` = local-first with remote GitHub fallback.
+- `scripts/fetch-trainers.mjs` → `public/trainers/frlg/{classKey}.png` — authentic FRLG trainer
+  battle portraits from pret/pokefirered (`graphics/trainers/front_pics/`, 64×64 indexed PNGs,
+  browser-ready, no conversion). Class keys registered in `TRAINER_CLASSES` (script) and
+  `src/data/trainerSprites.js` (app resolver, local-first + remote fallback); gym configs
+  reference trainers via a `sprite` key; tests assert config↔resolver↔disk agreement.
+  Note: FRLG renamed Jr. Trainer → "School Kid"; Pewter uses School Kid accordingly.
 - Fetch caches live in gitignored `scripts/cache/` (regenerable).
 - PS source files mix single/double quotes; the parser in `fetch-gen3-moves.mjs` handles both.
 - **Do NOT parse PS 2026 `data/typechart.ts`** — refactored, unfamiliar encoding.

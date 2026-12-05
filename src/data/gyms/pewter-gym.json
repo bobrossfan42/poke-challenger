@@ -3,7 +3,7 @@
     "id": "pewter",
     "schemaVersion": 1,
     "note": "First Gym Challenge — Pewter City, Rock-type. Linear trainer route in fixed order (spec §2.1/§2.3), exactly like a mainline route: five Gym Trainers in order, then the Gym Leader with exactly three Pokémon.",
-    "dataSources": "Species/types/base stats: src/data/pokedex/pokedex-151.json (Phase 2). Move numbers: src/data/gen3/gen3-moves.json (Phase 2, Gen III corrections). Learnsets: hand-verified against Bulbapedia Generation III learnset tables and Serebii (FRLG columns) in the Phase 4 planning session — every move below is learnable at or below the Pokémon's configured level. Brock's FRLG team (Geodude Lv12 / Onix Lv14) per Bulbapedia; our Leader fields three Pokémon per spec §2.3, so Graveler joins the canonical Rock lineup."
+    "dataSources": "Species/types/base stats: src/data/pokedex/pokedex-151.json (Phase 2). Move numbers: src/data/gen3/gen3-moves.json (Phase 2, Gen III corrections). Learnsets: hand-verified against Bulbapedia Generation III learnset tables and Serebii (FRLG columns) in the Phase 4 planning session — every move below is learnable at or below the Pokémon's configured level. Brock's FRLG team (Geodude Lv12 / Onix Lv14) per Bulbapedia; our Leader fields three Pokémon per spec §2.3, so Graveler joins the canonical Rock lineup. Trainer portraits: authentic FRLG battle sprites via scripts/fetch-trainers.mjs (pret/pokefirered); `sprite` keys resolve through src/data/trainerSprites.js."
   },
   "gym": {
     "id": "pewter",
@@ -83,7 +83,7 @@
     {
       "index": 1,
       "kind": "trainer",
-      "trainer": { "name": "Youngster Milo", "class": "Youngster" },
+      "trainer": { "name": "Youngster Milo", "class": "Youngster", "sprite": "youngster" },
       "intro": "Hey! My Rattata is small but it's got heart! Let's battle!",
       "defeat": "Aww, Rattata! You must've gotten a strong team…",
       "team": [
@@ -93,7 +93,7 @@
     {
       "index": 2,
       "kind": "trainer",
-      "trainer": { "name": "Lass Dana", "class": "Lass" },
+      "trainer": { "name": "Lass Dana", "class": "Lass", "sprite": "lass" },
       "intro": "Hihi! Double battle feel incoming — Pidgey first!",
       "defeat": "You were stronger than you let on. Nice one!",
       "team": [
@@ -104,7 +104,7 @@
     {
       "index": 3,
       "kind": "trainer",
-      "trainer": { "name": "Picnicker Amy", "class": "Picnicker" },
+      "trainer": { "name": "Picnicker Amy", "class": "Picnicker", "sprite": "picnicker" },
       "intro": "I stopped here for a picnic… but a challenge is better than a sandwich!",
       "defeat": "Well played. The path ahead gets rocky, literally.",
       "team": [
@@ -115,7 +115,7 @@
     {
       "index": 4,
       "kind": "trainer",
-      "trainer": { "name": "Junior Trainer Cole", "class": "Junior Trainer" },
+      "trainer": { "name": "School Kid Cole", "class": "School Kid", "sprite": "schoolkid" },
       "intro": "I've been training for the Gym Leader all week. No mercy!",
       "defeat": "Sparking… okay, fine, you win. Brock won't go easy on you!",
       "team": [
@@ -126,7 +126,7 @@
     {
       "index": 5,
       "kind": "trainer",
-      "trainer": { "name": "Cooltrainer Nina", "class": "Cooltrainer" },
+      "trainer": { "name": "Cooltrainer Nina", "class": "Cooltrainer", "sprite": "cooltrainerf" },
       "intro": "So you made it this far. Show me what five battles have taught you.",
       "defeat": "Impressive. The Gym Leader is waiting — and he does not lose to type matchups alone.",
       "team": [
@@ -137,7 +137,7 @@
     {
       "index": 6,
       "kind": "leader",
-      "trainer": { "name": "Brock", "class": "Gym Leader" },
+      "trainer": { "name": "Brock", "class": "Gym Leader", "sprite": "brock" },
       "intro": "Welcome to the Pewter Gym. I am Brock, master of the Rock-type. My walls will break your strategy — if you can't see the type chart clearly enough.",
       "defeat": "Crystal clear. You read the field better than I did. Take the Boulder Badge — it is yours by right.",
       "team": [

@@ -8,13 +8,15 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import pewter from '../src/data/gyms/pewter-gym.json' with { type: 'json' };
 import pokedex from '../src/data/pokedex/pokedex-151.json' with { type: 'json' };
 import { getMove, isImplemented } from '../src/engine/moveCatalog.js';
 import { createCombatant } from '../src/engine/battle.js';
+import { trainerSpriteUrl, trainerSpriteKeys } from '../src/data/trainerSprites.js';
+import { TRAINER_CLASSES } from '../scripts/fetch-trainers.mjs';
 
 const DEX_IDS = new Set(pokedex.map((p) => p.id));
 
@@ -135,6 +137,29 @@ describe('pewter-gym.json schema', () => {
         expect(c.maxHp).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('trainer sprites', () => {
+  it('every trainer in the config has a resolvable sprite key', () => {
+    for (const enc of pewter.encounters) {
+      const key = enc.trainer.sprite;
+      expect(key, `${enc.trainer.name} has no sprite key`).toBeTruthy();
+      expect(trainerSpriteKeys(), `sprite key "${key}" unknown`).toContain(key);
+      expect(trainerSpriteUrl(key)).toContain(`/trainers/frlg/${key}.png`);
+    }
+  });
+
+  it('fetched sprite files exist in public/trainers/frlg/', () => {
+    // Catches "config references a class nobody fetched".
+    for (const key of new Set(pewter.encounters.map((e) => e.trainer.sprite))) {
+      const file = resolve(process.cwd(), `public/trainers/frlg/${key}.png`);
+      expect(existsSync(file), `missing trainer sprite: ${file}`).toBe(true);
+    }
+  });
+
+  it('the fetch script and the app resolver agree on class keys', () => {
+    expect(Object.keys(TRAINER_CLASSES).sort()).toEqual(trainerSpriteKeys().sort());
   });
 });
 
