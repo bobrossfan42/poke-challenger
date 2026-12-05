@@ -75,6 +75,10 @@ const CATALOG = {
     implemented: true,
     effect: { kind: 'damaging', status: 'brn', chance: 10 },
   },
+  fireblast: {
+    implemented: true,
+    effect: { kind: 'damaging', status: 'brn', chance: 10 },
+  },
 
   /* ---------- Water ---------- */
   watergun: { implemented: true, effect: { kind: 'damaging' } },
@@ -94,6 +98,10 @@ const CATALOG = {
     effect: { kind: 'damaging' },
   },
   megadrain: {
+    implemented: true,
+    effect: { kind: 'damaging', drain: 0.5 },
+  },
+  gigadrain: {
     implemented: true,
     effect: { kind: 'damaging', drain: 0.5 },
   },
@@ -123,6 +131,11 @@ const CATALOG = {
     effect: { kind: 'confusion', chance: 10 },
   },
   psybeam: { implemented: true, effect: { kind: 'damaging' } },
+  psychic: {
+    implemented: true,
+    // Gen III: 10% chance to lower the target's Special Defense.
+    effect: { kind: 'damaging', boosts: { specialDefense: -1 }, chance: 10, target: 'foe' },
+  },
 
   /* ---------- Rock / Ground ---------- */
   rockthrow: { implemented: true, effect: { kind: 'damaging' } },
@@ -151,6 +164,13 @@ const CATALOG = {
     implemented: true,
     effect: { kind: 'damaging', flinch: 30 },
   },
+  shadowball: {
+    implemented: true,
+    // Gen III: Physical (type-based rule); 20% chance to lower the target's
+    // Special Defense. damage.js applies specialDefense stages via
+    // effectiveStat(), so the drop genuinely reduces incoming special damage.
+    effect: { kind: 'damaging', boosts: { specialDefense: -1 }, chance: 20, target: 'foe' },
+  },
 
   /* ---------- Fighting (deferred pending crit-rate re-validation is NOT
      needed: rates are sourced; Karate Chop included) ---------- */
@@ -168,6 +188,51 @@ const CATALOG = {
     // ATTACK" + the PS Gen 3 layer). target 'self' ⇒ battle.js applies the
     // boost to the user, not the foe.
     effect: { kind: 'damaging', boosts: { attack: 1 }, chance: 10, target: 'self' },
+  },
+  irontail: {
+    implemented: true,
+    // Gen III: 30% chance to lower the target's Defense.
+    effect: { kind: 'damaging', boosts: { defense: -1 }, chance: 30, target: 'foe' },
+  },
+
+  /* ---------- Poison ---------- */
+  sludgebomb: {
+    implemented: true,
+    // Gen III: Physical (type-based rule); 30% poison chance.
+    effect: { kind: 'damaging', status: 'psn', chance: 30 },
+  },
+
+  /* ---------- Bug ---------- */
+  silverwind: {
+    implemented: true,
+    // Gen III: 10% chance to raise ALL of the user's stats by one stage
+    // (dataset secondary + PS Gen 3 layer). target 'self' ⇒ the boosts land
+    // on the user, same pattern as Metal Claw. Stat keys use full names.
+    effect: {
+      kind: 'damaging',
+      boosts: { attack: 1, defense: 1, specialAttack: 1, specialDefense: 1, speed: 1 },
+      chance: 10,
+      target: 'self',
+    },
+  },
+
+  /* ---------- Ice ---------- */
+  icebeam: {
+    implemented: true,
+    // Gen III power 95 (modern 90 — see GEN3_VALUE_OVERRIDES in the fetch
+    // pipeline); 10% freeze chance.
+    effect: { kind: 'damaging', status: 'frz', chance: 10 },
+  },
+
+  /* ---------- Dragon ---------- */
+  twister: {
+    implemented: true,
+    effect: { kind: 'damaging', flinch: 20 },
+    // NOTE: same semi-invulnerable clause as Gust — the "double power vs
+    // Fly/Bounce/Sky Drop" interaction is omitted because no supported move
+    // grants such a state (two-turn moves are deferred; see catalog header).
+    // 40/100/20 + 20% flinch verified against the Serebii Gen III AttackDex
+    // and the theriodex Gen III entry; Dragon = Special in Gen III.
   },
 
   /* ---------- Always available ---------- */

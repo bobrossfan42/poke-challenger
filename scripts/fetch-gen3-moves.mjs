@@ -60,14 +60,27 @@ const GEN3_TYPE_OVERRIDES = {
  * changed after Gen III silently leak modern numbers into this dataset.
  * The entries below were verified against the Gen III learnset tables on
  * Bulbapedia and the Serebii Generation III AttackDex:
- *   - Tackle:     35 power / 95 accuracy in Gen III (modern: 40 / 100)
- *   - Bubble:     20 power in Gen III (modern: 40); Speed-lower 10% kept
- *   - Vine Whip:  35 power in Gen III (modern: 45); PP 10 kept (gen3 mod)
+ *   - Tackle:      35 power / 95 accuracy in Gen III (modern: 40 / 100)
+ *   - Bubble:      20 power in Gen III (modern: 40); Speed-lower 10% kept
+ *   - Vine Whip:   35 power in Gen III (modern: 45); PP 10 kept (gen3 mod)
+ *   - Thunder:     120 power in Gen III (modern: 110)
+ *   - Flamethrower: 95 power in Gen III (modern: 90)
+ *   - Ice Beam:    95 power in Gen III (modern: 90)
+ *   - Surf:        95 power in Gen III (modern: 90)
+ *   - Lick:        20 power in Gen III (modern: 30)
+ * The five Gen VI/IV rebalance entries above were cross-verified against the
+ * pret/pokeruby decomp `battle_moves.c` table, the Serebii Generation III
+ * AttackDex, and PokémonDatabase's per-generation change notes.
  */
 const GEN3_VALUE_OVERRIDES = {
   tackle: { basePower: 35, accuracy: 95 },
   bubble: { basePower: 20 },
   vinewhip: { basePower: 35 },
+  thunder: { basePower: 120 },
+  flamethrower: { basePower: 95 },
+  icebeam: { basePower: 95 },
+  surf: { basePower: 95 },
+  lick: { basePower: 20 },
 };
 
 /** Gen III physical/special split (spec §4.2). */

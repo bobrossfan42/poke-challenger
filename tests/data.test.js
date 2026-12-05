@@ -103,7 +103,7 @@ describe('gen3-moves dataset', () => {
 
     const flamethrower = find('flamethrower');
     expect(flamethrower.type).toBe('Fire');
-    expect(flamethrower.basePower).toBe(90);
+    expect(flamethrower.basePower).toBe(95); // Gen III: 95 (modern: 90)
     expect(flamethrower.accuracy).toBe(100);
     expect(flamethrower.pp).toBe(15);
     expect(flamethrower.category).toBe('Special');
@@ -111,6 +111,13 @@ describe('gen3-moves dataset', () => {
 
     // Dig was 60 power in Gen II–III (not the modern 80/100).
     expect(find('dig').basePower).toBe(60);
+
+    // Gen VI/IV rebalance drift guards (pret/pokeruby decomp + Serebii Gen III
+    // AttackDex + PokémonDatabase change notes):
+    expect(find('thunder').basePower).toBe(120); // modern: 110
+    expect(find('icebeam').basePower).toBe(95); // modern: 90
+    expect(find('surf').basePower).toBe(95); // modern: 90
+    expect(find('lick').basePower).toBe(20); // modern: 30
 
     // Special damage rules.
     expect(find('seismictoss').basePower).toBe('level');

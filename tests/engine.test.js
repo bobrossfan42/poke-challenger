@@ -344,10 +344,49 @@ describe('move catalog integrity', () => {
   it('Flamethrower matches validated reference values', () => {
     const ft = getMove('flamethrower');
     expect(ft.type).toBe('Fire');
-    expect(ft.basePower).toBe(90);
+    expect(ft.basePower).toBe(95); // Gen III: 95 (modern: 90 — drift fix)
     expect(ft.accuracy).toBe(100);
     expect(ft.pp).toBe(15);
     expect(ft.category).toBe('Special');
+  });
+
+  it('the expanded catalog\'s effects match the Gen III dataset secondaries', () => {
+    // Numeric values come from the validated dataset; these assertions guard
+    // the hand-written effect descriptors (catalog never restates numbers).
+    expect(getMove('fireblast')).toMatchObject({ type: 'Fire', basePower: 110, accuracy: 85, pp: 5 });
+    expect(getMove('fireblast').effect).toMatchObject({ kind: 'damaging', status: 'brn', chance: 10 });
+
+    expect(getMove('gigadrain')).toMatchObject({ type: 'Grass', basePower: 75 });
+    expect(getMove('gigadrain').effect).toMatchObject({ kind: 'damaging', drain: 0.5 });
+
+    expect(getMove('psychic')).toMatchObject({ type: 'Psychic', basePower: 90, category: 'Special' });
+    expect(getMove('psychic').effect).toMatchObject({
+      kind: 'damaging', boosts: { specialDefense: -1 }, chance: 10,
+    });
+
+    expect(getMove('shadowball')).toMatchObject({ type: 'Ghost', basePower: 80, category: 'Physical' });
+    expect(getMove('shadowball').effect)
+      .toMatchObject({ kind: 'damaging', boosts: { specialDefense: -1 }, chance: 20 });
+
+    expect(getMove('irontail')).toMatchObject({ type: 'Steel', basePower: 100, accuracy: 75 });
+    expect(getMove('irontail').effect).toMatchObject({
+      kind: 'damaging', boosts: { defense: -1 }, chance: 30,
+    });
+
+    expect(getMove('sludgebomb')).toMatchObject({ type: 'Poison', basePower: 90, category: 'Physical' });
+    expect(getMove('sludgebomb').effect).toMatchObject({ kind: 'damaging', status: 'psn', chance: 30 });
+
+    expect(getMove('silverwind')).toMatchObject({ type: 'Bug', basePower: 60 });
+    expect(getMove('silverwind').effect).toMatchObject({
+      kind: 'damaging', chance: 10, target: 'self',
+      boosts: { attack: 1, defense: 1, specialAttack: 1, specialDefense: 1, speed: 1 },
+    });
+
+    expect(getMove('icebeam')).toMatchObject({ type: 'Ice', basePower: 95, category: 'Special' });
+    expect(getMove('icebeam').effect).toMatchObject({ kind: 'damaging', status: 'frz', chance: 10 });
+
+    expect(getMove('twister')).toMatchObject({ type: 'Dragon', basePower: 40, accuracy: 100, pp: 20, category: 'Special' });
+    expect(getMove('twister').effect).toMatchObject({ kind: 'damaging', flinch: 20 });
   });
 
   it('uncataloged moves are rejected, not approximated', () => {
