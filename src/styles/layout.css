@@ -73,15 +73,8 @@
   box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 
-/* Music toggle + session share the header's right edge: the music slot
-   takes the auto margin, the session follows it. */
-.app-header__music {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-}
-
 .app-header__session {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: var(--space-2);

@@ -33,7 +33,6 @@ import { Battle } from '../engine/battle.js';
 import { chooseMove } from '../engine/ai.js';
 import { eventToMessage } from './battleMessages.js';
 import { eventToCue } from './battleAnimations.js';
-import { music } from './audio.js';
 
 const MAX_LOG_LINES = 60;
 
@@ -159,10 +158,6 @@ export function createBattleController({ seed, onChange } = {}) {
     }
 
     state.phase = 'fighting';
-
-    // Music: Gym Leader fights get the leader theme (which falls back to
-    // the battle track when no leader file is present — see audio.js).
-    music.setContext(encounter.kind === 'leader' ? 'leader' : 'battle');
 
     const t = encounter.trainer;
     beginActionBatch();
@@ -300,8 +295,6 @@ export function createBattleController({ seed, onChange } = {}) {
 
     const ch = getChallenge();
     state.phase = ch.phase === 'battling' ? 'intermission' : 'challengeOver';
-    // Recovery music between battles (and at challenge end).
-    music.setContext('explore');
     if (state.phase === 'intermission') {
       const next = getCurrentEncounter();
       if (next) {

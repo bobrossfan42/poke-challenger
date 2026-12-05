@@ -5,7 +5,6 @@
 
 import { getSession, signOut, onSessionChange } from '../state/session.js';
 import { ROUTES } from './router.js';
-import { music } from './audio.js';
 
 const NAV_LINKS = [
   { label: 'Login', route: ROUTES.LOGIN, page: 'login' },
@@ -68,11 +67,6 @@ function createHeader(activePage) {
   }
   inner.appendChild(nav);
 
-  const musicSlot = document.createElement('div');
-  musicSlot.className = 'app-header__music';
-  renderMusicToggle(musicSlot);
-  inner.appendChild(musicSlot);
-
   const session = document.createElement('div');
   session.className = 'app-header__session';
   renderSession(session);
@@ -81,27 +75,6 @@ function createHeader(activePage) {
 
   header.appendChild(inner);
   return header;
-}
-
-/**
- * Header music toggle. The shell is re-created on every route change, so
- * the button always reads fresh state from the audio singleton; the mute
- * choice itself persists in localStorage (see audio.js).
- */
-function renderMusicToggle(el) {
-  el.innerHTML = '';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn--small music-toggle';
-  const muted = music.isMuted();
-  btn.setAttribute('aria-pressed', String(!muted));
-  btn.title = muted ? 'Unmute background music' : 'Mute background music';
-  btn.textContent = muted ? 'Music: Off' : 'Music: On';
-  btn.addEventListener('click', () => {
-    music.toggleMute();
-    renderMusicToggle(el);
-  });
-  el.appendChild(btn);
 }
 
 function renderSession(el) {
