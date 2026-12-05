@@ -9,7 +9,12 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { registerAllGyms } from '../src/data/gyms/index.js';
-import { getChallenge, resetChallenge, startChallenge } from '../src/state/challenge.js';
+import {
+  beginEncounter,
+  getChallenge,
+  resetChallenge,
+  startChallenge,
+} from '../src/state/challenge.js';
 import { renderBattleArena, setPlaybackEnabled } from '../src/ui/views/battleArena.js';
 
 registerAllGyms();
@@ -219,6 +224,66 @@ describe('Battle Arena view — turn loop (regression)', () => {
       'battlefield should be replaced once playback resolves',
     ).toBeNull();
     expect(el.querySelector('.btn')).toBeTruthy();
+  });
+
+  it('shows classic pokeball party indicators for the opponent team', () => {
+    // Encounter 0 fields a single Pokémon → no indicator row (the games
+    // don't show pips for single-mon trainers either).
+    startChallenge('pewter', [1, 7, 25]);
+    renderBattleArena(el);
+    [...el.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Begin Battle'),
+    ).click();
+    expect(el.querySelector('.party-pokes'), 'single-mon trainers show no indicator').toBeNull();
+
+    // Encounter 1 (Lass Dana) fields two Pokémon → two pips.
+    resetChallenge();
+    startChallenge('pewter', [1, 7, 25]);
+    getChallenge().encounterIndex = 1;
+    beginEncounter(); // rebuild the opponent roster for the new encounter
+    renderBattleArena(el);
+    [...el.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Begin Battle'),
+    ).click();
+    expect(el.querySelectorAll('.party-pokes__ball').length).toBe(2);
+    expect(el.querySelectorAll('.party-pokes__ball--fainted').length).toBe(0);
+  });
+
+  it('plays the faint animation on the KO frame (persistent hide must not mask it)', () => {
+    vi.useFakeTimers();
+    setPlaybackEnabled(true);
+    startChallenge('pewter', [1, 7, 25]);
+    renderBattleArena(el);
+    [...el.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Begin Battle'),
+    ).click();
+
+    let sawFaintFrame = false;
+    for (let turn = 0; turn < 20 && !sawFaintFrame; turn++) {
+      if (!clickFirstMoveButton()) {
+        vi.advanceTimersByTime(8_000); // playback mid-reveal
+        continue;
+      }
+      // Sample finely: the faint frame owns the screen for ~1000ms.
+      for (let k = 0; k < 30; k++) {
+        vi.advanceTimersByTime(100);
+        const faintQuads = [...el.querySelectorAll('.sprite-anim--faint')];
+        if (faintQuads.length) {
+          sawFaintFrame = true;
+          for (const q of faintQuads) {
+            expect(
+              q.classList.contains('battle-quadrant--fainted'),
+              'the instant-hide class must not mask the faint animation',
+            ).toBe(false);
+          }
+          break;
+        }
+        if (!el.querySelector('.battle-scene')) break; // cut to destination
+      }
+      if (!el.querySelector('.battle-scene')) break;
+      vi.advanceTimersByTime(8_000);
+    }
+    expect(sawFaintFrame, 'a KO should occur within 20 turns').toBe(true);
   });
 
   it('opens the Switch and Bag panels from the action row', () => {

@@ -533,6 +533,12 @@ export class Battle {
       opponent: fmt(this.activeOpponent),
       playerTeamAlive: this.playerTeam.filter((c) => !c.fainted).length,
       opponentTeamAlive: this.opponentTeam.filter((c) => !c.fainted).length,
+      // Classic party indicators: name + faint state of every opponent
+      // Pokémon (the view renders pokeball pips from this).
+      opponentParty: this.opponentTeam.map((c) => ({
+        name: c.name,
+        fainted: c.fainted,
+      })),
     };
   }
 

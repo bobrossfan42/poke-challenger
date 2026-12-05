@@ -246,3 +246,29 @@ describe('combatant construction guards', () => {
     ).toThrow(/at most 4 moves/i);
   });
 });
+describe('snapshot party indicators', () => {
+  it('exposes the opponent party (name + faint state) for UI pokeball pips', () => {
+    const player = createCombatant({
+      speciesId: 25, nickname: 'Pikachu', level: 20, side: 'player', moves: ['thunder'],
+    });
+    const oppA = createCombatant({
+      speciesId: 74, nickname: 'Geodude', level: 12, side: 'opponent', moves: ['tackle'],
+    });
+    const oppB = createCombatant({
+      speciesId: 41, nickname: 'Zubat', level: 12, side: 'opponent', moves: ['tackle'],
+    });
+    const battle = new Battle({ playerTeam: [player], opponentTeam: [oppA, oppB], seed: 3 });
+
+    expect(battle.snapshot().opponentParty).toEqual([
+      { name: 'Geodude', fainted: false },
+      { name: 'Zubat', fainted: false },
+    ]);
+
+    oppA.hp = 0;
+    oppA.fainted = true;
+    const snap = battle.snapshot();
+    expect(snap.opponentParty[0].fainted).toBe(true);
+    expect(snap.opponentParty[1].fainted).toBe(false);
+    expect(snap.opponentTeamAlive).toBe(1);
+  });
+});

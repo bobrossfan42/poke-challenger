@@ -578,6 +578,33 @@
   filter: drop-shadow(0 6px 4px rgb(0 0 0 / 0.45));
 }
 
+/* Classic party indicators (mainline style): small pokeball pips under the
+   opponent's info — greyed out for fainted team members. Hidden in the
+   markup for single-Pokémon trainers. */
+.party-pokes {
+  display: flex;
+  gap: 5px;
+  margin-top: 0.35rem;
+}
+
+.party-pokes__ball {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 0.65);
+  background: linear-gradient(
+    to bottom,
+    var(--color-danger) 0 42%,
+    #16161a 42% 58%,
+    #f2f2f2 58% 100%
+  );
+}
+
+.party-pokes__ball--fainted {
+  background: #4b4b52;
+  opacity: 0.45;
+}
+
 /* Persisted faint state: a fainted Pokémon is out of the scene on every
    render (the animated faint cue ends at the same opacity, so re-renders
    never pop the sprite back to life). */
