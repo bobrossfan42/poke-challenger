@@ -262,9 +262,8 @@ function playCues(scene, s) {
     window.setTimeout(() => {
       const cls = cueClass(cue);
       quadrant.classList.add(...cls.split(' '));
-      // Cleanup by timer, not animationend: hit cues run TWO animations
-      // (shake + damage flash) on one element, and animationend fires per
-      // animation — removing on the first would clip the flash. 900ms
+      // Cleanup by timer, not animationend: a cue can carry several
+      // animation classes, and animationend fires per animation. 900ms
       // covers the longest cue with margin. Faint is exempt: its class
       // holds `forwards` (sprite stays faded until the scene re-renders).
       if (cue.kind !== 'faint') {

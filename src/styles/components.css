@@ -571,25 +571,11 @@
   .sprite-anim--lunge.sprite-anim--player { animation: pbl-lunge-right 0.55s ease-out; }
   .sprite-anim--lunge.sprite-anim--opponent { animation: pbl-lunge-left 0.55s ease-out; }
 
-  /* Defender shakes AND flashes the mainline way: one brief WHITE-silhouette
-  flash (sprite inverts to solid white for an instant) layered over the
-  shake. Super-effective hits shake harder; the flash is the same in every
-  case. */
-  .sprite-anim--hit {
-    animation:
-      pbl-shake 0.45s ease-in-out,
-      pbl-damage-flash 0.5s linear;
-  }
-  .sprite-anim--hit.sprite-anim--super {
-    animation:
-      pbl-shake-hard 0.55s ease-in-out,
-      pbl-damage-flash 0.5s linear;
-  }
-  .sprite-anim--hit.sprite-anim--weak {
-    animation:
-      pbl-shake-soft 0.35s ease-in-out,
-      pbl-damage-flash 0.5s linear;
-  }
+  /* Defender shakes on being hit; super-effective hits shake harder.
+  (No flash — PokeRogue-style: motion alone communicates the hit.) */
+  .sprite-anim--hit { animation: pbl-shake 0.45s ease-in-out; }
+  .sprite-anim--hit.sprite-anim--super { animation: pbl-shake-hard 0.55s ease-in-out; }
+  .sprite-anim--hit.sprite-anim--weak { animation: pbl-shake-soft 0.35s ease-in-out; }
 
   /* Critical hit: bright flash. */
   .sprite-anim--crit { animation: pbl-crit-flash 0.45s ease-out; }
@@ -628,14 +614,6 @@
     100% { transform: translate(0, 0) scale(1); }
   }
 
-  /* Mainline damage flash: the sprite goes solid white for an instant,
-  exactly like the hit blink in the core-series games. `brightness(0)
-  invert(1)` recolors every pixel white while preserving the PNG alpha,
-  so the silhouette (not a box) flashes. One flash per hit. */
-  @keyframes pbl-damage-flash {
-    0%, 24%, 56%, 100% { filter: brightness(1); }
-    36%, 44% { filter: brightness(0) invert(1) drop-shadow(0 0 6px rgb(255 255 255 / 0.6)); }
-  }
   @keyframes pbl-shake {
     20%, 60% { transform: translateX(-6px); }
     40%, 80% { transform: translateX(6px); }
