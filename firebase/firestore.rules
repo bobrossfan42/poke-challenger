@@ -17,6 +17,21 @@ service cloud.firestore {
       }
     }
 
+    // Feedback submissions: append-only write path, open to anyone
+    // (including signed-out visitors); reads stay closed — the owner
+    // reviews submissions in the console or via CLI export.
+    match /feedback/{feedbackId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'message', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000;
+      allow read, update, delete: if false;
+    }
+
     // Anything else is closed by default.
     match /{document=**} {
       allow read, write: if false;

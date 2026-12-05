@@ -248,6 +248,11 @@ Prompts used at each development stage and their outcomes are documented here as
   Firebase Auth; the badge ledger and run history sync to `users/{uid}` with a one-time
   device→cloud migration on first sign-in. The test suite stays gate-deterministic via
   `tests/setup.js` regardless of local `.env`. Suite: 206 tests.
+- **Feedback Form Live + Note Cleanup:** the Contact feedback form now really delivers —
+  submissions land in the Firestore `feedback` collection (append-only create rule with
+  shape/size checks; reads closed, owner reviews in console). With Firebase unconfigured
+  the form says so honestly instead of faking success. Removed the two developer-facing
+  blue status notes (auth form, feedback panel). Suite: 209 tests.
 
 ## Notes
 

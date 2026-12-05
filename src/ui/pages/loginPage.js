@@ -6,7 +6,6 @@
  * the form structure and validation carry over unchanged.
  */
 
-import { notice } from '../../components/notice.js';
 import { signIn, getSession, signOut } from '../../state/session.js';
 import { firebaseEnabled, getFirebase, mapAuthError } from '../../state/firebase.js';
 import { getGymConfig } from '../../state/challenge.js';
@@ -88,16 +87,6 @@ function renderSignedIn() {
 
 function renderAuthForm() {
   const wrap = document.createElement('div');
-
-  wrap.appendChild(
-    notice(
-      firebaseEnabled()
-        ? 'Firebase Authentication is live: registration, sign-in, password reset, and persistent sessions.'
-        : 'Firebase Authentication (registration, password reset, persistence) is integrated in Phase 5. ' +
-            'The form below validates input now and creates a mock session.',
-      'info',
-    ),
-  );
 
   // Mode toggle: sign in / register (segmented control).
   const tabs = document.createElement('div');

@@ -1,10 +1,11 @@
 /**
- * Contact page — project information and feedback form with validation.
- * Feedback submission is a UI placeholder now; a backend (e.g. Firestore
- * or email) can be wired in a later phase without changing the form.
+ * Contact page — project information and feedback form.
+ * Feedback is delivered to the Firestore `feedback` collection when the
+ * Firebase connection is configured (see src/state/feedback.js); without
+ * configuration the form says so honestly instead of faking success.
  */
 
-import { notice } from '../../components/notice.js';
+import { submitFeedback } from '../../state/feedback.js';
 import { validateEmail } from './loginPage.js';
 
 export function validateName(value) {
@@ -101,7 +102,7 @@ function renderFeedbackForm() {
   submit.textContent = 'Send feedback';
   form.appendChild(submit);
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.textContent = '';
 
@@ -115,17 +116,25 @@ function renderFeedbackForm() {
 
     if (nameErr || emailErr || messageErr) return;
 
-    // Placeholder submission — real storage wired in a later phase.
-    status.className = 'form__error';
-    status.style.color = 'var(--color-success)';
-    status.textContent = 'Thanks! (Feedback storage arrives in a later phase — nothing was sent yet.)';
+    submit.disabled = true;
+    const res = await submitFeedback({
+      name: nameField.input.value,
+      email: emailField.input.value,
+      message: msg.value,
+    });
+    submit.disabled = false;
+
+    if (!res.ok) {
+      status.className = 'form__error';
+      status.textContent = res.error;
+      return;
+    }
+    status.className = 'form__error form__error--ok';
+    status.textContent = 'Thanks! Your feedback was received.';
     form.reset();
   });
 
   panel.appendChild(form);
-  panel.appendChild(
-    notice('Feedback is validated in the browser; delivery is wired up in a later phase.', 'info'),
-  );
   return panel;
 }
 

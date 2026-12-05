@@ -11,6 +11,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 const h = vi.hoisted(() => ({
   batchSet: vi.fn(),
   batchCommit: vi.fn(async () => {}),
+  addDoc: vi.fn(async () => ({ id: 'fb-1' })),
   authListeners: new Set(),
   authUser: { value: null },
 }));
@@ -53,6 +54,7 @@ vi.mock('firebase/firestore', () => ({
   getDoc: vi.fn(async () => ({ exists: () => false, data: () => ({}) })),
   getDocs: vi.fn(async () => ({ forEach: () => {} })),
   writeBatch: vi.fn(() => ({ set: h.batchSet, commit: h.batchCommit })),
+  addDoc: h.addDoc,
   increment: vi.fn((n) => ({ inc: n })),
   serverTimestamp: vi.fn(() => 'TS'),
 }));
@@ -78,18 +80,21 @@ function stubConfig() {
 let session;
 let history;
 let fb;
+let feedback;
 
 async function freshModules() {
   vi.resetModules();
   session = await import('../src/state/session.js');
   history = await import('../src/state/history.js');
   fb = await import('../src/state/firebase.js');
+  feedback = await import('../src/state/feedback.js');
 }
 
 beforeEach(() => {
   localStorage.clear();
   h.batchSet.mockClear();
   h.batchCommit.mockClear();
+  h.addDoc.mockClear();
   h.authListeners.clear();
   h.authUser.value = null;
 });
@@ -176,6 +181,33 @@ describe('gate on (config present, SDK mocked)', () => {
     history.recordRun({ gymId: 'pewter', outcome: 'lost', badgeAwarded: false, team: [1] });
     expect(history.listRuns()).toHaveLength(2);
     expect(history.badgeCountFor('pewter')).toBe(1);
+  });
+
+  it('writes feedback to the collection when configured', async () => {
+    await freshModules();
+    const res = await feedback.submitFeedback({
+      name: 'Ash',
+      email: 'ash@example.com',
+      message: '  Great gym!  ',
+    });
+    expect(res.ok).toBe(true);
+    expect(h.addDoc).toHaveBeenCalledTimes(1);
+    const [, data] = h.addDoc.mock.calls[0];
+    expect(data.message).toBe('Great gym!');
+    expect(data.name).toBe('Ash');
+  });
+
+  it('refuses to fake a send when unconfigured', async () => {
+    for (const key of ENV_KEYS) vi.stubEnv(key, '');
+    await freshModules();
+    const res = await feedback.submitFeedback({
+      name: 'Ash',
+      email: 'ash@example.com',
+      message: 'hello',
+    });
+    expect(res.ok).toBe(false);
+    expect(res.error).toContain('not configured');
+    expect(h.addDoc).not.toHaveBeenCalled();
   });
 
   it('falls back to the device store after sign-out', async () => {

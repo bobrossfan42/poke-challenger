@@ -338,6 +338,10 @@ Firestore database exists; owner-only rules deployed. Hosting live at
 **https://poke-project-6e537.web.app** (smoke-tested root/logo/sprites/rewrite = 200).
 Note: a dev server started before `.env` was filled must be restarted to pick the gate up
 (Vite loads env at boot); localhost is an authorized Auth domain by default.
+**Feedback delivery (DONE):** `src/state/feedback.js` writes to the Firestore `feedback`
+collection (create-only rule with shape/size checks, reads closed); unconfigured builds
+report honestly instead of faking success. The two blue developer-status notes (auth form,
+feedback panel) were removed as user-irrelevant. 209 tests.
 **Rebrand to PokéChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
 256px, transparent), favicon, footer tagline, package name, and all doc references updated;
 the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to

@@ -758,6 +758,20 @@ describe('UI overhaul pass 2 — Pokédex / Trainer Account / Contact', () => {
   });
 
   describe('Contact', () => {
+    it('does not fake a successful send when delivery is unconfigured', async () => {
+      renderContactPage(el);
+      const form = el.querySelector('.contact-feedback form');
+      const inputs = form.querySelectorAll('.form__input');
+      inputs[0].value = 'Ash';
+      inputs[1].value = 'ash@example.com';
+      form.querySelector('textarea').value = 'Great gym challenge!';
+      form.dispatchEvent(new Event('submit', { cancelable: true }));
+      await new Promise((r) => setTimeout(r, 0));
+      const status = form.querySelector('p.form__error');
+      expect(status.textContent).toContain('not configured');
+      expect(status.textContent).not.toContain('Thanks');
+    });
+
     it('renders the info + feedback panels in a themed grid', () => {
       renderContactPage(el);
       expect(el.querySelector('.contact-page')).toBeTruthy();
