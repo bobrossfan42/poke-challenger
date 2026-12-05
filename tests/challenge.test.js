@@ -19,6 +19,7 @@ import {
   getOpponents,
   recordEncounterResult,
   useItemOutsideBattle,
+  reorderTeam,
   getInventory,
   onChallengeChange,
 } from '../src/state/challenge.js';
@@ -226,5 +227,38 @@ describe('integration with the battle engine', () => {
     } else {
       expect(getChallenge().phase).toBe('lost');
     }
+  });
+});
+describe('party reordering (deployment order)', () => {
+  it('reorders the party and emits to listeners', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    let emits = 0;
+    const off = onChallengeChange(() => emits++);
+
+    const before = getChallenge().team.map((m) => m.speciesId);
+    reorderTeam(0, 2);
+    const after = getChallenge().team.map((m) => m.speciesId);
+
+    expect(after).toEqual([before[1], before[2], before[0]]);
+    expect(emits).toBe(1);
+    off();
+  });
+
+  it('rejects out-of-range indices loudly (spec §4.2)', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    expect(() => reorderTeam(0, 3)).toThrow(/out of range/);
+    expect(() => reorderTeam(-1, 0)).toThrow(/out of range/);
+    expect(() => reorderTeam(0.5, 1)).toThrow(/out of range/);
+  });
+
+  it('same-index reorder is a no-op', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    const before = getChallenge().team.map((m) => m.speciesId);
+    reorderTeam(1, 1);
+    expect(getChallenge().team.map((m) => m.speciesId)).toEqual(before);
+  });
+
+  it('throws without an active challenge', () => {
+    expect(() => reorderTeam(0, 1)).toThrow(/No active challenge/);
   });
 });

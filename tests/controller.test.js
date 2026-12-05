@@ -90,6 +90,35 @@ describe('battle controller', () => {
     expect(s.encounter.trainer.name).toBe('Lass Dana');
   });
 
+  it('reorders the party between battles and refuses mid-battle', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    const c = createBattleController({ seed: 5 });
+
+    // Refused outside the intermission — a live battle's switch indices
+    // must never desync from the store's team array.
+    expect(() => c.reorderTeam(0, 1)).toThrow(/between battles/);
+    c.startBattle();
+    expect(() => c.reorderTeam(0, 1)).toThrow(/between battles/);
+
+    const s = fightToEnd(c);
+    if (s.phase !== 'intermission') return; // a loss ends the challenge cleanly
+
+    const before = s.challenge.team.map((m) => m.speciesId);
+    c.reorderTeam(0, 1);
+    const after = c.getState().challenge.team.map((m) => m.speciesId);
+    expect(after[0]).toBe(before[1]);
+    expect(after[1]).toBe(before[0]);
+    expect(after[2]).toBe(before[2]);
+
+    // The next battle deploys in the new order: the first non-fainted mon
+    // in party order leads.
+    c.continueRoute();
+    c.startBattle();
+    const st = c.getState();
+    const expectedLead = st.challenge.team.find((m) => !m.fainted);
+    expect(st.battle.activePlayer.speciesId).toBe(expectedLead.speciesId);
+  });
+
   it('uses an item in battle through the controller (consumes the turn)', () => {
     startChallenge('pewter', [1, 7, 25]);
     const c = createBattleController({ seed: 9 });

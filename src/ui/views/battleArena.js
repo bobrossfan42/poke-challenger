@@ -891,9 +891,16 @@ function renderIntermission(s) {
     'Condition carries into the next battle — HP, PP, and statuses persist (spec §2.4).';
   partyPanel.appendChild(p);
 
+  const hint = document.createElement('p');
+  hint.className = 'muted';
+  hint.style.fontSize = '0.8rem';
+  hint.textContent =
+    'The arrows set deployment order — the first healthy Pokémon leads the next battle.';
+  partyPanel.appendChild(hint);
+
   const statusList = document.createElement('div');
   statusList.className = 'party-list';
-  s.challenge.team.forEach((mon) => {
+  s.challenge.team.forEach((mon, i) => {
     const row = document.createElement('div');
     row.className = 'party-row party-row--static';
     if (mon.fainted) row.classList.add('party-row--fainted');
@@ -930,6 +937,28 @@ function renderIntermission(s) {
     info.appendChild(hp);
 
     row.appendChild(info);
+
+    // Deployment-order controls: the next battle's lead is the first
+    // healthy mon in this order (controller.reorderTeam guards the phase).
+    const controls = document.createElement('div');
+    controls.className = 'party-reorder';
+    const up = document.createElement('button');
+    up.className = 'btn btn--small party-reorder__btn';
+    up.textContent = '▲';
+    up.title = `Move ${mon.name} up in deployment order`;
+    up.setAttribute('aria-label', up.title);
+    up.disabled = i === 0;
+    up.addEventListener('click', () => controller.reorderTeam(i, i - 1));
+    const down = document.createElement('button');
+    down.className = 'btn btn--small party-reorder__btn';
+    down.textContent = '▼';
+    down.title = `Move ${mon.name} down in deployment order`;
+    down.setAttribute('aria-label', down.title);
+    down.disabled = i === s.challenge.team.length - 1;
+    down.addEventListener('click', () => controller.reorderTeam(i, i + 1));
+    controls.append(up, down);
+    row.appendChild(controls);
+
     statusList.appendChild(row);
   });
   partyPanel.appendChild(statusList);

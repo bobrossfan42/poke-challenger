@@ -136,6 +136,18 @@ describe('Between-battle screens — intermission / results / preparation', () =
     );
     expect(next).toBeTruthy();
     expect(inter.textContent).not.toContain('Face Lass Dana');
+
+    // Deployment order: every row carries ▲▼ arrows; the first row's ▲ is
+    // disabled; ▼ on the first row swaps the top two in the store.
+    const firstRow = inter.querySelector('.party-row--static');
+    const arrows = firstRow.querySelectorAll('.party-reorder__btn');
+    expect(arrows).toHaveLength(2);
+    expect(arrows[0].disabled).toBe(true);
+    const namesBefore = getChallenge().team.map((m) => m.name);
+    arrows[1].click();
+    const namesAfter = getChallenge().team.map((m) => m.name);
+    expect(namesAfter[0]).toBe(namesBefore[1]);
+    expect(namesAfter[1]).toBe(namesBefore[0]);
   });
 
   it('results: won challenge shows badge art, colored record, and item icons', () => {
@@ -166,6 +178,34 @@ describe('Between-battle screens — intermission / results / preparation', () =
     const stats = el.querySelector('.pool-card__stats');
     expect(stats).toBeTruthy();
     expect(stats.textContent).toMatch(/HP \d+ · ATK \d+ · DEF \d+/);
+  });
+
+  it('preparation: team slots can be reordered before the challenge begins', () => {
+    renderPreparation(el);
+
+    // Select the first three pool cards (insertion order = slot order).
+    const cards = [...el.querySelectorAll('.card--selectable')];
+    cards[0].click();
+    cards[1].click();
+    cards[2].click();
+
+    const slotNames = () =>
+      [...el.querySelectorAll('#team-slots .team-slot--filled img')].map((i) => i.alt);
+    const before = slotNames();
+    expect(before).toHaveLength(3);
+
+    // Each filled slot carries ▲▼; slot 1's ▲ moves it ahead of slot 0.
+    const arrows = [...el.querySelectorAll('#team-slots .party-reorder__btn')];
+    expect(arrows).toHaveLength(6);
+    expect(arrows[0].disabled).toBe(true); // slot 0's ▲
+    arrows[2].click(); // slot 1's ▲
+    const after = slotNames();
+    expect(after[0]).toBe(before[1]);
+    expect(after[1]).toBe(before[0]);
+    expect(after[2]).toBe(before[2]);
+
+    // Clean up: deselect all three so later tests start clean.
+    [...el.querySelectorAll('.card--selected')].forEach((card) => card.click());
   });
 });
 
@@ -202,6 +242,12 @@ describe('Gym Selection view — challenge card', () => {
     expect(card.querySelector('.gym-card__meta').textContent).toContain(
       '2 Gym Trainers + Leader',
     );
+
+    // Allotment preview: sprite-carrying chips, never raw slugs.
+    const chips = card.querySelectorAll('.gym-card__stock .bag-stock__chip');
+    expect(chips).toHaveLength(2); // Potion ×2 + Full Heal ×1
+    expect(chips[0].querySelector('img')).toBeTruthy();
+    expect(card.textContent).not.toContain('items:');
 
     // CTA navigates to Team Preparation.
     const cta = [...card.querySelectorAll('button')].find((b) =>

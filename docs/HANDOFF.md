@@ -322,3 +322,18 @@ localhost:5173, reports defects, each fixed + regression-tested + pushed). Lates
   slug falls back to the PokeAPI sprites CDN via `itemDisplay().fallbackUrl` (error-swap
   pattern, same as before).
 - **Test state:** 164 tests / 15 files, all passing; `npm run build` green.
+
+### Deployment order + item-sprite audit
+
+- **Party reordering:** `reorderTeam(from, to)` in `src/state/challenge.js` (validated
+  loudly — spec §4.2); controller method guarded to the intermission phase so live-battle
+  switch indices can't desync. Array order IS deployment order: `startBattle` seeds the lead
+  from team[0], falling back to the first non-fainted (spec §2.4). UI: ▲▼ controls on the
+  preparation team slots (rebuild the `selection` Set order) and on intermission party rows
+  (`.party-reorder`, arrows stack vertically at the row's right end).
+- **Item sprites everywhere:** audited every render site — in-battle bag, intermission stock
+  chips + use rows, preparation allotment, results leftover chips all carry item art; the gym
+  card's allotment preview switched from raw-slug text to sprite chips (`.gym-card__stock`).
+  Local PNGs exist for potion/superpotion/ether/fullheal; other slugs fall back to the
+  PokeAPI sprites CDN via `itemDisplay().fallbackUrl`.
+- **Test state:** 170 tests / 15 files, all passing; `npm run build` green.

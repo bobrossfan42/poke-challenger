@@ -17,6 +17,7 @@ import { getGymConfig, getChallenge } from '../../state/challenge.js';
 import { typeBadge } from '../../components/typeBadge.js';
 import { gymBadgeArt } from '../../components/gymBadgeArt.js';
 import { trainerSpriteUrl } from '../../data/trainerSprites.js';
+import { itemDisplay } from '../../data/items.js';
 import { notice } from '../../components/notice.js';
 import { navigate, ROUTES } from '../router.js';
 
@@ -145,9 +146,37 @@ function renderGymCard(gym, hasActiveChallenge) {
 
   const pool = document.createElement('p');
   pool.className = 'gym-card__pool muted';
-  pool.textContent = `Selection pool: ${gym.playerPool.length} Pokémon · ` +
-    `items: ${gym.itemAllotment.map((a) => `${a.quantity}× ${a.item}`).join(', ')}`;
+  pool.textContent = `Selection pool: ${gym.playerPool.length} Pokémon`;
   card.appendChild(pool);
+
+  // Fixed-allotment preview: sprite-carrying chips, never raw slugs.
+  const stock = document.createElement('div');
+  stock.className = 'bag-stock gym-card__stock';
+  for (const allot of gym.itemAllotment) {
+    const display = itemDisplay(allot.item);
+    const chip = document.createElement('span');
+    chip.className = 'bag-stock__chip';
+    chip.title = display?.description ?? '';
+    if (display) {
+      const img = document.createElement('img');
+      img.src = display.spriteUrl;
+      img.alt = display.name;
+      img.loading = 'lazy';
+      img.addEventListener(
+        'error',
+        () => {
+          img.src = display.fallbackUrl;
+        },
+        { once: true },
+      );
+      chip.appendChild(img);
+    }
+    chip.appendChild(
+      document.createTextNode(`${display?.name ?? allot.item} ×${allot.quantity}`),
+    );
+    stock.appendChild(chip);
+  }
+  card.appendChild(stock);
 
   /* ---------- CTA ---------- */
   const footer = document.createElement('footer');

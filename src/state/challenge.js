@@ -198,6 +198,30 @@ export function recordEncounterResult(won) {
 }
 
 /**
+ * Reorder the party between encounters. Array order IS the deployment order:
+ * the next battle seeds its lead from team[0] (first non-fainted Pokémon —
+ * see the controller's startBattle). Validated loudly (spec §4.2).
+ *
+ * @param {number} from
+ * @param {number} to
+ * @throws when there is no active challenge or an index is out of range
+ */
+export function reorderTeam(from, to) {
+  if (!current) throw new Error('No active challenge');
+  const n = current.team.length;
+  for (const idx of [from, to]) {
+    if (!Number.isInteger(idx) || idx < 0 || idx >= n) {
+      throw new Error(`reorderTeam: index ${idx} out of range (team size ${n})`);
+    }
+  }
+  if (from === to) return current;
+  const [mon] = current.team.splice(from, 1);
+  current.team.splice(to, 0, mon);
+  emit();
+  return current;
+}
+
+/**
  * Live bag map (slug → quantity). Pass this by reference into
  * `new Battle({ inventory })` so in-battle item use and the store share one
  * supply (§2.5: the allotment is fixed — no refills, no unlimited healing).

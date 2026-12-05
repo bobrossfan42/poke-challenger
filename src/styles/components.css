@@ -1303,3 +1303,34 @@
     animation: pbl-rise-in 0.5s ease-out 0.1s both;
   }
 }
+
+/* ---------- Deployment-order controls ---------- */
+
+/* Party/slot reorder arrows (intermission rows + preparation slots).
+   Slot/row order is the deployment order: the first healthy Pokémon leads
+   the next battle (controller.reorderTeam guards the phase). */
+.party-reorder {
+  display: flex;
+  gap: 2px;
+}
+
+.party-reorder__btn {
+  padding: 0.1rem 0.45rem;
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+/* Intermission party rows: arrows stack vertically at the row's right end. */
+.party-row .party-reorder {
+  flex-direction: column;
+  align-self: center;
+}
+
+/* Preparation slots: arrows sit under the mon's name. */
+.team-slot .party-reorder {
+  margin-top: 2px;
+}
+
+.gym-card__stock {
+  margin-bottom: var(--space-3);
+}

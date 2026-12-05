@@ -91,6 +91,15 @@ function renderTeamSlots() {
     row.appendChild(slot);
   }
   wrap.appendChild(row);
+
+  const hint = document.createElement('p');
+  hint.className = 'muted';
+  hint.style.fontSize = '0.8rem';
+  hint.textContent =
+    'Slot order is deployment order — the first healthy Pokémon leads. ' +
+    'Use the arrows to reorder before you begin.';
+  wrap.appendChild(hint);
+
   syncTeamSlots();
   return wrap;
 }
@@ -264,5 +273,38 @@ function syncTeamSlots() {
     img.style.width = '64px';
     img.style.height = '64px';
     slot.append(img, document.createTextNode(species.displayName));
+
+    // Deployment-order controls: slot order = send-out order for the first
+    // battle (the first healthy mon leads; faints persist, spec §2.4).
+    const order = [...selection];
+    const controls = document.createElement('div');
+    controls.className = 'party-reorder';
+    const up = document.createElement('button');
+    up.className = 'btn btn--small party-reorder__btn';
+    up.textContent = '▲';
+    up.title = `Move ${species.displayName} up in deployment order`;
+    up.setAttribute('aria-label', up.title);
+    up.disabled = i === 0;
+    up.addEventListener('click', () => moveSelection(i, i - 1));
+    const down = document.createElement('button');
+    down.className = 'btn btn--small party-reorder__btn';
+    down.textContent = '▼';
+    down.title = `Move ${species.displayName} down in deployment order`;
+    down.setAttribute('aria-label', down.title);
+    down.disabled = i === order.length - 1;
+    down.addEventListener('click', () => moveSelection(i, i + 1));
+    controls.append(up, down);
+    slot.appendChild(controls);
   });
+}
+
+/** Reorder the selection Set — insertion order is the deployment order. */
+function moveSelection(from, to) {
+  const order = [...selection];
+  if (to < 0 || to >= order.length) return;
+  const [id] = order.splice(from, 1);
+  order.splice(to, 0, id);
+  selection.clear();
+  order.forEach((x) => selection.add(x));
+  refreshSelectionUI();
 }

@@ -26,6 +26,7 @@ import {
   getInventory,
   recordEncounterResult,
   useItemOutsideBattle,
+  reorderTeam as reorderChallengeTeam,
   onChallengeChange,
 } from '../state/challenge.js';
 import { Battle } from '../engine/battle.js';
@@ -312,6 +313,21 @@ export function createBattleController({ seed, onChange } = {}) {
     return result;
   }
 
+  /**
+   * Between encounters: set the deployment order for the next battle.
+   * Party order is the deployment order — the first non-fainted Pokémon
+   * leads (spec §2.4 faint persistence). Rejected outside the intermission
+   * so a live battle's switch indices can never desync.
+   */
+  function reorderTeam(from, to) {
+    if (state.phase !== 'intermission') {
+      throw new Error('Party order can only be changed between battles');
+    }
+    reorderChallengeTeam(from, to);
+    notify();
+    return getState();
+  }
+
   /** Advance to the next encounter (phase 'intermission' → 'intro'). */
   function continueRoute() {
     if (state.phase !== 'intermission') {
@@ -332,6 +348,7 @@ export function createBattleController({ seed, onChange } = {}) {
     useItemAction,
     chooseForcedSwitch,
     healBetweenEncounters,
+    reorderTeam,
     continueRoute,
     subscribe(fn) {
       listeners.add(fn);
