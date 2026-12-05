@@ -166,6 +166,12 @@ function renderControls() {
 
   for (const mockMove of MOCK_BATTLE.player.moves) {
     const real = findMove(slugify(mockMove.name));
+
+    // Wrapper owns the hover/focus listeners: disabled buttons don't fire
+    // mouse events reliably across browsers.
+    const cell = document.createElement('div');
+    cell.className = 'move-cell';
+
     const btn = document.createElement('button');
     btn.className = 'btn move-btn';
     btn.dataset.slug = realSlug(mockMove.name, real);
@@ -181,14 +187,14 @@ function renderControls() {
 
     btn.append(label, meta);
 
-    // Detail panel previews on hover/focus even while disabled.
     const preview = () => {
       if (real) renderMoveDetail(detail, real, mockMove);
     };
-    btn.addEventListener('mouseenter', preview);
-    btn.addEventListener('focus', preview);
+    cell.addEventListener('mouseenter', preview);
+    cell.addEventListener('focusin', preview);
 
-    grid.appendChild(btn);
+    cell.appendChild(btn);
+    grid.appendChild(cell);
     buttons.push(btn);
   }
 
@@ -285,15 +291,21 @@ function renderMoveDetail(container, real, mockMove) {
   }
   container.appendChild(stats);
 
-  if (real.secondary) {
-    const note = document.createElement('p');
-    note.className = 'muted';
-    note.style.fontSize = '0.78rem';
+  // Fixed-height slot so the panel never changes size between moves —
+  // only the text inside changes.
+  const note = document.createElement('p');
+  note.className = 'move-detail__note muted';
+  const sec = real.secondary;
+  if (sec) {
     const parts = [];
-    if (real.secondary.chance) parts.push(`${real.secondary.chance}% chance`);
-    if (real.secondary.status) parts.push(real.secondary.status);
-    if (real.secondary.boosts) parts.push('stat change');
-    note.textContent = parts.length ? `Secondary effect: ${parts.join(', ')} (implemented in Phase 3).` : '';
-    if (note.textContent) container.appendChild(note);
+    if (sec.chance) parts.push(`${sec.chance}%`);
+    if (sec.status) parts.push(sec.status);
+    if (sec.boosts) parts.push('stat change');
+    if (parts.length) {
+      note.textContent = `Secondary: ${parts.join(', ')} (implemented in Phase 3).`;
+    }
+  } else if (real.fixedDamage) {
+    note.textContent = 'Deals fixed damage (implemented in Phase 3).';
   }
+  container.appendChild(note);
 }
