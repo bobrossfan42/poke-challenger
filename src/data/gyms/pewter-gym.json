@@ -108,8 +108,8 @@
       "intro": "I stopped here for a picnic… but a challenge is better than a sandwich!",
       "defeat": "Well played. The path ahead gets rocky, literally.",
       "team": [
-        { "speciesId": 133, "level": 13, "moves": ["tackle", "tailwhip"] },
-        { "speciesId": 69, "level": 13, "moves": ["vinewhip"] }
+        { "speciesId": 133, "level": 14, "moves": ["tackle", "tailwhip"] },
+        { "speciesId": 69, "level": 14, "moves": ["vinewhip", "tackle"] }
       ]
     },
     {
@@ -119,8 +119,8 @@
       "intro": "I've been training for the Gym Leader all week. No mercy!",
       "defeat": "Sparking… okay, fine, you win. Brock won't go easy on you!",
       "team": [
-        { "speciesId": 25, "level": 14, "moves": ["thundershock", "growl", "tailwhip"] },
-        { "speciesId": 16, "level": 14, "moves": ["tackle", "gust"] }
+        { "speciesId": 25, "level": 15, "moves": ["thundershock", "growl", "tailwhip"] },
+        { "speciesId": 16, "level": 15, "moves": ["tackle", "gust"] }
       ]
     },
     {
@@ -130,8 +130,8 @@
       "intro": "So you made it this far. Show me what five battles have taught you.",
       "defeat": "Impressive. The Gym Leader is waiting — and he does not lose to type matchups alone.",
       "team": [
-        { "speciesId": 69, "level": 15, "moves": ["vinewhip", "sleeppowder"] },
-        { "speciesId": 4, "level": 15, "moves": ["ember", "growl"] }
+        { "speciesId": 69, "level": 16, "moves": ["vinewhip", "sleeppowder", "tackle"] },
+        { "speciesId": 4, "level": 16, "moves": ["ember", "growl", "tackle"] }
       ]
     },
     {
@@ -143,14 +143,14 @@
       "team": [
         {
           "speciesId": 74,
-          "level": 16,
+          "level": 17,
           "moves": ["tackle", "rockthrow"],
           "ability": "sturdy",
           "note": "FRLG Brock's Geodude has Rock Head; Rock Head is not implemented in the catalog, so this lineup uses the implemented Sturdy instead (rejected-not-approximated rule). Flagged for user review."
         },
         {
           "speciesId": 75,
-          "level": 16,
+          "level": 17,
           "moves": ["tackle", "rockthrow"],
           "note": "Added third Pokémon: spec §2.3 requires the Gym Leader to field exactly three. Graveler keeps Brock's canonical Rock lineup."
         },

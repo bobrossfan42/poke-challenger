@@ -22,7 +22,7 @@ import { applyStageChange } from './statStages.js';
 import { applySturdyCheck, resolveAbility } from './abilities.js';
 import { chooseMove as aiChooseMove } from './ai.js';
 import { calculateStats } from './stats.js';
-import pokedex from '../data/pokedex/pokedex-151.json';
+import pokedex from '../data/pokedex/pokedex-151.json' with { type: 'json' };
 
 /* ------------------------------------------------------------------ */
 /* Combatant construction                                               */

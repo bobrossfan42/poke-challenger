@@ -80,8 +80,6 @@ Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
   `npm run data:gen3-moves`). Tests: `tests/controller.test.js` (8) +
   `tests/battleMessages.test.js` (10) — 126 total. Controller is module-level in the view
   (survives sub-nav clicks; lost on refresh, like the challenge store).
-- **Remaining mock consumers:** `gymSelection.js` + `results.js` still use `src/data/mock.js`
-  (results.js has the latent `MOCK_BATTLE.hp` bug) — retire in 4.6.
 - **4.5 DONE:** Field environment (two-zone field scene, sprite drop-shadows per the
   reference screenshot) + event-driven CSS attack animations: `src/ui/battleAnimations.js`
   (pure eventToCue/cueClass/prefersReducedMotion), controller cue batching (`pendingCues` +
@@ -91,9 +89,26 @@ Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
   `@media (prefers-reduced-motion: no-preference)` AND the view skips timers under reduced
   motion. Ether move choice: inline picker panel (no more window.prompt). Tests:
   `tests/battleAnimations.test.js` (9) — 135 total.
-- **Next:** 4.6 balance harness (`scripts/balance.mjs`, seeded simulateBattle runs) + Pewter
-  difficulty tuning to the §13 curve + retire `src/data/mock.js` (rewire gymSelection.js and
-  results.js to real state; results.js:68 has the latent `MOCK_BATTLE.hp` bug).
+- **4.6 DONE — PHASE 4 COMPLETE:**
+  - `scripts/balance.mjs` (`npm run balance`, `--seeds N`, `--json`): seeded AI-vs-AI harness
+    replaying the Pewter route per encounter with reference teams (wellPicked Grass/Water/
+    Electric vs weakNormals). Verified §13 curve after tuning: trainers 1–4 ~100% for a
+    well-picked team, Nina ≈75%, Brock ≈90% (leader spike: weak team 0%). Pewter tuning:
+    Amy/Cole/Nina teams bumped (Cole+Nina Lv15→16 area; Brock Geodude/Graveler Lv16→17).
+  - Engine JSON imports gained `with { type: 'json' }` attributes (battle.js, moveCatalog.js,
+    typeChart.js) so Node can run the engine headlessly (Vite unaffected; tests green).
+  - `tests/balance.test.js` (4): repeatable curve regression (well-picked ≥80% on trainers
+    1–4, ≥40% trainer 5, ≥50% leader; weak team ≤25% vs leader). 40 seeds — fast.
+  - **`src/data/mock.js` DELETED.** `gymSelection.js` renders from the gym registry
+    (GYM_IDS + getGymConfig; continue-challenge banner when one is active). `results.js`
+    reads the challenge store (outcome banner, route record, team condition w/ HP/status/PP
+    recap, leftover items; resetChallenge on restart). The latent `MOCK_BATTLE.hp` bug is
+    gone with the file. Arena controller is now identity-checked against the active challenge
+    (`controllerFor`) so a new challenge never reuses a stale controller.
+  - Suite: **139 tests, 14 files** — all green; build green.
+- **Next (Phase 5):** Firebase Auth + Firestore user records (swap `src/state/session.js`
+  mock for Firebase; the challenge/results views already read real state). Then Phase 6
+  (HF creature generator, local AI enrichment, logo). No Phase 4 work remains.
 
 ## 3a. Phase 3 detail (COMPLETE, committed + pushed)
 

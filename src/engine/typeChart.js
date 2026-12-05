@@ -7,7 +7,7 @@
  * This module is lookup only; no battle state.
  */
 
-import chartData from '../data/gen3/type-chart.json';
+import chartData from '../data/gen3/type-chart.json' with { type: 'json' };
 
 const CHART = chartData.chart;
 

@@ -587,5 +587,6 @@ Ollama and n8n are optional. The planned provider-agnostic local AI integration 
 - **Phase 1 — Foundation and Core UI:** COMPLETE (three pages, navigation, design system, five Main Project views).
 - **Phase 2 — Pokémon Data:** COMPLETE (build-time pipeline: 151-species Pokédex, 353-move Gen III table, local BW animated sprites, integrity tests).
 - **Phase 3 — Battle Engine:** COMPLETE (Gen III stats/damage/statuses/turn order/AI/switching/fainting; 60 automated tests passing; headless seeded simulation for balancing).
-- **Phases 4–7:** NOT STARTED.
+- **Phase 4 — Gym Challenge System:** COMPLETE (data-driven gym configs with a linear trainer route; persistent challenge state with spec §2.4 persistence rules; Gen III recovery-item engine usable in and out of battle; fully manual engine-driven Battle Arena with mainline message feed, attack animations, and reduced-motion support; seeded balance harness verifying the §13 difficulty curve; mock data retired). 139 automated tests passing.
+- **Phases 5–7:** NOT STARTED.
 - Battle Arena uses the classic 2×2 battle-scene layout (per user direction referencing PokeRogue presentation).

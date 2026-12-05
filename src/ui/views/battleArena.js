@@ -36,6 +36,10 @@ const STATUS_LABELS = { psn: 'PSN', brn: 'BRN', par: 'PAR', slp: 'SLP', frz: 'FR
 /** Controller survives sub-nav clicks within this tab (module-level). */
 let controller = null;
 
+/** The challenge object this controller was built from (identity check:
+ * a fresh startChallenge must never reuse a stale controller). */
+let controllerFor = null;
+
 /** Last cue batch the view played (avoids replaying on re-renders). */
 let lastPlayedBatch = -1;
 
@@ -62,15 +66,18 @@ export function renderBattleArena(el) {
     btn.addEventListener('click', () => {
       resetChallenge();
       controller = null;
+      controllerFor = null;
       navigate(ROUTES.PROJECT_PREPARE);
     });
     el.appendChild(btn);
     return;
   }
 
-  // (Re)create the controller when this view has none.
-  if (!controller) {
+  // (Re)create the controller when this view has none — or when the active
+  // challenge is a different object than the one it was built from.
+  if (!controller || controllerFor !== challenge) {
     controller = createBattleController({ onChange: () => renderBattleArena(el) });
+    controllerFor = challenge;
     lastPlayedBatch = -1; // fresh controller → fresh cue-batch counter
   }
 
@@ -488,6 +495,7 @@ function renderActionPanels(b) {
   resultsBtn.textContent = 'Abandon challenge';
   resultsBtn.addEventListener('click', () => {
     controller = null;
+    controllerFor = null;
     navigate(ROUTES.PROJECT_RESULTS);
   });
 
@@ -775,6 +783,7 @@ function renderChallengeOver(s) {
   resultsBtn.textContent = 'See full Results';
   resultsBtn.addEventListener('click', () => {
     controller = null;
+    controllerFor = null;
     navigate(ROUTES.PROJECT_RESULTS);
   });
   panel.appendChild(resultsBtn);

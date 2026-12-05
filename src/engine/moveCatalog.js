@@ -20,7 +20,7 @@
  * stat-lowering fields, Thunder Wave accuracy nuance, entry hazards.
  */
 
-import gen3Moves from '../data/gen3/gen3-moves.json';
+import gen3Moves from '../data/gen3/gen3-moves.json' with { type: 'json' };
 
 const GEN3_BY_SLUG = new Map(gen3Moves.moves.map((m) => [m.slug, m]));
 

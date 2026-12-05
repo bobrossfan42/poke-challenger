@@ -653,3 +653,26 @@
   margin-top: 0.4rem;
   padding-top: 0.3rem;
 }
+
+/* ---------- Phase 4.6: results view ---------- */
+
+.results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.results-list__loss {
+  color: var(--color-danger);
+}
+
+.card--fainted {
+  opacity: 0.6;
+}
+
+.card--fainted .card__sprite {
+  filter: grayscale(0.9);
+}
