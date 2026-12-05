@@ -260,6 +260,11 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
 - `grep -E` doesn't interpret `\t` (use `grep -P`).
 - README "Development Log" section must gain an entry for every completed stage (course requirement).
 - Never commit `.env*`, secrets, or Firebase keys (spec §14.2; `.gitignore` covers these).
+- **HMR desync after successive edits:** a tab open across many chained CSS/JS edits can end up
+  styling a hybrid of old and new sheets (one page missing containers, raw images showing).
+  Fix order: hard refresh (Ctrl+Shift+R), then restart the dev server. Diagnose before auditing
+  code by curling `localhost:5173/src/styles/components.css` and grepping for current vs stale
+  markers. Confirmed 2026-12-04: hard refresh cleared it; code was clean end to end.
 
 ## 11. Seed Prompt for the New Chat
 
