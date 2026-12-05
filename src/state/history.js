@@ -30,7 +30,7 @@
  */
 
 import { firebaseEnabled, getFirebase } from './firebase.js';
-import { onSessionChange } from './session.js';
+import { getSession, onSessionChange } from './session.js';
 
 const RUNS_KEY = 'pbl.history.runs.v1';
 const BADGES_KEY = 'pbl.history.badges.v1';
@@ -99,19 +99,31 @@ async function syncFromCloud(uid) {
   // One-time migration: fold the device record into the account.
   const localRuns = readRuns();
   const localLedger = readBadges();
+  const batch = fs.writeBatch(db);
   if (localRuns.length > 0 || Object.keys(localLedger).length > 0) {
     const known = new Set(cloudRuns.map((r) => r.id));
-    const batch = fs.writeBatch(db);
     for (const run of localRuns) {
       if (!known.has(run.id)) batch.set(fs.doc(db, 'users', uid, 'runs', run.id), run);
     }
     for (const [gymId, n] of Object.entries(localLedger)) {
       ledger[gymId] = (ledger[gymId] ?? 0) + n;
     }
-    batch.set(userRef, { badges: ledger, updatedAt: fs.serverTimestamp() }, { merge: true });
-    await batch.commit();
     localStorage.removeItem(BADGES_KEY); // device ledger retired into the account
   }
+
+  // Assignment req 3: keep a record of the authenticated user — the doc id
+  // is the user id, plus email and login dates. Never passwords.
+  const profile = {
+    email: getSession()?.email ?? null,
+    lastLoginAt: fs.serverTimestamp(),
+  };
+  if (!userSnap.exists()) profile.firstLoginAt = fs.serverTimestamp();
+  if (Object.keys(ledger).length > 0) {
+    profile.badges = ledger;
+    profile.updatedAt = fs.serverTimestamp();
+  }
+  batch.set(userRef, profile, { merge: true });
+  await batch.commit();
 
   const byId = new Map(cloudRuns.map((r) => [r.id, r]));
   for (const run of localRuns) if (!byId.has(run.id)) byId.set(run.id, run);

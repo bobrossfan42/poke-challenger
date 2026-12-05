@@ -183,6 +183,20 @@ describe('gate on (config present, SDK mocked)', () => {
     expect(history.badgeCountFor('pewter')).toBe(1);
   });
 
+  it('stores the authenticated user record (assignment req 3)', async () => {
+    session.initSession();
+    await vi.waitFor(() => expect(h.authListeners.size).toBe(1));
+    await session.signIn('ash@example.com', 'shadow4ever');
+    await history.whenSynced();
+    const profileCall = h.batchSet.mock.calls.find(
+      ([, data]) => data && data.email === 'ash@example.com',
+    );
+    expect(profileCall).toBeTruthy();
+    expect(profileCall[1].lastLoginAt).toBe('TS');
+    // Fresh cloud doc on first sign-in: first-login date recorded too.
+    expect(profileCall[1].firstLoginAt).toBe('TS');
+  });
+
   it('writes feedback to the collection when configured', async () => {
     await freshModules();
     const res = await feedback.submitFeedback({

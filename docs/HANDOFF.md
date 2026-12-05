@@ -342,6 +342,14 @@ Note: a dev server started before `.env` was filled must be restarted to pick th
 collection (create-only rule with shape/size checks, reads closed); unconfigured builds
 report honestly instead of faking success. The two blue developer-status notes (auth form,
 feedback panel) were removed as user-irrelevant. 209 tests.
+**Assignment PDF review + scope (2026-12-05):** requirements PDF extracted and audited.
+README gained an **AI Tooling & Assignment Compliance** section (HF Space logo generation
++ reason; Ollama optional per assignment → local Qwen4/Basalt substitution; Codex → Pi
+Harness substitution + rationale; n8n unused). **Req-3 gap closed:** `users/{uid}` now
+also stores email + first/last login dates on sign-in ("store user ID, email, and login
+date; never passwords"); regression-tested. Still owed by the assignment: logo prompts
+in README (owner to supply), per-stage prompt log (draft from the Development Log), and
+the ≤4-min mp4 demo video (Phase 7).
 **Rebrand to PokéChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
 256px, transparent), favicon, footer tagline, package name, and all doc references updated;
 the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to

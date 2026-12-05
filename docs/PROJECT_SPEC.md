@@ -313,6 +313,13 @@ Never expose private credentials or commit environment files containing secrets.
 
 Hugging Face integration is required by the assignment but deferred until the core game is functional.
 
+> **Owner clarification (2026-12-05, verified against the assignment PDF):** the
+> assignment requires using at least one HF Space/capability, documenting it (with the
+> logo prompts) in the README, and shipping an AI-generated logo — it does NOT require
+> in-site integration of a Space API. The logo was generated with the
+> Qwen-Image-2.1-Studio Space and ships in `public/`; the README's AI Tooling section
+> documents it. The in-Pokédex generator below is therefore optional scope.
+
 The planned feature is a Custom Pokémon Generator within the Pokédex.
 
 Users can:

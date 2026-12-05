@@ -37,6 +37,38 @@ PokéChallenger is not a roguelike or RPG campaign — each Gym Challenge is ind
 - [Vitest](https://vitest.dev/) — automated testing
 - [Firebase](https://firebase.google.com/) — Authentication and Firestore (Phase 5)
 - [PokéAPI](https://pokeapi.co/) and [PokeAPI Sprites](https://github.com/PokeAPI/sprites) — Pokémon data and artwork (Phase 2)
+- [Qwen-Image-2.1-Studio](https://huggingface.co/spaces/xyzanonimous5/Qwen-Image-2.1-Studio) — Hugging Face Space used to generate the project logo (see AI Tooling below)
+- Qwen4-35B-A3B-NVFP4 on the Basalt inference engine — local AI used throughout development (no cloud AI services)
+- Pi Harness — lightweight agentic coding harness driving the local model (see AI Tooling below)
+
+## AI Tooling & Assignment Compliance
+
+The course assignment names specific tools; this section documents each requirement,
+what was used, and — where a tool was substituted — why.
+
+- **Hugging Face (req 4) & AI-generated logo (req 5):** the Hugging Face Space
+  [Qwen-Image-2.1-Studio](https://huggingface.co/spaces/xyzanonimous5/Qwen-Image-2.1-Studio)
+  (Qwen-Image image generation) was used to generate the project logo. Reason for
+  inclusion: it produces an original emblem expressing the Gym-Challenge concept in a
+  single pass, satisfying both “use at least one Hugging Face Space or capability” and
+  the “AI-generated logo” requirement with one working capability. The generated
+  artwork ships in the repository as `public/poke-challenger-logo.png` (header emblem
+  and favicon).
+- **Ollama (req 8 — optional):** the assignment adds Ollama only “if an offline
+  chatbot or local AI feature is useful”; no in-product offline chatbot fit this
+  project, so Ollama was not added. The local-AI need was met throughout development
+  with **Qwen4-35B-A3B-NVFP4** served by the **Basalt inference engine** on local
+  hardware — chosen over Ollama because Basalt supports the newly released Qwen4
+  model and is better optimized for this machine’s VRAM. All development ran on this
+  local model; no cloud AI services were used.
+- **Codex (req 6) → Pi Harness:** the assignment names Codex as the agentic harness.
+  Development began on the Codex free plan; after its limits were reached, work moved
+  to the **Pi Harness**, a lightweight agentic coding harness driving the local Qwen4
+  model above. Pi fulfills the same requirement — prompt-per-stage agentic development
+  instead of one mega-prompt — with the advantage of running entirely on local
+  resources (VRAM-friendly). The per-stage record of what each development step
+  created, changed, or fixed is the [Development Log](#development-log) below.
+- **n8n (req 9 — optional):** not used.
 
 ## Project Structure
 
