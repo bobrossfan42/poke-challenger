@@ -9,8 +9,8 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { registerAllGyms } from '../src/data/gyms/index.js';
-import { resetChallenge, startChallenge } from '../src/state/challenge.js';
-import { renderBattleArena } from '../src/ui/views/battleArena.js';
+import { getChallenge, resetChallenge, startChallenge } from '../src/state/challenge.js';
+import { renderBattleArena, setPlaybackEnabled } from '../src/ui/views/battleArena.js';
 
 registerAllGyms();
 
@@ -32,6 +32,7 @@ describe('Battle Arena view — turn loop (regression)', () => {
 
   beforeEach(() => {
     resetChallenge();
+    setPlaybackEnabled(false); // fast, deterministic tests: instant renders
     document.body.innerHTML = '';
     el = document.createElement('section');
     el.id = 'project-view';
@@ -102,6 +103,59 @@ describe('Battle Arena view — turn loop (regression)', () => {
         'a live battle must have progressed past the first exchange',
       ).toBeGreaterThanOrEqual(2);
       expect(moveButtonCount()).toBeGreaterThan(0);
+    }
+  });
+
+  it('reveals a resolved turn exchange-by-exchange, not all at once', () => {
+    vi.useFakeTimers();
+    setPlaybackEnabled(true);
+    startChallenge('pewter', [1, 7, 25]); // species 1 = Bulbasaur leads
+    renderBattleArena(el);
+    [...el.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Begin Battle'),
+    ).click();
+
+    const logLines = () => el.querySelectorAll('.battle-message p').length;
+    const hpTexts = () =>
+      [...el.querySelectorAll('.combatant-info__hp')].map((n) => n.textContent);
+    const before = { hp: hpTexts(), lines: logLines() };
+
+    clickFirstMoveButton();
+
+    // If the battle ended on the very first exchange, the resolution
+    // flow takes over — nothing to assert about turn playback here.
+    const endedImmediately = /You (won|lost) the battle/.test(el.textContent);
+    if (!endedImmediately) {
+      // Controls are hidden while the turn is being revealed.
+      expect(moveButtonCount(), 'move grid hidden during playback').toBe(0);
+
+      // Frame 0 shows the PRE-turn state: even though the engine already
+      // resolved the whole turn, the screen must not have jumped to it.
+      expect(hpTexts(), 'frame 0 shows pre-turn HP').toEqual(before.hp);
+      expect(logLines(), 'frame 0 shows the pre-turn log').toBe(before.lines);
+
+      // One beat in: the first exchange has been revealed — the log has
+      // grown, but NOT the whole turn.
+      vi.advanceTimersByTime(1_000);
+      const mid = logLines();
+      expect(mid, 'log grows as frames reveal').toBeGreaterThan(before.lines);
+
+      // After the full timeline: controls return and the screen matches
+      // the engine's resolved state.
+      vi.advanceTimersByTime(20_000);
+      const ended = /You (won|lost) the battle/.test(el.textContent);
+      if (!ended) {
+        expect(moveButtonCount(), 'move grid returns after playback').toBeGreaterThan(0);
+        // The player's lead HP on screen must match the live store.
+        const ch = getChallenge();
+        const lead = ch.team[0];
+        const shown = hpTexts();
+        const leadText = `${lead.hp} / ${lead.maxHp} HP`;
+        expect(
+          shown.some((t) => t === leadText) || lead.fainted,
+          'displayed HP must match the resolved engine state',
+        ).toBe(true);
+      }
     }
   });
 

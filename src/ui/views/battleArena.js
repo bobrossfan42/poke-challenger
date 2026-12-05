@@ -28,7 +28,13 @@ import { itemDisplay } from '../../data/items.js';
 import { getMove } from '../../engine/moveCatalog.js';
 import { getChallenge, resetChallenge } from '../../state/challenge.js';
 import { createBattleController } from '../battleController.js';
-import { cueClass, cueSpanMs, prefersReducedMotion, sceneCueClass } from '../battleAnimations.js';
+import {
+  cueClass,
+  cueSpanMs,
+  eventToCue,
+  prefersReducedMotion,
+  sceneCueClass,
+} from '../battleAnimations.js';
 import { navigate, ROUTES } from '../router.js';
 
 const STATUS_LABELS = { psn: 'PSN', brn: 'BRN', par: 'PAR', slp: 'SLP', frz: 'FRZ' };
@@ -42,6 +48,19 @@ let controllerFor = null;
 
 /** Last cue batch the view played (avoids replaying on re-renders). */
 let lastPlayedBatch = -1;
+
+/** Turn-timeline playback: the engine resolves a whole turn synchronously,
+ * but the view reveals it frame-by-frame so HP and the log drain in turn
+ * order (one exchange at a time) instead of everything landing at once.
+ * `playback` = { batch, index } while a timeline is being revealed. */
+let playbackBatch = -1;
+let playback = null;
+let playbackEnabled = true;
+
+/** Test hook: disable frame-by-frame playback (instant final renders). */
+export function setPlaybackEnabled(enabled) {
+  playbackEnabled = enabled;
+}
 
 export function renderBattleArena(el) {
   el.innerHTML = '';
@@ -79,9 +98,28 @@ export function renderBattleArena(el) {
     controller = createBattleController({ onChange: () => renderBattleArena(el) });
     controllerFor = challenge;
     lastPlayedBatch = -1; // fresh controller → fresh cue-batch counter
+    playback = null;
   }
 
   const s = controller.getState();
+
+  // Battle-end screens cut directly (the resolution phase plays its own
+  // KO sequence from cues — see below).
+  if (s.phase === 'intermission' || s.phase === 'challengeOver') playback = null;
+
+  // Turn-timeline playback: reveal the resolved turn exchange-by-exchange.
+  const canPlay =
+    playbackEnabled &&
+    !prefersReducedMotion() &&
+    s.timeline &&
+    s.timeline.batch !== playbackBatch &&
+    (s.phase === 'fighting' || s.phase === 'mustSwitch');
+  if (canPlay) {
+    playbackBatch = s.timeline.batch;
+    lastPlayedBatch = s.cueBatch; // cues play per-frame, not via playCues
+    playback = { batch: playbackBatch, index: 0 };
+    schedulePlayback(s.timeline, el);
+  }
 
   switch (s.phase) {
     case 'intro':
@@ -167,8 +205,13 @@ function renderIntro(s) {
 
 function renderBattle(s) {
   const wrap = document.createElement('div');
-  const snap = s.snapshot;
   const b = s.battle;
+
+  // During timeline playback, show the frame's state (mid-turn reveal)
+  // instead of the controller's final state.
+  const frame = currentPlaybackFrame(s);
+  const snap = frame ? frame.snapshot : s.snapshot;
+  const messages = frame ? frame.messages : s.messages;
 
   if (s.encounter) wrap.appendChild(renderTrainerBanner(s.encounter));
 
@@ -177,11 +220,15 @@ function renderBattle(s) {
   wrap.appendChild(scene);
 
   // Message log.
-  wrap.appendChild(renderLog(s.messages));
+  wrap.appendChild(renderLog(messages));
 
   // Attack animations: decorative layer over the event stream. The engine
   // never waits on these — messages and HP state update immediately.
-  playCues(scene, s);
+  // During playback, cues are applied per-frame by schedulePlayback.
+  if (!frame) playCues(scene, s);
+
+  // Mid-playback: no controls yet — the turn is still being revealed.
+  if (frame) return wrap;
 
   if (s.phase === 'mustSwitch') {
     wrap.appendChild(
@@ -275,7 +322,7 @@ function renderScene(snap) {
 }
 
 /**
- * Play the pending animation cues for this batch (staggered, decorative).
+ * Play the pending animation cues for this batch (sequentially, decorative).
  * Skipped entirely under prefers-reduced-motion (CSS doubles down with a
  * media query, but we avoid even queueing timers).
  */
@@ -290,31 +337,72 @@ function playCues(scene, s) {
   // from the engine) instead of both sides animating at once.
   let offset = 0;
   cues.forEach((cue) => {
-    const quadrant = scene.querySelector(`.battle-quadrant[data-side="${cue.side}"]`);
-    if (!quadrant) return;
     const delay = offset;
     offset += cueSpanMs(cue);
-    window.setTimeout(() => {
-      // Camera weight: hits/crits also shake the whole scene.
-      const sceneCls = sceneCueClass(cue);
-      if (sceneCls) {
-        scene.classList.add(sceneCls);
-        window.setTimeout(() => scene.classList.remove(sceneCls), 900);
-      }
-
-      const cls = cueClass(cue);
-      quadrant.classList.add(...cls.split(' '));
-      // Cleanup by timer, not animationend: a cue can carry several
-      // animation classes, and animationend fires per animation. 900ms
-      // covers the longest cue with margin. Faint is exempt: its class
-      // holds `forwards` (sprite stays faded until the scene re-renders).
-      if (cue.kind !== 'faint') {
-        window.setTimeout(() => {
-          quadrant.classList.remove(...cls.split(' '));
-        }, 900);
-      }
-    }, delay);
+    window.setTimeout(() => applyCueToScene(scene, cue), delay);
   });
+}
+
+/** Apply one cue's classes to a freshly rendered scene (sprite + camera). */
+function applyCueToScene(scene, cue) {
+  const quadrant = scene.querySelector(`.battle-quadrant[data-side="${cue.side}"]`);
+  if (!quadrant) return;
+
+  // Camera weight: hits/crits also shake the whole scene.
+  const sceneCls = sceneCueClass(cue);
+  if (sceneCls) {
+    scene.classList.add(sceneCls);
+    window.setTimeout(() => scene.classList.remove(sceneCls), 900);
+  }
+
+  const cls = cueClass(cue);
+  quadrant.classList.add(...cls.split(' '));
+  // Cleanup by timer, not animationend: a cue can carry several animation
+  // classes, and animationend fires per animation. 900ms covers the
+  // longest cue with margin. Faint is exempt: its class holds `forwards`
+  // (sprite stays faded until the scene re-renders).
+  if (cue.kind !== 'faint') {
+    window.setTimeout(() => {
+      quadrant.classList.remove(...cls.split(' '));
+    }, 900);
+  }
+}
+
+/* -------------------- turn-timeline playback -------------------- */
+
+/** The frame currently being displayed, or null when not playing back. */
+function currentPlaybackFrame(s) {
+  if (!playback || !s.timeline || playback.batch !== s.timeline.batch) return null;
+  return s.timeline.frames[playback.index] ?? null;
+}
+
+/**
+ * Reveal a resolved turn frame-by-frame: each frame is shown for its
+ * cue's span (so HP drops and log lines land in engine order — one
+ * exchange at a time), then the final controller state takes over.
+ */
+function schedulePlayback(timeline, el) {
+  let t = 0;
+  timeline.frames.forEach((frame, i) => {
+    if (i === 0) return; // frame 0 renders immediately with the kickoff
+    const cue = frame.event ? eventToCue(frame.event) : null;
+    t += cue ? cueSpanMs(cue) : 380; // message-only beats get a short slot
+    window.setTimeout(() => {
+      if (!playback || playback.batch !== timeline.batch) return; // superseded
+      playback.index = i;
+      renderBattleArena(el);
+      // Apply this frame's animation cue to the freshly rendered scene.
+      if (cue) {
+        const scene = el.querySelector('.battle-scene');
+        if (scene) applyCueToScene(scene, cue);
+      }
+    }, t);
+  });
+  window.setTimeout(() => {
+    if (!playback || playback.batch !== timeline.batch) return;
+    playback = null; // playback done → final state renders (controls return)
+    renderBattleArena(el);
+  }, t + 350);
 }
 
 function renderCombatantPanel(c, side) {

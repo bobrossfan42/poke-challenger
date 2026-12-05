@@ -81,18 +81,24 @@ export function createBattleController({ seed, onChange } = {}) {
     }
   }
 
+  /** Set while a turn resolves: each engine event captures a presentation
+   * frame (messages + snapshot so far) for the view's step-by-step reveal. */
+  let frameCapture = null;
+
   function onEvent(event) {
     const encounter = getCurrentEncounter();
     const trainerName = encounter?.trainer?.name;
     pushLines([eventToMessage(event, { trainerName })]);
     const cue = eventToCue(event);
     if (cue) state.pendingCues.push(cue);
+    if (frameCapture) frameCapture(event);
   }
 
   /** Cues are consumed per action batch: clear before each new action.
    * `cueBatch` lets the view detect a fresh batch across re-renders. */
   function beginActionBatch() {
     state.pendingCues = [];
+    state.timeline = null;
     state.cueBatch = (state.cueBatch ?? 0) + 1;
   }
 
@@ -104,6 +110,7 @@ export function createBattleController({ seed, onChange } = {}) {
       challenge: ch,
       encounter,
       battle: state.battle,
+      timeline: state.timeline,
       snapshot: state.battle ? state.battle.snapshot() : null,
     };
   }
@@ -176,17 +183,35 @@ export function createBattleController({ seed, onChange } = {}) {
     assertFighting();
     const b = state.battle;
     beginActionBatch();
-    b.takeTurn({ player: playerChoice, opponent: opponentChoice() });
+
+    // Frame timeline: the engine resolves the whole turn in one call, but
+    // the view reveals it exchange-by-exchange — frame 0 is the pre-turn
+    // state, each later frame is the state right after one engine event.
+    const frames = [
+      { event: null, messages: [...state.messages], snapshot: b.snapshot() },
+    ];
+    frameCapture = (event) => {
+      frames.push({ event, messages: [...state.messages], snapshot: b.snapshot() });
+    };
+    try {
+      b.takeTurn({ player: playerChoice, opponent: opponentChoice() });
+      // Opponent auto-sends its next Pokémon after a faint (mainline
+      // behavior) — captured as a frame too, but never when the battle
+      // is already over.
+      if (!b.over && b.activeOpponent.fainted) {
+        b.switchAfterFaint('opponent');
+      }
+    } finally {
+      frameCapture = null;
+    }
+    if (frames.length > 1) {
+      state.timeline = { batch: state.cueBatch, frames };
+    }
 
     if (b.over) {
       finishBattle();
       notify(); // BUGFIX: the view must re-render to the intermission/outcome screen
       return getState();
-    }
-
-    // Opponent auto-sends its next Pokémon after a faint (mainline behavior).
-    if (b.activeOpponent.fainted) {
-      b.switchAfterFaint('opponent');
     }
 
     // Player must choose a replacement after a faint.
