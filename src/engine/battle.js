@@ -163,7 +163,11 @@ export class Battle {
 
   orderActions(actions) {
     const prio = (a) => {
-      if (a.choice?.kind === 'switch') return 6; // switches always first
+      // Gen III: switching AND item use both act at +6 priority — before
+      // every move (the highest move priority is +5; Pursuit's +7 only
+      // punishes switches, never items). Ties (switch vs item) fall to
+      // speed, then the RNG tiebreak, as in the mainline games.
+      if (a.choice?.kind === 'switch' || a.choice?.kind === 'item') return 6;
       if (a.choice?.kind !== 'move') return 0;
       const move = getMove(a.combatant.moves[a.choice.index]?.slug);
       return move?.priority ?? 0;

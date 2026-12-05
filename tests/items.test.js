@@ -1,8 +1,8 @@
 /**
  * Recovery item engine (Phase 4.3, spec §2.5) — Gen III effects verified
  * against Bulbapedia/Serebii/Pokémon Database, plus in-combat usage rules
- * (item use consumes the turn, ordered by Speed, status conditions don't
- * block items, flinch does).
+ * (item use consumes the turn at +6 priority — same bracket as switching,
+ * before every move; status conditions don't block items; flinch does).
  */
 
 import { describe, it, expect } from 'vitest';
@@ -124,10 +124,14 @@ describe('in-combat item use (mainline rules)', () => {
     expect(opponent.hp).toBe(opponentHpBefore); // opponent was never attacked
   });
 
-  it('item use is ordered by Speed like a move (slow mon heals after the hit)', () => {
+  it('item use acts at +6 priority — before the opponent\'s move even when SLOWER (Gen III)', () => {
     const { battle, player, opponent, events } = makeBattle();
     player.hp = 10;
-    // Pikachu (15) outspeeds Geodude (12): the heal resolves before the tackle.
+    // Deliberately make Pikachu SLOWER than Geodude: under the old
+    // speed-ordered rule the tackle would land first. Gen III item
+    // priority (+6, verified against Bulbapedia/Serebii) heals first —
+    // no move in Gen III can outrank an item.
+    player.stats.speed = 1;
     battle.takeTurn({
       player: { kind: 'item', slug: 'potion' },
       opponent: { kind: 'move', index: 0 },
@@ -135,7 +139,14 @@ describe('in-combat item use (mainline rules)', () => {
     const types = events.map((e) => e.type);
     expect(types.indexOf('itemUsed')).toBeGreaterThanOrEqual(0);
     expect(types.indexOf('damage')).toBeGreaterThanOrEqual(0);
-    expect(types.indexOf('itemUsed')).toBeLessThan(types.indexOf('damage'));
+    expect(
+      types.indexOf('itemUsed') >= 0 && types.indexOf('itemUsed') < types.indexOf('damage'),
+      `heal must resolve before the hit; events: ${types.join(', ')}`,
+    ).toBe(true);
+    // And the heal actually protected the Pokémon: it took the tackle AFTER
+    // being healed, so its HP reflects potion + tackle.
+    const used = events.find((e) => e.type === 'itemUsed');
+    expect(used.healed).toBe(20);
   });
 
   it('status conditions do NOT block item use (they gate moves only)', () => {
