@@ -1926,3 +1926,97 @@
     opacity: 0;
   }
 }
+
+/* ============================================================
+   Badge case & run history (src/state/history.js + loginPage.js)
+   The persistent player record: stacked badge ledger + newest-
+   first run history. Device-local until Firebase account sync.
+   ============================================================ */
+
+.history-section {
+  margin-top: 1.5rem;
+}
+
+.history-section h2 {
+  margin-bottom: 0.35rem;
+}
+
+/* Badge shelf: one chip per gym — badge art, name, stack count. */
+.badge-case {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0.75rem 0 1.25rem;
+}
+
+.badge-case__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.5rem;
+  background: var(--grad-panel);
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.badge-case__item:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-panel-border));
+}
+
+/* The badge art is sized for the results hero; the shelf scales it down. */
+.badge-case__item .gym-badge {
+  width: 40px;
+  height: 40px;
+}
+
+.badge-case__name {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.badge-case__count {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  color: var(--color-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Run history rows: date · gym · outcome · badge note. */
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.history-list li {
+  padding: 0.4rem 0.7rem;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-bg-raised) 70%, transparent);
+  font-size: 0.85rem;
+}
+
+.history-list__win {
+  border-left-color: var(--color-success);
+}
+
+.history-list__loss {
+  border-left-color: var(--color-warning);
+}
+
+/* Results hero: the stacked ledger line under the earned badge. */
+.results-badge__total {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}

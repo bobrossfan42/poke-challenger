@@ -7,6 +7,7 @@
  */
 
 import { getChallenge, getGymConfig, resetChallenge } from '../../state/challenge.js';
+import { badgeCountFor } from '../../state/history.js';
 import { typeBadges } from '../../components/typeBadge.js';
 import { hpBar } from '../../components/hpBar.js';
 import { notice } from '../../components/notice.js';
@@ -66,6 +67,16 @@ export function renderResults(el) {
     cap.className = 'results-badge__caption';
     cap.textContent = `${gym.gym.badge} earned — the ${gym.gym.name} route is complete.`;
     badgeWrap.appendChild(cap);
+
+    // Badge ledger: badges stack per gym, so the running total rides along
+    // (beat Brock 55 times and this reads ×55).
+    const total = badgeCountFor(challenge.gymId);
+    if (total > 0) {
+      const tot = document.createElement('p');
+      tot.className = 'results-badge__total';
+      tot.textContent = `${gym.gym.badge} ×${total} from ${gym.gym.leader.name}'s gym so far.`;
+      badgeWrap.appendChild(tot);
+    }
     el.appendChild(badgeWrap);
   }
 

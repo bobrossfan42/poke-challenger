@@ -33,8 +33,16 @@ import { Battle } from '../engine/battle.js';
 import { chooseMove } from '../engine/ai.js';
 import { eventToMessage } from './battleMessages.js';
 import { eventToCue } from './battleAnimations.js';
+import { recordChallengeResult } from '../state/history.js';
 
 const MAX_LOG_LINES = 60;
+
+/**
+ * Identity guard for run recording: the challenge object whose result has
+ * already landed in the history store. A resolved challenge is recorded
+ * exactly once, no matter how many renders or finishBattle calls follow.
+ */
+let recordedChallenge = null;
 
 /**
  * Create a controller for the active challenge.
@@ -295,6 +303,15 @@ export function createBattleController({ seed, onChange } = {}) {
 
     const ch = getChallenge();
     state.phase = ch.phase === 'battling' ? 'intermission' : 'challengeOver';
+
+    // Phase 5 prep: a resolved challenge is recorded exactly once — the run
+    // lands in the history store and, on a victory, the badge ledger grows
+    // (badges stack per gym: Boulderbadge ×55 after 55 Brock wins).
+    if (state.phase === 'challengeOver' && recordedChallenge !== ch) {
+      recordedChallenge = ch;
+      recordChallengeResult(ch);
+    }
+
     if (state.phase === 'intermission') {
       const next = getCurrentEncounter();
       if (next) {

@@ -1,0 +1,119 @@
+/**
+ * Challenge history & badge ledger — the persistent player record.
+ *
+ * Phase 5 prep (owner-approved 2026-12-04): every finished Gym Challenge
+ * is recorded as a run, and each victory adds one badge to the ledger —
+ * badges STACK per gym. Beat Brock 55 times and the case reads
+ * Boulderbadge ×55, noted on the badge case and in the run history.
+ *
+ * The backing store sits behind one small interface so Phase 5 can swap
+ * localStorage for Firebase (Auth for identity, Firestore `users/{uid}`
+ * plus a `runs` subcollection) without views or controllers noticing:
+ *
+ *   listRuns()      → Run[] newest-first, capped at HISTORY_CAP
+ *   badgeCounts()   → { [gymId]: count }
+ *   badgeCountFor(gymId) → number
+ *   recordRun(run)  → appends a run; ledger[gymId]++ when badgeAwarded
+ *   resetHistory()  → wipe the device record (tests / opt-out)
+ *
+ * Run shape:
+ *   { id, gymId, outcome: 'won'|'lost', badgeAwarded: boolean,
+ *     team: [speciesId], startedAt: string|null, endedAt: string }
+ *
+ * Until Firebase config lands in an uncommitted `.env` (see
+ * `.env.example`), everything lives on-device in localStorage.
+ * Account-scoped sync and local→cloud migration are Phase 5 work.
+ */
+
+const RUNS_KEY = 'pbl.history.runs.v1';
+const BADGES_KEY = 'pbl.history.badges.v1';
+
+/** Newest runs kept on-device; older ones roll off. */
+export const HISTORY_CAP = 50;
+
+function readRuns() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(RUNS_KEY) ?? '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function readBadges() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(BADGES_KEY) ?? '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+/** @returns {Array<object>} newest-first */
+export function listRuns() {
+  return readRuns();
+}
+
+/** @returns {Record<string, number>} gymId → badge count */
+export function badgeCounts() {
+  return readBadges();
+}
+
+/** @param {string} gymId */
+export function badgeCountFor(gymId) {
+  return readBadges()[gymId] ?? 0;
+}
+
+let idCounter = 0;
+
+/**
+ * Append a run; a badged run also increments the gym's ledger.
+ * @param {object} run
+ * @returns {object} the stored run
+ */
+export function recordRun(run) {
+  const entry = {
+    id: run.id ?? `run-${Date.now()}-${idCounter++}`,
+    gymId: run.gymId,
+    outcome: run.outcome === 'won' ? 'won' : 'lost',
+    badgeAwarded: Boolean(run.badgeAwarded),
+    team: Array.isArray(run.team) ? run.team : [],
+    startedAt: run.startedAt ?? null,
+    endedAt: run.endedAt ?? new Date().toISOString(),
+  };
+
+  const runs = readRuns();
+  runs.unshift(entry);
+  if (runs.length > HISTORY_CAP) runs.length = HISTORY_CAP;
+  localStorage.setItem(RUNS_KEY, JSON.stringify(runs));
+
+  if (entry.badgeAwarded) {
+    const badges = readBadges();
+    badges[entry.gymId] = (badges[entry.gymId] ?? 0) + 1;
+    localStorage.setItem(BADGES_KEY, JSON.stringify(badges));
+  }
+  return entry;
+}
+
+/**
+ * Domain helper: record a finished challenge (called by the battle
+ * controller the moment the challenge resolves, exactly once).
+ * @param {object} challenge - the persistent challenge store object
+ */
+export function recordChallengeResult(challenge) {
+  const won = challenge.phase === 'won';
+  return recordRun({
+    gymId: challenge.gymId,
+    outcome: won ? 'won' : 'lost',
+    badgeAwarded: won,
+    team: (challenge.team ?? []).map((mon) => mon.speciesId),
+    startedAt: challenge.startedAt ?? null,
+    endedAt: new Date().toISOString(),
+  });
+}
+
+/** Wipe the device record (used by tests and any future opt-out). */
+export function resetHistory() {
+  localStorage.removeItem(RUNS_KEY);
+  localStorage.removeItem(BADGES_KEY);
+}

@@ -8,6 +8,9 @@
 
 import { notice } from '../../components/notice.js';
 import { signIn, getSession, signOut } from '../../state/session.js';
+import { getGymConfig } from '../../state/challenge.js';
+import { badgeCounts, listRuns } from '../../state/history.js';
+import { gymBadgeArt } from '../../components/gymBadgeArt.js';
 import { ROUTES, navigate } from '../router.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -44,11 +47,13 @@ export function renderLoginPage(el) {
   // Signed-in state: account panel with logout.
   if (getSession()) {
     page.appendChild(renderSignedIn());
-    el.appendChild(page);
-    return;
+  } else {
+    page.appendChild(renderAuthForm());
   }
 
-  page.appendChild(renderAuthForm());
+  // Badge case + run history: the persistent record, shown in both states
+  // (device-local until Firebase account sync lands in Phase 5).
+  page.appendChild(renderHistorySection());
   el.appendChild(page);
 }
 
@@ -183,6 +188,83 @@ function renderAuthForm() {
   });
 
   wrap.appendChild(form);
+  return wrap;
+}
+
+/**
+ * Badge case + run history (Phase 5 prep): the stacked badge ledger and
+ * the newest-first record of finished challenges. Device-local storage
+ * today; Firebase account sync swaps the source, not this markup.
+ */
+function renderHistorySection() {
+  const wrap = document.createElement('div');
+  wrap.className = 'history-section panel';
+
+  const h2 = document.createElement('h2');
+  h2.textContent = 'Badge Case & Run History';
+  wrap.appendChild(h2);
+
+  const note = document.createElement('p');
+  note.className = 'muted';
+  note.textContent =
+    'Saved on this device. Account-synced history arrives with Firebase (Phase 5).';
+  wrap.appendChild(note);
+
+  // Badge case: every gym with a ledgered badge, each with its stack count.
+  const shelf = document.createElement('div');
+  shelf.className = 'badge-case';
+  let anyBadge = false;
+  for (const [gymId, count] of Object.entries(badgeCounts())) {
+    const gym = getGymConfig(gymId);
+    if (!gym || count <= 0) continue;
+    anyBadge = true;
+    const item = document.createElement('div');
+    item.className = 'badge-case__item';
+    item.appendChild(gymBadgeArt(gym.gym.badge));
+    const name = document.createElement('span');
+    name.className = 'badge-case__name';
+    name.textContent = gym.gym.badge;
+    item.appendChild(name);
+    const chip = document.createElement('span');
+    chip.className = 'badge-case__count data-mono';
+    chip.textContent = `×${count}`;
+    item.appendChild(chip);
+    shelf.appendChild(item);
+  }
+  if (!anyBadge) {
+    const empty = document.createElement('p');
+    empty.className = 'muted';
+    empty.textContent = 'No badges yet — win a Gym Challenge to start your case.';
+    shelf.appendChild(empty);
+  }
+  wrap.appendChild(shelf);
+
+  // Run history: newest first, capped for sanity.
+  const runs = listRuns();
+  const list = document.createElement('ul');
+  list.className = 'history-list';
+  for (const run of runs.slice(0, 20)) {
+    const gym = getGymConfig(run.gymId);
+    const li = document.createElement('li');
+    li.className =
+      run.outcome === 'won' ? 'history-list__win' : 'history-list__loss';
+    const date = run.endedAt ? new Date(run.endedAt) : null;
+    const when =
+      date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString() : '—';
+    li.textContent =
+      `${when} — ${gym ? gym.gym.name : run.gymId}: ` +
+      (run.outcome === 'won' ? 'Victory' : 'Defeat') +
+      (run.badgeAwarded && gym ? ` — ${gym.gym.badge} earned` : '');
+    list.appendChild(li);
+  }
+  if (!runs.length) {
+    const li = document.createElement('li');
+    li.className = 'muted';
+    li.textContent = 'No runs recorded yet.';
+    list.appendChild(li);
+  }
+  wrap.appendChild(list);
+
   return wrap;
 }
 
