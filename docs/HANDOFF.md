@@ -41,7 +41,7 @@ Git history (newest first): `c6f854f` spec doc → `548cd2e` arena hover fix →
 
 Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
 - **4.1 DONE:** `src/data/gyms/pewter-gym.json` (linear 5-trainer route + Brock leader,
-  9-species player pool, fixed item allotment 2×Potion+1×Full Heal) + `tests/gym.test.js`;
+  21-species player pool, fixed item allotment 2×Potion+1×Full Heal) + `tests/gym.test.js`;
   Gen III move-value corrections (Tackle 35/95, Bubble 20, Vine Whip 35) in
   `fetch-gen3-moves.mjs` (`GEN3_VALUE_OVERRIDES`).
 - **Trainer sprites DONE:** `scripts/fetch-trainers.mjs` + `src/data/trainerSprites.js`
@@ -149,7 +149,7 @@ All modules in `src/engine/` — pure JS, no DOM/Firebase/network, RNG always in
 | `statStages.js` | ±6 stages; `+n:(2+n)/2`, `−n:2/(2−n)`; `effectiveStat()`. |
 | `damage.js` | Gen III damage: `floor(floor(floor((2L/5+2)·P·A/D)/50)+2)` then burn-halving → STAB → effectiveness → crit ×2 → random 85–100%. Levitate immunity. Typeless = always Physical. Crit rates: standard 1/16, high-crit 1/8 (`move.critRate`). |
 | `statusEffects.js` | Gen III statuses (values in §6). `applyStatus` (type immunities), `checkStatusGate` (sleep/par/freeze), `checkConfusion` (33% self-hit, 40 BP typeless, no crit), `residualDamage` (psn 1/8, brn 1/16), `effectiveSpeed` (paralysis ½ floor). |
-| `moveCatalog.js` | ~30 curated moves. **Numbers are READ from `gen3-moves.json` at load — never re-stated.** `getMove(slug)` → null if uncataloged. `createCombatant` throws on unimplemented slug. |
+| `moveCatalog.js` | 40 curated moves. **Numbers are READ from `gen3-moves.json` at load — never re-stated.** `getMove(slug)` → null if uncataloged. `createCombatant` throws on unimplemented slug. |
 | `abilities.js` | v1: `levitate` (Ground immunity), `sturdy` (full-HP survive at 1). `resolveAbility` nulls unsupported. |
 | `ai.js` | Deterministic expected-damage scoring; ties → earliest index; returns −1 for "struggle". |
 | `battle.js` | `Battle` class + `createCombatant` + headless `simulateBattle`. Turn order (priority → paralysis-adjusted speed → seeded tiebreak), switches-first, flinch consumption, PP on use, faint → `switchAfterFaint`, Struggle on empty PP, victory detection, `snapshot()`, `onEvent` event sink. Stat stages + confusion reset on switch. |
@@ -337,3 +337,30 @@ localhost:5173, reports defects, each fixed + regression-tested + pushed). Lates
   Local PNGs exist for potion/superpotion/ether/fullheal; other slugs fall back to the
   PokeAPI sprites CDN via `itemDisplay().fallbackUrl`.
 - **Test state:** 170 tests / 15 files, all passing; `npm run build` green.
+
+### Gen III move-value drift fixes + pool expansion
+
+- **Drift fixes (verified against `pret/pokeruby` `src/data/battle_moves.c`, Serebii Gen III
+  AttackDex, Pokémon Database change notes):** five moves carried modern-era values — corrected
+  to Gen III: Thunder 110→**120**, Flamethrower 90→**95**, Ice Beam 90→**95**, Surf 90→**95**,
+  Lick 30→**20**. Fixed in `src/data/gen3/gen3-moves.json` AND in `GEN3_VALUE_OVERRIDES` in
+  `scripts/fetch-gen3-moves.mjs` (with cited comments) so fixes survive regeneration;
+  regression guards in `tests/data.test.js`. Categories confirmed correct (type-based split;
+  Dragon = Special, Ghost = Physical). Known remaining gap: **Psybeam's 10% confuse** secondary
+  (dataset marks it "complex"; cataloged plain) — candidate for a future fidelity pass.
+- **Pool expansion 9 → 21:** one new species per uncovered type — Lapras #131 (Ice/Water),
+  Gengar #94 (Ghost/Poison, **Levitate**), Magneton #82 (Electric), Kadabra #64 (Psychic),
+  Machoke #67 (Fighting), Venomoth #49 (Bug), Dragonair #148 (Dragon), Arcanine #59 (Fire),
+  Rhydon #112 (Ground/Rock), Aerodactyl #142 (Flying), Kangaskhan #115 (Normal), Vileplume #45
+  (Grass). Gen 1 only, no shared evolution lines (test-enforced), every moveset legal at Lv15
+  per RSE/FRLG learnsets (level-up ≤15 + TM/HM), all twelve have local front+back BW sprites.
+  Dark/Steel stay uncovered by design (no Dark Kanto species; Magneton learns no Steel moves).
+- **Nine new catalog moves** (hand-written effects, numbers from the dataset): Fire Blast
+  (110/85/5, 10% brn), Gigadrain (75, 50% drain), Psychic (90, 10% SpD↓), Shadow Ball (80,
+  20% SpD↓), Iron Tail (100/75, 30% Def↓), Sludge Bomb (90, 30% psn), Silver Wind (60, 10%
+  all-stats +1 self), Ice Beam (95, 10% frz), Twister (40, 20% flinch — Dragonair's only
+  ≤Lv15 Dragon STAB; Fly-doubling clause deferred with Fly, matching the Gust precedent).
+- **Balance:** `strongPicks` reference team (Lapras/Gengar/Arcanine) added to `npm run balance`
+  and guarded in `tests/balance.test.js`: 100% at all three encounters (200 seeds), while the
+  weak-team floor stays 0% at Brock — curve holds.
+- **Test state:** 173 tests / 15 files, all passing; `npm run build` green.

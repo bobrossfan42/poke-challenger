@@ -29,6 +29,13 @@ const WEAK_NORMALS = [
   { speciesId: 16, level: 15, moves: ['gust', 'tackle'] },
 ];
 
+/** The expanded pool's strong picks: Ice/Water + Ghost/Poison + Fire. */
+const STRONG_PICKS = [
+  { speciesId: 131, level: 15, moves: ['watergun', 'bodyslam', 'surf', 'icebeam'] },
+  { speciesId: 94, level: 15, moves: ['lick', 'shadowball', 'sludgebomb'] },
+  { speciesId: 59, level: 15, moves: ['ember', 'bite', 'flamethrower', 'fireblast'] },
+];
+
 function winRate(encounter, teamConfigs) {
   let wins = 0;
   for (let seed = 1; seed <= SEEDS; seed++) {
@@ -62,5 +69,15 @@ describe('Pewter difficulty curve (spec §13)', () => {
   it('the Gym Leader is a spike for a poorly-matched team', () => {
     const leaderRate = winRate(byIndex(3), WEAK_NORMALS);
     expect(leaderRate).toBeLessThanOrEqual(0.25);
+  });
+
+  it('the expanded pool\'s strong picks remain a viable path', () => {
+    // Strong newer options (Lapras/Gengar/Arcanine) must clear the trainers
+    // comfortably and stay competitive at the Leader — the pool's growth
+    // must not break the curve (spec §13).
+    for (const i of [1, 2]) {
+      expect(winRate(byIndex(i), STRONG_PICKS), `trainer ${i}`).toBeGreaterThanOrEqual(0.8);
+    }
+    expect(winRate(byIndex(3), STRONG_PICKS)).toBeGreaterThanOrEqual(0.5);
   });
 });

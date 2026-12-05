@@ -64,6 +64,67 @@
       "level": 15,
       "moves": ["rockthrow", "tackle"],
       "ability": "sturdy"
+    },
+    {
+      "speciesId": 131,
+      "level": 15,
+      "moves": ["watergun", "bodyslam", "surf", "icebeam"]
+    },
+    {
+      "speciesId": 94,
+      "level": 15,
+      "moves": ["lick", "shadowball", "sludgebomb"],
+      "ability": "levitate"
+    },
+    {
+      "speciesId": 82,
+      "level": 15,
+      "moves": ["thundershock", "thunder", "tackle"]
+    },
+    {
+      "speciesId": 64,
+      "level": 15,
+      "moves": ["confusion", "psychic", "shadowball"]
+    },
+    {
+      "speciesId": 67,
+      "level": 15,
+      "moves": ["karatechop", "earthquake"]
+    },
+    {
+      "speciesId": 49,
+      "level": 15,
+      "moves": ["silverwind", "sludgebomb"]
+    },
+    {
+      "speciesId": 148,
+      "level": 15,
+      "moves": ["twister", "icebeam", "flamethrower", "surf"]
+    },
+    {
+      "speciesId": 59,
+      "level": 15,
+      "moves": ["ember", "bite", "flamethrower", "fireblast"]
+    },
+    {
+      "speciesId": 112,
+      "level": 15,
+      "moves": ["earthquake", "tailwhip", "irontail"]
+    },
+    {
+      "speciesId": 142,
+      "level": 15,
+      "moves": ["wingattack", "bite", "earthquake"]
+    },
+    {
+      "speciesId": 115,
+      "level": 15,
+      "moves": ["bite", "tailwhip", "earthquake"]
+    },
+    {
+      "speciesId": 45,
+      "level": 15,
+      "moves": ["megadrain", "stunspore", "gigadrain", "sludgebomb"]
     }
   ],
   "itemAllotment": [

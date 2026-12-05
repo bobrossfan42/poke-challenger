@@ -78,6 +78,48 @@ describe('pewter-gym.json schema', () => {
     }
   });
 
+  it('the player pool is Gen 1 only, with no shared evolution lines', () => {
+    // Gen 1 / Kanto constraint: every selectable species is #1–#151.
+    for (const p of gym.playerPool) {
+      expect(p.speciesId, `species ${p.speciesId} is not Gen 1`).toBeLessThanOrEqual(151);
+    }
+
+    // No two pool members may share an evolution family: starters stay at
+    // their first evolution, and second-stage evolutions are allowed but
+    // never alongside another member of the same line.
+    const FAMILY_OF = {
+      1: 'bulbasaur', 2: 'bulbasaur', 3: 'bulbasaur',
+      4: 'charmander', 5: 'charmander', 6: 'charmander',
+      7: 'squirtle', 8: 'squirtle', 9: 'squirtle',
+      16: 'pidgey', 17: 'pidgey', 18: 'pidgey',
+      19: 'rattata', 20: 'rattata',
+      25: 'pikachu', 26: 'pikachu',
+      133: 'eevee', 134: 'eevee', 135: 'eevee', 136: 'eevee',
+      69: 'bellsprout', 70: 'bellsprout', 71: 'bellsprout',
+      74: 'geodude', 75: 'geodude', 76: 'geodude',
+      92: 'gastly', 93: 'gastly', 94: 'gastly',
+      109: 'koffing', 110: 'koffing',
+      81: 'magnemite', 82: 'magnemite',
+      63: 'abra', 64: 'abra', 65: 'abra',
+      66: 'machop', 67: 'machop', 68: 'machop',
+      48: 'venonat', 49: 'venonat',
+      147: 'dratini', 148: 'dratini', 149: 'dratini',
+      58: 'growlithe', 59: 'growlithe',
+      111: 'rhyhorn', 112: 'rhyhorn',
+      142: 'aerodactyl',
+      115: 'kangaskhan',
+      43: 'oddish', 44: 'oddish', 45: 'oddish',
+      131: 'lapras',
+    };
+    const seen = new Set();
+    for (const p of gym.playerPool) {
+      const fam = FAMILY_OF[p.speciesId];
+      expect(fam, `no evolution family mapped for species ${p.speciesId}`).toBeTruthy();
+      expect(seen.has(fam), `evolution line "${fam}" appears twice in the pool`).toBe(false);
+      seen.add(fam);
+    }
+  });
+
   it('every move is cataloged, implemented, and within the 4-move limit', () => {
     const all = [
       ...gym.playerPool.flatMap((p) => p.moves),

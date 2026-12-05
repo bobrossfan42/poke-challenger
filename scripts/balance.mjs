@@ -60,6 +60,16 @@ const TEAMS = {
     { speciesId: 133, level: 15, moves: ['tackle', 'tailwhip'] },
     { speciesId: 16, level: 15, moves: ['gust', 'tackle'] },
   ],
+  /**
+   * The expanded pool's strong picks: Ice/Water + Ghost/Poison + Fire —
+   * a cross-type check that the newer options clear the route without
+   * trivializing it (spec §13).
+   */
+  strongPicks: [
+    { speciesId: 131, level: 15, moves: ['watergun', 'bodyslam', 'surf', 'icebeam'] },
+    { speciesId: 94, level: 15, moves: ['lick', 'shadowball', 'sludgebomb'] },
+    { speciesId: 59, level: 15, moves: ['ember', 'bite', 'flamethrower', 'fireblast'] },
+  ],
 };
 
 /* -------------------- simulation -------------------- */
