@@ -1688,3 +1688,136 @@
   gap: var(--space-6);
   align-items: start;
 }
+
+/* ============================================================
+   Gym scenery — layered battle backdrops (src/components/gymSceneArt.js)
+   Purely decorative: the backdrop sits behind the quadrants (z-index),
+   ignores pointer events, and every moving part lives behind
+   prefers-reduced-motion. Static fallbacks are subtle-or-invisible.
+   ============================================================ */
+
+.battle-scene__scenery {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Quadrants (sprites + info panels) sit above the backdrop. */
+.battle-quadrant {
+  position: relative;
+  z-index: 1;
+}
+
+/* Parallax layers ease toward the cursor instead of snapping. */
+.scene-layer {
+  transition: transform 0.35s ease-out;
+}
+
+/* Dust motes: phase-seeded float loops (delays set inline by the builder).
+   Static fallback: invisible (opacity 0). */
+.scene-mote {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 214 170 / 0.85),
+    rgb(255 214 170 / 0) 70%
+  );
+  filter: blur(0.5px);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-mote {
+    animation: pbl-mote-float linear infinite;
+  }
+
+  .scene-mist {
+    animation: pbl-mist-drift 46s ease-in-out infinite alternate;
+  }
+
+  .scene-platform-glow {
+    animation: pbl-platform-breathe 6.5s ease-in-out infinite;
+  }
+}
+
+@keyframes pbl-mote-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  55% {
+    transform: translate3d(16px, -70px, 0) scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-10px, -140px, 0) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes pbl-mist-drift {
+  from {
+    transform: translateX(-5%);
+  }
+  to {
+    transform: translateX(5%);
+  }
+}
+
+@keyframes pbl-platform-breathe {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* Impact dust: hit/crit bursts spawned by the cue applier
+   (battleArena.js spawnDustBurst). Static fallback: invisible. */
+.dust-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(224 190 150 / 0.95),
+    rgb(190 150 110 / 0.4) 70%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dust-particle {
+    animation: pbl-dust-burst var(--dur, 0.5s) ease-out forwards;
+  }
+}
+
+@keyframes pbl-dust-burst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), var(--dy, -30px), 0) scale(0.35);
+    opacity: 0;
+  }
+}

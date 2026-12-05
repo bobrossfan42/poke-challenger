@@ -28,6 +28,7 @@ import { itemDisplay } from '../../data/items.js';
 import { getMove } from '../../engine/moveCatalog.js';
 import { getChallenge, getGymConfig, resetChallenge } from '../../state/challenge.js';
 import { gymBadgeArt } from '../../components/gymBadgeArt.js';
+import { gymSceneArt, attachSceneParallax } from '../../components/gymSceneArt.js';
 import { createBattleController } from '../battleController.js';
 import {
   cueClass,
@@ -296,6 +297,17 @@ function renderScene(snap) {
   const scene = document.createElement('div');
   scene.className = 'battle-scene panel';
 
+  // Gym-themed backdrop (decorative layer; unknown gyms simply get none).
+  const ch = getChallenge();
+  const gym = ch ? getGymConfig(ch.gymId) : null;
+  const scenery = gym
+    ? gymSceneArt(String(gym.gym.specialty ?? '').toLowerCase())
+    : null;
+  if (scenery) {
+    scene.appendChild(scenery);
+    attachSceneParallax(scene, scenery);
+  }
+
   const oppInfo = document.createElement('div');
   oppInfo.className = 'battle-quadrant battle-quadrant--info';
   oppInfo.appendChild(renderCombatantPanel(snap.opponent, 'opponent'));
@@ -400,6 +412,13 @@ function applyCueToScene(scene, cue) {
 
   const cls = cueClass(cue);
   quadrant.classList.add(...cls.split(' '));
+
+  // Impact dust: a burst at the struck Pokémon's feet. Decorative only —
+  // spawned and timer-reaped; the engine never waits on it. (applyCueToScene
+  // itself only runs when motion is allowed, so this is gated for free.)
+  if (cue.kind === 'hit' || cue.kind === 'crit') {
+    spawnDustBurst(quadrant, cue.kind === 'crit');
+  }
   // Cleanup by timer, not animationend: a cue can carry several animation
   // classes, and animationend fires per animation. 900ms covers the
   // longest cue with margin. Faint is exempt: its class holds `forwards`
@@ -408,6 +427,27 @@ function applyCueToScene(scene, cue) {
     window.setTimeout(() => {
       quadrant.classList.remove(...cls.split(' '));
     }, 900);
+  }
+}
+
+/** Spawn a short-lived dust burst on a quadrant (hit/crit feedback). */
+function spawnDustBurst(quadrant, isCrit) {
+  const count = isCrit ? 9 : 6;
+  const side = quadrant.dataset.side; // 'opponent'… 'opponent' | 'player'
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('span');
+    p.className = 'dust-particle';
+    const spread = isCrit ? 1.4 : 1;
+    p.style.setProperty('--dx', `${((Math.random() * 60 - 30) * spread).toFixed(0)}px`);
+    p.style.setProperty('--dy', `${(-(18 + Math.random() * 44) * spread).toFixed(0)}px`);
+    p.style.setProperty('--dur', `${(0.4 + Math.random() * 0.25).toFixed(2)}s`);
+    // Anchor at the sprite's feet: the enemy sprite hugs the quadrant's
+    // right edge, the player's the left (mirrors the ground shadows).
+    if (side === 'opponent') p.style.right = '64px';
+    else p.style.left = '64px';
+    p.style.bottom = '18px';
+    quadrant.appendChild(p);
+    window.setTimeout(() => p.remove(), 800);
   }
 }
 

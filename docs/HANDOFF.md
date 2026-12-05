@@ -286,7 +286,13 @@ confirm-field visibility fix, class-based contact grid. **Battle scene pass (DON
 arena stage treatment (warm stage lights, green field re-tuned to warm umber, ground-contact
 shadow ellipses under sprites that fade on faint), inset "official" message box, panel-language
 combatant info, accent seam on the trainer banner — purely presentational; all battle
-animations/cue-playback/interactions untouched. 181 tests.
+animations/cue-playback/interactions untouched. **Layered gym scenery (DONE):**
+`gymSceneArt.js` — per-specialty battle backdrops (Pewter = mountainous rock arena: dusk sky,
+3 parallax ridge layers, rocky platforms, boulders), phase-seeded ambient loops (dust motes /
+mist / platform glow stay continuous across arena re-renders via negative animation-delay),
+cursor parallax with persisted depth offsets, hit/crit dust bursts wired into the cue
+applier. All decorative; reduced-motion-safe; unknown gyms render without a backdrop.
+184 tests.
 **Open data question (still open):** `battleReady` is false for ALL 151 species in
 pokedex-151.json — the Pokédex status chip reads "Dex data only" everywhere, even for the
 21 pool species whose Gen III data we verified. Decide whether to flip the flag for verified
