@@ -358,6 +358,34 @@ Each entry is followed by what the harness created, changed, or fixed.
   *Outcome:* verified against four references, wired into the catalog, and pinned by a
   descriptor test.
 
+## Problems Encountered & Solutions
+
+- **Baked-in checkerboard logo:** the “transparent” source PNG carried an opaque
+  checkerboard; keyed the border-connected background and re-emitted a truly transparent
+  emblem.
+- **Platforms drifting from sprites:** SVG aspect-scaling broke guessed platform
+  coordinates; platforms were rebuilt as DOM children of the sprite quadrants so alignment
+  is by construction.
+- **Floor moving with the Pokémon:** cue animations targeted the quadrant that held the
+  platforms; every cue was retargeted to the sprite image and pinned by a source-level
+  test guard.
+- **Move-value drift:** several Gen III move values disagreed with references; fixed in
+  the dataset and the fetch pipeline together, with regression guards so regeneration
+  preserves the fixes.
+- **Stale HMR sessions:** long-open tabs rendered hybrids of old and new styles; diagnosed
+  by diffing served stylesheets against source, with a hard-refresh runbook in HANDOFF.
+- **Feedback form faking success:** a placeholder submission was replaced with real
+  Firestore delivery and an honest unconfigured path.
+- **Missing authenticated-user record:** the assignment requires user id, email, and login
+  dates in Firestore; a profile record is now written on sign-in (never passwords).
+- **Unlabeled login button:** the submit label only existed after a successful sign-in;
+  it now renders from first paint in a shared-size action row.
+- **Tests leaking ambient config:** real `.env` values reached Vitest and flipped the
+  Firebase gate mid-suite; the gate is pinned off in setup and re-pinned in teardown.
+- **Tooling gaps on Windows:** no ImageMagick or GitHub CLI on the build box; image work
+  went through sharp-cli and repo operations through the GitHub REST API with stored git
+  credentials.
+
 ## Notes
 
 - Trainer battle portraits are authentic FireRed/LeafGreen assets from the pret/pokefirered decompilation (`graphics/trainers/front_pics/`), fetched at build time via `npm run data:trainers` — same fan-archived-asset category as the Black/White Pokémon sprites. All Pokémon/trainer artwork belongs to Nintendo/Game Freak; used here for an educational course project.
