@@ -7,7 +7,7 @@
  * headless controller tests cannot catch view-layer stalls.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { registerAllGyms } from '../src/data/gyms/index.js';
 import { resetChallenge, startChallenge } from '../src/state/challenge.js';
 import { renderBattleArena } from '../src/ui/views/battleArena.js';
@@ -36,6 +36,10 @@ describe('Battle Arena view — turn loop (regression)', () => {
     el = document.createElement('section');
     el.id = 'project-view';
     document.body.appendChild(el);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('keeps the move grid clickable across multiple turns', () => {
@@ -99,6 +103,52 @@ describe('Battle Arena view — turn loop (regression)', () => {
       ).toBeGreaterThanOrEqual(2);
       expect(moveButtonCount()).toBeGreaterThan(0);
     }
+  });
+
+  it('holds the battlefield to play the final KO before cutting screens', () => {
+    vi.useFakeTimers();
+    startChallenge('pewter', [1, 7, 25]);
+    renderBattleArena(el);
+    [...el.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Begin Battle'),
+    ).click();
+
+    // Play turns until the first battle resolves.
+    let ended = false;
+    for (let i = 0; i < 40 && !ended; i++) {
+      if (/You (won|lost) the battle/.test(el.textContent)) {
+        ended = true;
+        break;
+      }
+      const forced = [...el.querySelectorAll('.party-row')].find((b) => !b.disabled);
+      if (forced && el.textContent.includes('choose a replacement')) {
+        forced.click();
+        continue;
+      }
+      if (!clickFirstMoveButton()) {
+        ended = true;
+        break;
+      }
+    }
+    expect(ended, 'the battle should resolve within 40 clicks').toBe(true);
+
+    // The KO sequence must be playing on the FIELD — the next screen must
+    // NOT have appeared yet, even though the controller already finished.
+    expect(el.querySelector('.battle-scene'), 'battlefield should still be on screen').toBeTruthy();
+    expect(
+      el.textContent,
+      'next-trainer screen must not appear before the KO plays out',
+    ).not.toContain('Face the next trainer');
+
+    // Advance past the resolution timeline (cues + closing beat).
+    vi.advanceTimersByTime(15_000);
+
+    // Now the scene cuts to the destination screen.
+    expect(
+      el.querySelector('.battle-scene'),
+      'battlefield should be replaced once the KO sequence resolves',
+    ).toBeNull();
+    expect(el.querySelector('.btn')).toBeTruthy();
   });
 
   it('opens the Switch and Bag panels from the action row', () => {

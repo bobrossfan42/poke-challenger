@@ -92,12 +92,42 @@ export function renderBattleArena(el) {
       el.appendChild(renderBattle(s));
       break;
     case 'intermission':
-      el.appendChild(renderIntermission(s));
+    case 'challengeOver': {
+      // The final KO must play out on the field — attacker's strike, the
+      // faint, the beat — BEFORE cutting to the next screen. If the
+      // ending action's cues haven't been played yet, hold the battle
+      // scene and let the sequence resolve first.
+      const unresolved = (s.pendingCues?.length ?? 0) > 0 && s.cueBatch !== lastPlayedBatch;
+      if (unresolved && !prefersReducedMotion()) {
+        el.appendChild(renderResolving(s, el));
+      } else {
+        el.appendChild(s.phase === 'intermission' ? renderIntermission(s) : renderChallengeOver(s));
+      }
       break;
-    case 'challengeOver':
-      el.appendChild(renderChallengeOver(s));
-      break;
+    }
   }
+}
+
+/**
+ * Phase: battle-resolution. Renders the frozen final battlefield, plays
+ * the unplayed cue sequence (strike → faint → beat), then re-renders into
+ * the real intermission / challenge-over screen once it resolves.
+ */
+function renderResolving(s, el) {
+  const wrap = document.createElement('div');
+  if (s.encounter) wrap.appendChild(renderTrainerBanner(s.encounter));
+
+  const scene = renderScene(s.snapshot);
+  wrap.appendChild(scene);
+  wrap.appendChild(renderLog(s.messages));
+  playCues(scene, s);
+
+  // Total cue timeline (sequential spans) plus a closing beat, then cut
+  // to the destination screen.
+  const total = (s.pendingCues ?? []).reduce((ms, cue) => ms + cueSpanMs(cue), 0);
+  window.setTimeout(() => renderBattleArena(el), total + 600);
+
+  return wrap;
 }
 
 /* -------------------- phase: intro -------------------- */
