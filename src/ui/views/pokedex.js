@@ -3,13 +3,15 @@
  *
  * Data: normalized local dataset (src/data/pokedex/pokedex-151.json),
  * built by scripts/fetch-pokedex.mjs. No live API calls at runtime.
- * Detail panel shows Pokédex info; battle data columns arrive with
- * Phase 3 (engine) as species become battle-ready.
+ *
+ * UI overhaul pass 2: cards carry a primary-type accent bar and status
+ * chip; the detail panel is a type-tinted "entry" (halo sprite, text-box
+ * description, accent stat bars). Accent is passed as the --dex-accent
+ * custom property so the same CSS serves every type.
  */
 
 import pokedex from '../../data/pokedex/pokedex-151.json';
-import { GEN3_TYPES, typeBadges, typeBadge } from '../../components/typeBadge.js';
-import { notice } from '../../components/notice.js';
+import { GEN3_TYPES, typeBadges } from '../../components/typeBadge.js';
 import { pokemonSprite } from '../../data/sprites.js';
 
 const STAT_LABELS = {
@@ -20,6 +22,12 @@ const STAT_LABELS = {
   specialDefense: 'Sp. Def',
   speed: 'Speed',
 };
+
+/** Primary-type CSS var reference, e.g. "var(--type-grass)". */
+function accentFor(types) {
+  const primary = String(types?.[0] ?? 'normal').toLowerCase();
+  return `var(--type-${primary})`;
+}
 
 export function renderPokedex(el) {
   el.innerHTML = '';
@@ -35,14 +43,12 @@ export function renderPokedex(el) {
   el.appendChild(heading);
 
   const controls = document.createElement('div');
-  controls.className = 'form__actions';
-  controls.style.marginBottom = '1.5rem';
+  controls.className = 'dex-controls';
 
   const search = document.createElement('input');
-  search.className = 'form__input';
+  search.className = 'form__input dex-controls__search';
   search.type = 'search';
   search.placeholder = 'Search by name or number…';
-  search.style.maxWidth = '260px';
   search.setAttribute('aria-label', 'Search Pokédex');
   controls.appendChild(search);
 
@@ -62,25 +68,21 @@ export function renderPokedex(el) {
   controls.appendChild(typeFilter);
 
   const count = document.createElement('span');
-  count.className = 'muted data-mono';
+  count.className = 'dex-controls__count data-mono muted';
   controls.appendChild(count);
 
   el.appendChild(controls);
 
   const layout = document.createElement('div');
-  layout.style.display = 'grid';
-  layout.style.gridTemplateColumns = 'minmax(0, 1fr) 320px';
-  layout.style.gap = '1.5rem';
-  layout.style.alignItems = 'start';
+  layout.className = 'dex-layout';
 
   const grid = document.createElement('div');
-  grid.className = 'card-grid';
+  grid.className = 'dex-grid';
   grid.id = 'dex-grid';
 
   const detail = document.createElement('aside');
   detail.id = 'dex-detail';
-  detail.style.position = 'sticky';
-  detail.style.top = '80px';
+  detail.className = 'dex-detail';
 
   layout.append(grid, detail);
   el.appendChild(layout);
@@ -133,22 +135,35 @@ export function renderPokedex(el) {
 
 function renderDexCard(mon, isSelected, onSelect) {
   const card = document.createElement('article');
-  card.className = 'card card--selectable';
+  card.className = 'card card--selectable dex-card';
+  card.style.setProperty('--dex-accent', accentFor(mon.types));
   if (isSelected) card.classList.add('card--selected');
 
-  card.appendChild(pokemonSprite(mon.id, { alt: mon.displayName, className: 'card__sprite' }));
+  card.appendChild(
+    pokemonSprite(mon.id, { alt: mon.displayName, className: 'dex-card__sprite' }),
+  );
+
+  const num = document.createElement('span');
+  num.className = 'dex-card__num data-mono';
+  num.textContent = `#${String(mon.id).padStart(3, '0')}`;
+  card.appendChild(num);
 
   const name = document.createElement('h3');
-  name.textContent = `#${String(mon.id).padStart(3, '0')} ${mon.displayName}`;
+  name.className = 'dex-card__name';
+  name.textContent = mon.displayName;
   card.appendChild(name);
 
   card.appendChild(typeBadges(mon.types));
 
-  const meta = document.createElement('p');
-  meta.className = 'muted';
-  meta.style.fontSize = '0.78rem';
-  meta.textContent = mon.battleReady ? 'Battle-ready ✓' : 'Pokédex data only';
-  card.appendChild(meta);
+  const status = document.createElement('span');
+  status.className = 'dex-card__status';
+  if (mon.battleReady) {
+    status.classList.add('dex-card__status--ready');
+    status.textContent = 'Battle-ready ✓';
+  } else {
+    status.textContent = 'Dex data only';
+  }
+  card.appendChild(status);
 
   card.addEventListener('click', () => onSelect(mon));
   return card;
@@ -157,64 +172,57 @@ function renderDexCard(mon, isSelected, onSelect) {
 function renderDetail(container, mon) {
   container.innerHTML = '';
   const panel = document.createElement('div');
-  panel.className = 'panel';
+  panel.className = 'panel dex-panel';
+  panel.style.setProperty('--dex-accent', accentFor(mon.types));
 
   const head = document.createElement('div');
-  head.style.display = 'flex';
-  head.style.alignItems = 'center';
-  head.style.gap = '0.75rem';
-  head.appendChild(
-    pokemonSprite(mon.id, {
-      alt: mon.displayName,
-      className: 'card__sprite',
-    }),
+  head.className = 'dex-panel__head';
+
+  const spriteWrap = document.createElement('div');
+  spriteWrap.className = 'dex-panel__sprite-wrap';
+  spriteWrap.appendChild(
+    pokemonSprite(mon.id, { alt: mon.displayName, className: 'dex-panel__sprite' }),
   );
+  head.appendChild(spriteWrap);
 
   const titles = document.createElement('div');
-  const name = document.createElement('h2');
-  name.style.margin = '0';
-  name.textContent = mon.displayName;
   const num = document.createElement('p');
-  num.className = 'data-mono muted';
-  num.style.margin = '0';
+  num.className = 'dex-panel__num data-mono';
   num.textContent = `#${String(mon.id).padStart(3, '0')} · ${mon.genus}`;
-  titles.append(name, num);
+  const name = document.createElement('h2');
+  name.className = 'dex-panel__name';
+  name.textContent = mon.displayName;
+  titles.append(num, name);
   head.appendChild(titles);
   panel.appendChild(head);
 
   panel.appendChild(typeBadges(mon.types));
 
   const desc = document.createElement('p');
-  desc.style.fontSize = '0.9rem';
+  desc.className = 'dex-entry';
   desc.textContent = mon.description || 'No Pokédex entry available.';
   panel.appendChild(desc);
 
   const stats = document.createElement('div');
-  stats.className = 'data-mono';
-  stats.style.fontSize = '0.8rem';
+  stats.className = 'dex-stats';
   for (const [key, label] of Object.entries(STAT_LABELS)) {
     const value = mon.baseStats[key];
     const row = document.createElement('div');
-    row.style.display = 'flex';
-    row.style.alignItems = 'center';
-    row.style.gap = '0.5rem';
-    row.style.marginBottom = '0.2rem';
+    row.className = 'dex-stat';
 
     const lab = document.createElement('span');
-    lab.style.width = '5.5em';
+    lab.className = 'dex-stat__label';
     lab.textContent = label;
 
     const bar = document.createElement('div');
-    bar.className = 'hp-bar';
-    bar.style.flex = '1';
+    bar.className = 'dex-stat__bar';
     const fill = document.createElement('div');
-    fill.className = 'hp-bar__fill';
+    fill.className = 'dex-stat__fill';
     fill.style.width = `${Math.min(100, (value / 200) * 100)}%`;
     bar.appendChild(fill);
 
     const val = document.createElement('span');
-    val.style.width = '2.5em';
-    val.style.textAlign = 'right';
+    val.className = 'dex-stat__value data-mono';
     val.textContent = String(value);
 
     row.append(lab, bar, val);
@@ -223,7 +231,7 @@ function renderDetail(container, mon) {
   panel.appendChild(stats);
 
   const abilities = document.createElement('p');
-  abilities.style.fontSize = '0.85rem';
+  abilities.className = 'dex-abilities';
   abilities.innerHTML = '<strong>Abilities:</strong> ';
   abilities.appendChild(
     document.createTextNode(
@@ -233,16 +241,20 @@ function renderDetail(container, mon) {
   panel.appendChild(abilities);
 
   const phys = document.createElement('p');
-  phys.className = 'muted data-mono';
-  phys.style.fontSize = '0.78rem';
+  phys.className = 'dex-facts data-mono';
   phys.textContent = `Height: ${(mon.heightDm / 10).toFixed(1)} m · Weight: ${(mon.weightHg / 10).toFixed(1)} kg`;
   panel.appendChild(phys);
 
-  const badges = document.createElement('div');
-  badges.className = 'type-badges';
-  badges.appendChild(typeBadge(mon.battleReady ? 'grass' : 'normal'));
-  badges.lastChild.textContent = mon.battleReady ? 'battle-ready' : 'dex data';
-  panel.appendChild(badges);
+  const status = document.createElement('span');
+  status.className = 'dex-card__status';
+  status.style.alignSelf = 'flex-start';
+  if (mon.battleReady) {
+    status.classList.add('dex-card__status--ready');
+    status.textContent = 'Battle-ready — validated Gen III battle data';
+  } else {
+    status.textContent = 'Pokédex data only';
+  }
+  panel.appendChild(status);
 
   container.appendChild(panel);
 }

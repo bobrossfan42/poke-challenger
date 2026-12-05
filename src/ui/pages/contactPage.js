@@ -23,6 +23,10 @@ export function validateMessage(value) {
 export function renderContactPage(el) {
   el.innerHTML = '';
 
+  // .contact-page wrapper: entrance animations hang off this root class.
+  const page = document.createElement('div');
+  page.className = 'contact-page';
+
   const heading = document.createElement('div');
   heading.className = 'page-heading';
   heading.innerHTML = `
@@ -31,23 +35,21 @@ export function renderContactPage(el) {
     Generation III battle mechanics. Built as a course project with
     vanilla JavaScript, Vite, Firebase, and AI-assisted development.</p>
   `;
-  el.appendChild(heading);
+  page.appendChild(heading);
 
   const grid = document.createElement('div');
-  grid.style.display = 'grid';
-  grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
-  grid.style.gap = '1.5rem';
-  grid.style.alignItems = 'start';
+  grid.className = 'contact-grid';
 
   grid.appendChild(renderInfo());
   grid.appendChild(renderFeedbackForm());
 
-  el.appendChild(grid);
+  page.appendChild(grid);
+  el.appendChild(page);
 }
 
 function renderInfo() {
   const panel = document.createElement('div');
-  panel.className = 'panel';
+  panel.className = 'panel contact-info';
   panel.innerHTML = `
     <h2>Project information</h2>
     <p><strong>What is this?</strong> A standalone Pokémon Gym Challenge
@@ -63,7 +65,7 @@ function renderInfo() {
 
 function renderFeedbackForm() {
   const panel = document.createElement('div');
-  panel.className = 'panel';
+  panel.className = 'panel contact-feedback';
 
   const h = document.createElement('h2');
   h.textContent = 'Feedback';

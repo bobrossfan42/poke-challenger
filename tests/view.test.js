@@ -21,6 +21,10 @@ import { renderBattleArena, setPlaybackEnabled } from '../src/ui/views/battleAre
 import { renderGymSelection } from '../src/ui/views/gymSelection.js';
 import { renderPreparation } from '../src/ui/views/preparation.js';
 import { renderResults } from '../src/ui/views/results.js';
+import { renderPokedex } from '../src/ui/views/pokedex.js';
+import { renderLoginPage } from '../src/ui/pages/loginPage.js';
+import { renderContactPage } from '../src/ui/pages/contactPage.js';
+import { signIn, signOut } from '../src/state/session.js';
 
 registerAllGyms();
 
@@ -627,3 +631,118 @@ describe('Battle Arena view — turn loop (regression)', () => {
 function renderBattleArenaGuard(el) {
   renderBattleArena(el);
 }
+describe('UI overhaul pass 2 — Pokédex / Trainer Account / Contact', () => {
+  let el;
+
+  beforeEach(() => {
+    document.body.innerHTML = '';
+    el = document.createElement('section');
+    document.body.appendChild(el);
+  });
+
+  describe('Pokédex', () => {
+    it('renders all 151 cards with type accents and status chips', () => {
+      renderPokedex(el);
+      const cards = [...el.querySelectorAll('.dex-card')];
+      expect(cards).toHaveLength(151);
+      for (const card of cards) {
+        expect(card.style.getPropertyValue('--dex-accent')).toContain('--type-');
+        const status = card.querySelector('.dex-card__status');
+        expect(status).toBeTruthy();
+        expect(['Battle-ready ✓', 'Dex data only']).toContain(status.textContent);
+      }
+      // Bulbasaur's accent is its primary type (Grass).
+      const bulba = cards.find((c) =>
+        c.querySelector('.dex-card__name').textContent === 'Bulbasaur',
+      );
+      expect(bulba.style.getPropertyValue('--dex-accent')).toBe('var(--type-grass)');
+    });
+
+    it('the type filter narrows the grid and keeps accents consistent', () => {
+      renderPokedex(el);
+      const select = el.querySelector('select');
+      select.value = 'fire';
+      select.dispatchEvent(new Event('change'));
+      const cards = [...el.querySelectorAll('.dex-card')];
+      expect(cards.length).toBeGreaterThan(0);
+      expect(cards.length).toBeLessThan(151);
+      for (const card of cards) {
+        expect(card.style.getPropertyValue('--dex-accent')).toBe('var(--type-fire)');
+      }
+    });
+
+    it('selecting a card fills the detail panel with stats, abilities, and entry', () => {
+      renderPokedex(el);
+      const detail = el.querySelector('#dex-detail');
+      // Initial selection: the first Pokédex entry.
+      expect(detail.querySelector('.dex-panel__name').textContent).toBe('Bulbasaur');
+      expect(detail.querySelector('.dex-panel__sprite-wrap')).toBeTruthy();
+
+      const charmander = [...el.querySelectorAll('.dex-card')].find((c) =>
+        c.querySelector('.dex-card__name').textContent === 'Charmander',
+      );
+      charmander.click();
+
+      expect(detail.querySelector('.dex-panel__name').textContent).toBe('Charmander');
+      expect(detail.querySelectorAll('.dex-stat')).toHaveLength(6);
+      expect(detail.querySelector('.dex-entry').textContent.length).toBeGreaterThan(10);
+      expect(detail.querySelector('.dex-abilities').textContent).toContain('Abilities');
+      expect(detail.querySelector('.dex-facts').textContent).toContain('Height');
+    });
+  });
+
+  describe('Trainer Account', () => {
+    it('shows segmented tabs; confirm-password stays hidden until Register', () => {
+      renderLoginPage(el);
+      expect(el.querySelector('.auth-page')).toBeTruthy();
+      const tabs = [...el.querySelectorAll('.auth-tab')];
+      expect(tabs).toHaveLength(2);
+      expect(tabs[0].classList.contains('auth-tab--active')).toBe(true);
+
+      const confirmField = [...el.querySelectorAll('.form__field')].find((f) =>
+        f.querySelector('.form__label')?.textContent === 'Confirm password',
+      );
+      expect(confirmField).toBeTruthy();
+      expect(confirmField.hidden).toBe(true);
+
+      tabs[1].click();
+      expect(tabs[1].classList.contains('auth-tab--active')).toBe(true);
+      expect(tabs[0].classList.contains('auth-tab--active')).toBe(false);
+      expect(confirmField.hidden).toBe(false);
+    });
+
+    it('signed-in state shows the account panel with the email', () => {
+      signIn('ash@example.com');
+      try {
+        renderLoginPage(el);
+        const panel = el.querySelector('.auth-signed-in');
+        expect(panel).toBeTruthy();
+        expect(panel.querySelector('.auth-signed-in__email').textContent).toBe('ash@example.com');
+      } finally {
+        signOut();
+      }
+      renderLoginPage(el);
+      expect(el.querySelector('.auth-signed-in')).toBeFalsy();
+      expect(el.querySelector('.auth-tabs')).toBeTruthy();
+    });
+  });
+
+  describe('Contact', () => {
+    it('renders the info + feedback panels in a themed grid', () => {
+      renderContactPage(el);
+      expect(el.querySelector('.contact-page')).toBeTruthy();
+      expect(el.querySelector('.contact-grid')).toBeTruthy();
+      expect(el.querySelector('.contact-info')).toBeTruthy();
+      expect(el.querySelector('.contact-feedback')).toBeTruthy();
+    });
+
+    it('validates feedback before "sending"', () => {
+      renderContactPage(el);
+      const form = el.querySelector('form');
+      form.dispatchEvent(new Event('submit', { cancelable: true }));
+      const errors = [...form.querySelectorAll('.form__error')].map((e) => e.textContent);
+      expect(errors.some((t) => t.toLowerCase().includes('name'))).toBe(true);
+      expect(form.textContent).not.toContain('Thanks!');
+    });
+  });
+});

@@ -28,6 +28,10 @@ export function validatePassword(value) {
 export function renderLoginPage(el) {
   el.innerHTML = '';
 
+  // .auth-page wrapper: entrance animations hang off this root class.
+  const page = document.createElement('div');
+  page.className = 'auth-page';
+
   const heading = document.createElement('div');
   heading.className = 'page-heading';
   heading.innerHTML = `
@@ -35,25 +39,30 @@ export function renderLoginPage(el) {
     <p>Sign in to save teams and battle records. Authentication connects to
     Firebase in Phase 5 — for now the session is local to this tab.</p>
   `;
-  el.appendChild(heading);
+  page.appendChild(heading);
 
   // Signed-in state: account panel with logout.
   if (getSession()) {
-    el.appendChild(renderSignedIn());
+    page.appendChild(renderSignedIn());
+    el.appendChild(page);
     return;
   }
 
-  el.appendChild(renderAuthForm());
+  page.appendChild(renderAuthForm());
+  el.appendChild(page);
 }
 
 function renderSignedIn() {
   const panel = document.createElement('div');
-  panel.className = 'panel';
-  panel.style.maxWidth = '420px';
+  panel.className = 'panel auth-card auth-signed-in';
 
   const session = getSession();
   const p = document.createElement('p');
-  p.textContent = `Signed in as ${session.email} (mock session).`;
+  p.append('Signed in as ');
+  const email = document.createElement('span');
+  email.className = 'auth-signed-in__email';
+  email.textContent = session.email;
+  p.append(email, ' (mock session).');
   panel.appendChild(p);
 
   const btn = document.createElement('button');
@@ -79,35 +88,41 @@ function renderAuthForm() {
     ),
   );
 
-  // Mode toggle: sign in / register
+  // Mode toggle: sign in / register (segmented control).
   const tabs = document.createElement('div');
-  tabs.className = 'sub-nav';
+  tabs.className = 'auth-tabs';
+  tabs.setAttribute('role', 'tablist');
+  tabs.setAttribute('aria-label', 'Account mode');
   let mode = 'signin';
   const tabButtons = {};
   for (const [key, label] of [['signin', 'Sign In'], ['register', 'Register']]) {
     const b = document.createElement('button');
-    b.className = 'sub-nav__link';
+    b.type = 'button';
+    b.className = 'auth-tab';
     b.textContent = label;
     b.addEventListener('click', () => {
       mode = key;
       for (const [k, btn] of Object.entries(tabButtons)) {
-        btn.classList.toggle('sub-nav__link--active', k === mode);
+        btn.classList.toggle('auth-tab--active', k === mode);
       }
+      // Confirm-password only applies when registering.
+      confirmField.el.hidden = mode !== 'register';
       message.textContent = '';
     });
     tabButtons[key] = b;
     tabs.appendChild(b);
   }
-  tabButtons.signin.classList.add('sub-nav__link--active');
+  tabButtons.signin.classList.add('auth-tab--active');
   wrap.appendChild(tabs);
 
   const form = document.createElement('form');
-  form.className = 'form panel';
+  form.className = 'form panel auth-card';
   form.noValidate = true;
 
   const emailField = makeField(form, 'Email', 'email');
   const passwordField = makeField(form, 'Password', 'password');
   const confirmField = makeField(form, 'Confirm password', 'password');
+  confirmField.el.hidden = true; // sign-in mode is the default
 
   const actions = document.createElement('div');
   actions.className = 'form__actions';
@@ -198,6 +213,7 @@ function makeField(form, label, type) {
   form.insertBefore(field, form.querySelector('.form__actions'));
 
   return {
+    el: field,
     input,
     setError(msg) {
       err.textContent = msg ?? '';
