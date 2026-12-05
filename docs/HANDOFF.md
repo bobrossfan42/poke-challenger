@@ -295,8 +295,9 @@ applier. All decorative; reduced-motion-safe; unknown gyms render without a back
 184 tests.
 **Rebrand to PokeChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
 256px, transparent), favicon, footer tagline, package name, and all doc references updated;
-the old CSS pokeball + SVG favicon are removed. The GitHub repo rename itself (`poke-challenger`)
-is pending with the repo owner — the old URL keeps redirecting until then.
+the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to
+`poke-challenger` (via the API, owner-authorized); the old URL keeps redirecting. Local
+remote updated to the new URL.
 **Open data question (still open):** `battleReady` is false for ALL 151 species in
 pokedex-151.json — the Pokédex status chip reads "Dex data only" everywhere, even for the
 21 pool species whose Gen III data we verified. Decide whether to flip the flag for verified
