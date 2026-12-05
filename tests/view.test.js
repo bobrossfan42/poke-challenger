@@ -25,6 +25,7 @@ import { renderPokedex } from '../src/ui/views/pokedex.js';
 import { renderLoginPage } from '../src/ui/pages/loginPage.js';
 import { renderContactPage } from '../src/ui/pages/contactPage.js';
 import { signIn, signOut } from '../src/state/session.js';
+import { createShell } from '../src/ui/shell.js';
 
 registerAllGyms();
 
@@ -631,6 +632,32 @@ describe('Battle Arena view — turn loop (regression)', () => {
 function renderBattleArenaGuard(el) {
   renderBattleArena(el);
 }
+describe('App shell — music toggle', () => {
+  it('renders a persisted mute toggle in the header', () => {
+    localStorage.removeItem('pbl-music-muted');
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+
+    createShell(container, 'project');
+    const btn = container.querySelector('.music-toggle');
+    expect(btn).toBeTruthy();
+    expect(btn.getAttribute('aria-pressed')).toBe('true'); // unmuted by default
+    expect(btn.textContent).toBe('Music: On');
+
+    btn.click();
+    expect(localStorage.getItem('pbl-music-muted')).toBe('1');
+
+    // The shell is rebuilt on every route change — state must survive.
+    createShell(container, 'login');
+    const btn2 = container.querySelector('.music-toggle');
+    expect(btn2.getAttribute('aria-pressed')).toBe('false');
+    expect(btn2.textContent).toBe('Music: Off');
+
+    btn2.click(); // restore the default for other tests
+    expect(localStorage.getItem('pbl-music-muted')).toBe('0');
+  });
+});
+
 describe('UI overhaul pass 2 — Pokédex / Trainer Account / Contact', () => {
   let el;
 

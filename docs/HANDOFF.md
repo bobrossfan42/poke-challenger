@@ -278,8 +278,14 @@ editing; 1100+ lines, heavily tested). **Open data question:** `battleReady` is 
 ALL 151 species in pokedex-151.json — the Pokédex status chip therefore reads "Dex data
 only" everywhere, even for the 21 pool species whose Gen III data we verified. Decide
 whether to flip the flag for verified species (data change — verify first) or leave it.
-Music/BGM: user asked; answer pending — see conversation (fan-archived FRLG rips vs
-original procedural vs CC0; needs a mute toggle + user-gesture start).
+Music/BGM: **system built and pushed** — `src/ui/audio.js` (context-driven player:
+explore/battle/leader, mp3→ogg→wav + track-name fallback chain, mute persisted in
+localStorage, autoplay-unlock on first gesture). Wired: router/main.js (explore on
+non-battle routes), battleController (leader|battle on startBattle, explore on
+finishBattle), shell.js (header Music: On/Off toggle). Tracks are gitignored drop-ins
+in `public/music/` (README documents the convention) — the user supplies their own
+files; the repo ships zero audio (copyright: the chosen battle track is a YouTube
+rip of the PMD:EoS "Boss Battle!" OST — never commit it). 190 tests passing.
 
 Phase 4 is COMPLETE and the project is in extended playtest/polish (user plays live at
 localhost:5173, reports defects, each fixed + regression-tested + pushed). Latest work:

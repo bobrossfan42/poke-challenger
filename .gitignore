@@ -23,6 +23,11 @@ coverage
 # Build-time fetch caches (regenerable via npm run data:*)
 scripts/cache
 
+# Music: user-supplied audio files are never committed (copyright).
+# Drop your own tracks into public/music/ — see public/music/README.md.
+public/music/*
+!public/music/README.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
