@@ -166,6 +166,7 @@ export function createBattleController({ seed, onChange } = {}) {
 
     if (b.over) {
       finishBattle();
+      notify(); // BUGFIX: the view must re-render to the intermission/outcome screen
       return getState();
     }
 
@@ -179,9 +180,10 @@ export function createBattleController({ seed, onChange } = {}) {
       const survivors = b.playerTeam.filter((c) => !c.fainted);
       if (survivors.length === 0) {
         finishBattle(); // team wiped — engine already declared the winner
-      } else {
-        state.phase = 'mustSwitch';
+        notify();
+        return getState();
       }
+      state.phase = 'mustSwitch';
     }
 
     notify();
