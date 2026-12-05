@@ -26,7 +26,7 @@
 
 | Item | Value |
 |---|---|
-| Working directory | `C:/Users/Anthony.DESKTOP-F8F3P08/Documents/Schoolwork/DGMD2400/PokemonBattleLab2` |
+| Working directory | `C:/Users/Anthony.DESKTOP-F8F3P08/Documents/Schoolwork/DGMD2400/poke-challenger` |
 | Repo | https://github.com/bobrossfan42/poke-challenger (public, branch `main`) |
 | Push policy | commit + push at every completed milestone |
 | Stack | Vanilla JS ES modules, Vite 8, Vitest 5, Node 24 |
