@@ -118,6 +118,7 @@ function renderAuthForm() {
       }
       // Confirm-password only applies when registering.
       confirmField.el.hidden = mode !== 'register';
+      submit.textContent = mode === 'register' ? 'Create Account' : 'Sign In';
       message.textContent = '';
     });
     tabButtons[key] = b;
@@ -136,11 +137,14 @@ function renderAuthForm() {
   confirmField.el.hidden = true; // sign-in mode is the default
 
   const actions = document.createElement('div');
-  actions.className = 'form__actions';
+  actions.className = 'form__actions auth-actions';
 
   const submit = document.createElement('button');
   submit.type = 'submit';
   submit.className = 'btn btn--primary';
+  // Label lives on the button from first render (it used to appear only
+  // after a successful sign-in, leaving an unlabeled nub beside reset).
+  submit.textContent = 'Sign In';
   actions.appendChild(submit);
 
   const reset = document.createElement('button');

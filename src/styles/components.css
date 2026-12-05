@@ -180,6 +180,17 @@
   flex-wrap: wrap;
 }
 
+/* Auth action row: submit and forgot-password share one size — equal
+   widths via flex, equal heights via stretch, comfortable tap targets. */
+.auth-actions {
+  align-items: stretch;
+}
+
+.auth-actions .btn {
+  flex: 1 1 0;
+  min-height: 2.75rem;
+}
+
 /* ---------- Type badges ---------- */
 
 .type-badge {

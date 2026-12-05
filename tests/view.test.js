@@ -721,6 +721,13 @@ describe('UI overhaul pass 2 — Pokédex / Trainer Account / Contact', () => {
       expect(tabs).toHaveLength(2);
       expect(tabs[0].classList.contains('auth-tab--active')).toBe(true);
 
+      // The submit button carries its label from first render (regression
+      // guard for the unlabeled-nub bug) and sits in the shared-size row.
+      const submitBtn = el.querySelector('button[type="submit"]');
+      expect(submitBtn).toBeTruthy();
+      expect(submitBtn.textContent).toBe('Sign In');
+      expect(submitBtn.closest('.auth-actions')).toBeTruthy();
+
       const confirmField = [...el.querySelectorAll('.form__field')].find((f) =>
         f.querySelector('.form__label')?.textContent === 'Confirm password',
       );
@@ -731,6 +738,7 @@ describe('UI overhaul pass 2 — Pokédex / Trainer Account / Contact', () => {
       expect(tabs[1].classList.contains('auth-tab--active')).toBe(true);
       expect(tabs[0].classList.contains('auth-tab--active')).toBe(false);
       expect(confirmField.hidden).toBe(false);
+      expect(submitBtn.textContent).toBe('Create Account');
     });
 
     it('signed-in state shows the account panel with the email', () => {
