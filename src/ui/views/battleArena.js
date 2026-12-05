@@ -28,7 +28,7 @@ import { itemDisplay } from '../../data/items.js';
 import { getMove } from '../../engine/moveCatalog.js';
 import { getChallenge, resetChallenge } from '../../state/challenge.js';
 import { createBattleController } from '../battleController.js';
-import { cueClass, prefersReducedMotion, sceneCueClass } from '../battleAnimations.js';
+import { cueClass, cueSpanMs, prefersReducedMotion, sceneCueClass } from '../battleAnimations.js';
 import { navigate, ROUTES } from '../router.js';
 
 const STATUS_LABELS = { psn: 'PSN', brn: 'BRN', par: 'PAR', slp: 'SLP', frz: 'FRZ' };
@@ -255,10 +255,15 @@ function playCues(scene, s) {
   lastPlayedBatch = s.cueBatch;
 
   const cues = s.pendingCues ?? [];
-  cues.forEach((cue, i) => {
+  // Sequential scheduling: each cue starts only after the previous one's
+  // beat resolves, so a turn reads as attacker-then-defender (speed order
+  // from the engine) instead of both sides animating at once.
+  let offset = 0;
+  cues.forEach((cue) => {
     const quadrant = scene.querySelector(`.battle-quadrant[data-side="${cue.side}"]`);
     if (!quadrant) return;
-    // Stagger so multi-event turns read as a sequence, not a mess.
+    const delay = offset;
+    offset += cueSpanMs(cue);
     window.setTimeout(() => {
       // Camera weight: hits/crits also shake the whole scene.
       const sceneCls = sceneCueClass(cue);
@@ -278,7 +283,7 @@ function playCues(scene, s) {
           quadrant.classList.remove(...cls.split(' '));
         }, 900);
       }
-    }, i * 260);
+    }, delay);
   });
 }
 

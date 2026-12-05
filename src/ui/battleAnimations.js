@@ -65,6 +65,32 @@ export function cueClass(cue) {
 }
 
 /**
+ * How long a cue "owns" before the NEXT cue should start (ms). Cues play
+ * strictly in sequence so turns read as exchange-by-exchange instead of
+ * both sides animating simultaneously: the faster Pokémon lunges, its
+ * impact lands, THEN the slower one reacts/retaliates — mirroring the
+ * engine's speed-ordered event stream.
+ */
+export function cueSpanMs(cue) {
+  switch (cue.kind) {
+    case 'lunge':
+      return 480; // impact hold resolves; the settle tail may overlap
+    case 'hit':
+      if (cue.strength === 'super') return 480;
+      if (cue.strength === 'weak') return 360;
+      return 420;
+    case 'crit':
+      return 520;
+    case 'faint':
+      return 850; // the faint animation holds its end state
+    case 'slideIn':
+      return 450;
+    default:
+      return 400; // heal / status / sturdy
+  }
+}
+
+/**
  * Scene-level ("camera") class for a cue — applied to the whole battle
  * scene so hits carry weight beyond the sprite itself. Returns null for
  * cues that don't shake the camera.

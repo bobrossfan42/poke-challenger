@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { eventToCue, cueClass, sceneCueClass, prefersReducedMotion } from '../src/ui/battleAnimations.js';
+import { eventToCue, cueClass, cueSpanMs, sceneCueClass, prefersReducedMotion } from '../src/ui/battleAnimations.js';
 import { registerAllGyms } from '../src/data/gyms/index.js';
 import { startChallenge, resetChallenge } from '../src/state/challenge.js';
 import { createBattleController } from '../src/ui/battleController.js';
@@ -65,6 +65,26 @@ describe('cueClass', () => {
       .toBe('sprite-anim sprite-anim--hit sprite-anim--super');
     expect(cueClass({ kind: 'crit', side: 'player' }))
       .toBe('sprite-anim sprite-anim--crit');
+  });
+});
+
+describe('cueSpanMs (sequential turn playback)', () => {
+  it('spaces cues so turns read attacker-then-defender, not simultaneously', () => {
+    // A full exchange: attacker lunge → defender reaction.
+    const exchange = [
+      cueSpanMs({ kind: 'lunge', side: 'player' }),
+      cueSpanMs({ kind: 'hit', side: 'opponent', strength: 'normal' }),
+    ];
+    expect(exchange[0]).toBeGreaterThan(0);
+    expect(exchange[0] + exchange[1]).toBeGreaterThan(650); // lunge + reaction
+  });
+
+  it('grades spans by hit strength and special cues', () => {
+    expect(cueSpanMs({ kind: 'hit', strength: 'super' })).toBeGreaterThan(
+      cueSpanMs({ kind: 'hit', strength: 'weak' }),
+    );
+    expect(cueSpanMs({ kind: 'faint' })).toBeGreaterThan(cueSpanMs({ kind: 'crit' }));
+    expect(cueSpanMs({ kind: 'heal', side: 'player' })).toBeGreaterThan(0);
   });
 });
 
