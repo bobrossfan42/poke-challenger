@@ -227,15 +227,14 @@ describe('Battle Arena view — turn loop (regression)', () => {
   });
 
   it('shows classic pokeball party indicators for the opponent team', () => {
-    // Encounter 0 fields a single Pokémon → no indicator row (the games
-    // don't show pips for single-mon trainers either).
+    // Encounter 0 (Youngster Milo) fields two Pokémon → two pips in the
+    // trainer banner.
     startChallenge('pewter', [1, 7, 25]);
     renderBattleArena(el);
     [...el.querySelectorAll('button')].find((b) =>
       b.textContent.includes('Begin Battle'),
     ).click();
-    // Single-Pokémon trainers still show their pip count — one pokeball.
-    expect(el.querySelectorAll('.party-pokes__ball').length).toBe(1);
+    expect(el.querySelectorAll('.party-pokes__ball').length).toBe(2);
     expect(el.querySelectorAll('.party-pokes__ball--fainted').length).toBe(0);
 
     // Encounter 1 (Lass Dana) fields two Pokémon → two pips.

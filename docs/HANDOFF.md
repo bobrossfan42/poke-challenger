@@ -268,3 +268,31 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
 > Steps" in §9 of the handoff: fix the 9 failing engine tests, add the battle simulation tests,
 > get the full suite and build green, commit and push, and report back. Do not start Phase 4
 > without my go-ahead.
+## 12. Current State (authoritative — supersedes §3's stage banner)
+
+Phase 4 is COMPLETE and the project is in extended playtest/polish (user plays live at
+localhost:5173, reports defects, each fixed + regression-tested + pushed). Latest work:
+
+- **Route revision (user-approved):** Pewter route shortened from six encounters to THREE —
+  Youngster Milo (Rattata + Pidgey, Lv12), Lass Dana (Charmander + Eevee, Lv14), then Brock
+  (Geodude/Graveler/Onix, Lv17–18). Amy/Cole/Nina removed. No species repeats across
+  encounters (gym.test.js enforces). Spec §2.3/§13 updated to match.
+- **Charmander moveset completed:** FRLG learnset verified (Bulbapedia/Serebii/pokemondb
+  agree): Scratch/Growl Lv1, Ember Lv7, **Metal Claw Lv13**, Smokescreen Lv19. Pool Charmander
+  (Lv15) and Dana's Charmander (Lv14) now carry [scratch, growl, ember, metalclaw].
+- **New catalog moves:** `metalclaw` (Steel 50/95/35; 10% user-Attack boost — the RSE/E
+  in-game description confirms the effect exists in Gen III; PS gen3 layer agrees) and
+  `scratch` (Normal 40/100/35). Engine gained `target: 'self'` secondary boosts (battle.js
+  applies them to the user).
+- **Fidelity fixes:** Bubble's Speed drop used to write an orphan `spe` key while
+  `effectiveSpeed` ignored stat stages — Speed stages now feed turn order (Gen III), and
+  paralysis still halves after stages. `effectiveStat` is defensive about missing statStages.
+- **Presentation fixes (playtest-driven):** trainer banner pinned to the battle's encounter
+  (no mid-KO flip to the next trainer); faint suppression is per-render (no redisplay between
+  frames); party pips live in the trainer banner for every team size; bottom-controls layout
+  hardened (margins/divider, overflow-wrap, ≤820px stacking, full-width open panels).
+- **Balance (400 seeds):** Milo 100%/100%, Dana 100%/100% (wellPicked/weakNormals), Brock
+  90%/0%. `tests/balance.test.js` guards: trainers ≥80% well-picked, leader ≥50% well-picked,
+  leader ≤25% weak team.
+- **Test state:** 158 tests / 15 files, all passing; `npm run build` green. HEAD: `6465d24`
+  plus the route-revision commit that follows it.

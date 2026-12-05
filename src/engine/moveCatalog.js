@@ -30,7 +30,9 @@ const GEN3_BY_SLUG = new Map(gen3Moves.moves.map((m) => [m.slug, m]));
  *   { kind: 'damaging', status: 'brn', chance: 10 }       — + status chance
  *   { kind: 'damaging', status: 'par', chance: 30 }
  *   { kind: 'damaging', flinch: 30 }                      — + flinch chance
- *   { kind: 'damaging', boosts: { spe: -1 }, chance: 10, target: 'foe' }
+ *   { kind: 'damaging', boosts: { speed: -1 }, chance: 10, target: 'foe' }
+ *   { kind: 'damaging', boosts: { attack: 1 }, chance: 10, target: 'self' }
+ *     (target 'self' ⇒ the boost lands on the USER, e.g. Metal Claw)
  *   { kind: 'damaging', drain: 0.5 }                      — heal half dealt
  *   { kind: 'damaging', recoil: 0.25 }                    — attacker recoil
  *   { kind: 'status', status: 'slp' }                     — inflict status
@@ -41,6 +43,7 @@ const GEN3_BY_SLUG = new Map(gen3Moves.moves.map((m) => [m.slug, m]));
 const CATALOG = {
   /* ---------- Normal ---------- */
   tackle: { implemented: true, effect: { kind: 'damaging' } },
+  scratch: { implemented: true, effect: { kind: 'damaging' } },
   growl: {
     implemented: true,
     effect: { kind: 'statChange', target: 'foe', stat: 'attack', stages: -1 },
@@ -78,7 +81,9 @@ const CATALOG = {
   surf: { implemented: true, effect: { kind: 'damaging' } },
   bubble: {
     implemented: true,
-    effect: { kind: 'damaging', boosts: { spe: -1 }, chance: 10, target: 'foe' },
+    // Stat keys match combatant.statStages ('speed', not 'spe') — and
+    // effectiveSpeed() applies speed stages for turn order (Gen III).
+    effect: { kind: 'damaging', boosts: { speed: -1 }, chance: 10, target: 'foe' },
   },
 
   /* ---------- Grass ---------- */
@@ -153,6 +158,16 @@ const CATALOG = {
     implemented: true,
     critRate: 1 / 8,
     effect: { kind: 'damaging' },
+  },
+
+  /* ---------- Steel ---------- */
+  metalclaw: {
+    implemented: true,
+    // Gen III: 10% chance to raise the USER's Attack (verified against the
+    // RSE in-game description "A claw attack that may raise the user's
+    // ATTACK" + the PS Gen 3 layer). target 'self' ⇒ battle.js applies the
+    // boost to the user, not the foe.
+    effect: { kind: 'damaging', boosts: { attack: 1 }, chance: 10, target: 'self' },
   },
 
   /* ---------- Always available ---------- */

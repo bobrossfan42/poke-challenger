@@ -365,11 +365,14 @@ export class Battle {
             this.emit('flinch', { side: target.side, name: target.name });
           }
           if (effect.boosts) {
+            // Secondary stat changes hit the foe by default (Bubble); a
+            // 'self' target lands the boost on the USER (Metal Claw).
+            const boostTarget = effect.target === 'self' ? user : target;
             for (const [stat, stages] of Object.entries(effect.boosts)) {
-              const changed = applyStageChange(target, stat, stages);
+              const changed = applyStageChange(boostTarget, stat, stages);
               this.emit('statChange', {
-                side: target.side,
-                name: target.name,
+                side: boostTarget.side,
+                name: boostTarget.name,
                 stat,
                 stages: changed,
               });

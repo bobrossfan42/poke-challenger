@@ -69,7 +69,7 @@ describe('startChallenge', () => {
     const enc = getCurrentEncounter();
     expect(enc.index).toBe(1);
     expect(enc.trainer.name).toBe('Youngster Milo');
-    expect(getOpponents()).toHaveLength(1); // Rattata only
+    expect(getOpponents()).toHaveLength(2); // Rattata + Pidgey
   });
 });
 
@@ -77,18 +77,11 @@ describe('encounter progression (linear route, fixed order)', () => {
   it('advances trainer by trainer through the whole route', () => {
     startChallenge('pewter', [1, 7, 25]);
     const names = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 3; i++) {
       names.push(getCurrentEncounter().trainer.name);
       recordEncounterResult(true);
     }
-    expect(names).toEqual([
-      'Youngster Milo',
-      'Lass Dana',
-      'Picnicker Amy',
-      'School Kid Cole',
-      'Cooltrainer Nina',
-      'Brock',
-    ]);
+    expect(names).toEqual(['Youngster Milo', 'Lass Dana', 'Brock']);
     expect(getChallenge().phase).toBe('won');
     expect(getCurrentEncounter()).toBeNull();
   });

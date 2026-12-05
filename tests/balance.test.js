@@ -6,8 +6,8 @@
  * precision) — the full report lives in `npm run balance`. They fail loudly
  * if a data edit breaks the curve:
  *
- * - A well-selected type-advantaged team clears trainers 1–4 comfortably
- *   and remains competitive at trainer 5 and the Leader.
+ * - A well-selected type-advantaged team clears both trainer encounters
+ *   comfortably and remains strong at the Leader.
  * - The Leader is a genuine spike for a poorly-matched team.
  */
 
@@ -49,24 +49,18 @@ const byIndex = (i) => {
 };
 
 describe('Pewter difficulty curve (spec §13)', () => {
-  it('trainers 1–4 are forgiving for a well-selected team', () => {
-    for (const i of [1, 2, 3, 4]) {
+  it('trainers 1–2 are forgiving for a well-selected team', () => {
+    for (const i of [1, 2]) {
       expect(winRate(byIndex(i), WELL_PICKED), `trainer ${i}`).toBeGreaterThanOrEqual(0.8);
     }
   });
 
-  it('trainer 5 is a meaningful challenge but still clearable', () => {
-    const rate = winRate(byIndex(5), WELL_PICKED);
-    expect(rate).toBeGreaterThanOrEqual(0.4);
-    expect(rate).toBeLessThanOrEqual(1.0);
-  });
-
   it('the Gym Leader remains clearable with type advantages', () => {
-    expect(winRate(byIndex(6), WELL_PICKED)).toBeGreaterThanOrEqual(0.5);
+    expect(winRate(byIndex(3), WELL_PICKED)).toBeGreaterThanOrEqual(0.5);
   });
 
   it('the Gym Leader is a spike for a poorly-matched team', () => {
-    const leaderRate = winRate(byIndex(6), WEAK_NORMALS);
+    const leaderRate = winRate(byIndex(3), WEAK_NORMALS);
     expect(leaderRate).toBeLessThanOrEqual(0.25);
   });
 });

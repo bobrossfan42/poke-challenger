@@ -37,15 +37,20 @@ describe('pewter-gym.json schema', () => {
     expect(Array.isArray(gym.encounters)).toBe(true);
   });
 
-  it('defines exactly six encounters: five trainers then the leader', () => {
-    expect(gym.encounters).toHaveLength(6);
+  it('defines exactly three encounters: two trainers then the leader', () => {
+    expect(gym.encounters).toHaveLength(3);
     const trainers = gym.encounters.filter((e) => e.kind === 'trainer');
     const leaders = gym.encounters.filter((e) => e.kind === 'leader');
-    expect(trainers).toHaveLength(5);
+    expect(trainers).toHaveLength(2);
     expect(leaders).toHaveLength(1);
-    // Linear order, fixed sequence (spec §2.3): indices 1..6, leader last.
-    expect(gym.encounters.map((e) => e.index)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(gym.encounters[5].kind).toBe('leader');
+    // Linear order, fixed sequence (spec §2.3): indices 1..3, leader last.
+    expect(gym.encounters.map((e) => e.index)).toEqual([1, 2, 3]);
+    expect(gym.encounters[2].kind).toBe('leader');
+  });
+
+  it('no species repeats across encounters (route variety)', () => {
+    const ids = gym.encounters.flatMap((e) => e.team.map((m) => m.speciesId));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('trainer teams are 1–2 Pokémon; the leader fields exactly 3', () => {
@@ -104,8 +109,8 @@ describe('pewter-gym.json schema', () => {
       expect(p.level).toBeGreaterThanOrEqual(5);
       expect(p.level).toBeLessThanOrEqual(100);
     }
-    const leaderLevels = gym.encounters[5].team.map((m) => m.level);
-    for (const enc of gym.encounters.slice(0, 5)) {
+    const leaderLevels = gym.encounters[2].team.map((m) => m.level);
+    for (const enc of gym.encounters.slice(0, 2)) {
       for (const mon of enc.team) {
         // Route trainers stay below the leader's levels.
         expect(mon.level).toBeLessThan(Math.min(...leaderLevels));

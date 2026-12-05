@@ -7,8 +7,6 @@
  * §13 difficulty curve must hold:
  *
  *   Trainers 1–2  relatively forgiving      (high win rate)
- *   Trainers 3–4  encourage strategic play  (mid win rate)
- *   Trainer 5     meaningful challenge      (lower win rate)
  *   Gym Leader    primary difficulty spike  (lowest win rate)
  *
  * "A well-selected team with appropriate type advantages should be capable
@@ -100,8 +98,6 @@ const report = {
   gym: pewter.gym.name,
   curve: [
     { label: 'Trainers 1–2', expectation: 'forgiving' },
-    { label: 'Trainers 3–4', expectation: 'strategic' },
-    { label: 'Trainer 5', expectation: 'meaningful challenge' },
     { label: 'Gym Leader', expectation: 'primary spike' },
   ],
   matchups: [],

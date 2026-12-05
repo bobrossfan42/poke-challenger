@@ -41,6 +41,6 @@ export function applyStageChange(combatant, statKey, delta) {
 /** Effective stat value including stage multiplier (floored). */
 export function effectiveStat(combatant, statKey) {
   const base = combatant.stats[statKey];
-  const mult = stageMultiplier(combatant.statStages[statKey] ?? 0);
+  const mult = stageMultiplier(combatant.statStages?.[statKey] ?? 0);
   return Math.max(1, Math.floor(base * mult));
 }

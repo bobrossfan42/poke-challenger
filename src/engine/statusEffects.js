@@ -19,6 +19,8 @@
  * - Poison/Steel cannot be poisoned; Ice cannot be frozen.
  */
 
+import { effectiveStat } from './statStages.js';
+
 export const STATUS_KEYS = ['psn', 'brn', 'par', 'slp', 'frz'];
 
 const STATUS_IMMUNITY = {
@@ -138,9 +140,12 @@ export function residualDamage(combatant) {
   return out;
 }
 
-/** Speed used for turn order: paralysis halves (floored), Gen III. */
+/**
+ * Speed used for turn order (Gen III): stat stages apply (Bubble's Speed
+ * drop must actually reorder turns), then paralysis halves (floored).
+ */
 export function effectiveSpeed(combatant) {
-  const spe = combatant.stats.speed;
+  const spe = effectiveStat(combatant, 'speed');
   if (combatant.status === 'par') {
     return Math.floor((spe * 50) / 100);
   }

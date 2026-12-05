@@ -8,6 +8,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { createCombatant, Battle, simulateBattle } from '../src/engine/battle.js';
+import { effectiveSpeed } from '../src/engine/index.js';
 import { getMove } from '../src/engine/moveCatalog.js';
 
 /* Preconfigured teams (spec §2.2 style): fixed levels, moves, no IV/EV input. */
@@ -270,5 +271,106 @@ describe('snapshot party indicators', () => {
     expect(snap.opponentParty[0].fainted).toBe(true);
     expect(snap.opponentParty[1].fainted).toBe(false);
     expect(snap.opponentTeamAlive).toBe(1);
+  });
+});
+
+describe('Gen III move fidelity (Metal Claw / Bubble / Scratch)', () => {
+  /**
+   * RNG stub that forces one specific chance roll (a 10% secondary, e.g.
+   * Metal Claw's Attack boost or Bubble's Speed drop) while delegating
+   * everything else to the seeded RNG — deterministic without touching
+   * unrelated rolls.
+   */
+  function forcingSecondaryRng(real, numerator = 10) {
+    return {
+      next: () => real.next(),
+      int: (max) => real.int(max),
+      range: (min, max) => real.range(min, max),
+      chance: (n, d = 100) => (n === numerator && d === 100 ? true : real.chance(n, d)),
+      shuffle: (array) => real.shuffle(array),
+    };
+  }
+
+  it('catalogs Scratch and Metal Claw with Gen III values', () => {
+    const scratch = getMove('scratch');
+    expect(scratch).toMatchObject({ type: 'Normal', basePower: 40, accuracy: 100, pp: 35 });
+    const metalclaw = getMove('metalclaw');
+    expect(metalclaw).toMatchObject({ type: 'Steel', basePower: 50, accuracy: 95, pp: 35 });
+    expect(metalclaw.effect).toMatchObject({
+      kind: 'damaging',
+      boosts: { attack: 1 },
+      chance: 10,
+      target: 'self',
+    });
+    // A level-15 Charmander carries its full FRLG moveset (Scratch/Growl @1,
+    // Ember @7, Metal Claw @13 — all verified against the FRLG tables) and
+    // builds cleanly.
+    const c = createCombatant({
+      speciesId: 4,
+      level: 15,
+      moves: ['scratch', 'growl', 'ember', 'metalclaw'],
+    });
+    expect(c.moves).toHaveLength(4);
+  });
+
+  it("Metal Claw's Attack boost lands on the USER, never the target", () => {
+    const events = [];
+    const battle = new Battle({
+      playerTeam: [{ speciesId: 4, level: 20, moves: ['metalclaw', 'scratch'] }],
+      opponentTeam: [{ speciesId: 10, level: 20, moves: ['tackle', 'growl'] }],
+      seed: 7,
+      onEvent: (e) => events.push(e),
+    });
+    battle.rng = forcingSecondaryRng(battle.rng);
+
+    battle.takeTurn({
+      player: { kind: 'move', index: 0 }, // Metal Claw — 10% proc forced
+      opponent: { kind: 'move', index: 0 }, // Tackle — no stat interaction
+    });
+
+    const boosts = events.filter(
+      (e) => e.type === 'statChange' && e.stat === 'attack' && e.stages > 0,
+    );
+    expect(boosts, 'the forced 10% roll must fire the boost').toHaveLength(1);
+    expect(boosts[0].side).toBe('player'); // the USER's side…
+    expect(boosts[0].name).toBe(battle.activePlayer.name);
+    expect(battle.activePlayer.statStages.attack).toBe(1);
+    expect(battle.activeOpponent.statStages.attack).toBe(0); // …foe untouched
+  });
+
+  it("Bubble's Speed drop really lowers the foe's turn-order speed", () => {
+    const events = [];
+    const battle = new Battle({
+      playerTeam: [{ speciesId: 7, level: 25, moves: ['bubble', 'tackle'] }],
+      opponentTeam: [{ speciesId: 16, level: 25, moves: ['gust', 'tackle'] }],
+      seed: 5,
+      onEvent: (e) => events.push(e),
+    });
+    battle.rng = forcingSecondaryRng(battle.rng);
+    const before = effectiveSpeed(battle.activeOpponent);
+
+    battle.takeTurn({
+      player: { kind: 'move', index: 0 }, // Bubble — 10% Speed drop forced
+      opponent: { kind: 'move', index: 1 }, // Tackle
+    });
+
+    expect(battle.activeOpponent.statStages.speed).toBe(-1);
+    expect(effectiveSpeed(battle.activeOpponent)).toBeLessThan(before);
+    // …and the drop is logged like any other stat change.
+    expect(
+      events.some((e) => e.type === 'statChange' && e.stat === 'speed' && e.stages < 0),
+    ).toBe(true);
+  });
+
+  it('speed stat stages feed turn-order speed (with paralysis)', () => {
+    const pidgey = createCombatant({ speciesId: 16, level: 25, moves: ['gust'] });
+    const base = effectiveSpeed(pidgey);
+    pidgey.statStages.speed = -1;
+    expect(effectiveSpeed(pidgey)).toBe(Math.floor((base * 2) / 3));
+    pidgey.statStages.speed = 2;
+    expect(effectiveSpeed(pidgey)).toBe(base * 2);
+    pidgey.statStages.speed = 0;
+    pidgey.status = 'par';
+    expect(effectiveSpeed(pidgey)).toBe(Math.floor((base * 50) / 100));
   });
 });

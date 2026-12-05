@@ -85,14 +85,16 @@ A well-selected team with appropriate type advantages should be able to progress
 
 ### 2.3 Gym Challenge
 
-Each Gym contains six encounters:
+Each Gym contains three encounters (user-approved revision, playtest phase: the route was
+shortened from six to three because the difficulty curve was too punishing):
 
 | Encounter | Opponent | Team size |
 |---|---|---|
-| 1–5 | Gym Trainers | 1–2 Pokémon each |
-| 6 | Gym Leader | Exactly 3 Pokémon |
+| 1–2 | Gym Trainers | 1–2 Pokémon each |
+| 3 | Gym Leader | Exactly 3 Pokémon |
 
-Trainer difficulty should progressively increase.
+Trainer difficulty should progressively increase, and the route should field a varied
+roster (no species repeated across encounters).
 
 The Gym Leader should provide a meaningful final test of the player's preparation and remaining resources.
 
@@ -520,8 +522,6 @@ Avoid monolithic code, duplicated logic, hardcoded Gym teams in UI components an
 
 Balance the Gym as follows:
 - Trainers 1–2: relatively forgiving.
-- Trainers 3–4: encourage strategic play.
-- Trainer 5: meaningful challenge before the Leader.
 - Gym Leader: primary difficulty spike.
 
 A well-selected team with appropriate type advantages should be capable of clearing the trainer encounters without excessive difficulty.
