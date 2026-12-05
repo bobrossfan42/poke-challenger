@@ -5,7 +5,7 @@
  *   HP:  floor((2*B + IV + floor(EV/4)) * L / 100) + L + 10
  *   Other: (floor((2*B + IV + floor(EV/4)) * L / 100) + 5) * nature
  *
- * PokeChallenger teams are preconfigured (spec §2.2): players never
+ * PokéChallenger teams are preconfigured (spec §2.2): players never
  * set IVs/EVs. Defaults here are IV 31 / EV 0 / neutral nature; the
  * parameters exist so curated gym datasets can specify them per Pokémon.
  */

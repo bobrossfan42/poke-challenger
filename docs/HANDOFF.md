@@ -11,7 +11,7 @@
 
 ## 1. Project Identity
 
-**PokeChallenger** — browser-based Pokémon Gym Challenge simulator (DGMD2400 course project).
+**PokéChallenger** — browser-based Pokémon Gym Challenge simulator (DGMD2400 course project).
 
 - Gen III (FireRed/LeafGreen) battle mechanics — type-based physical/special split, no Fairy.
 - Gen V Black/White animated sprites (presentation only; combat stays Gen III).
@@ -286,14 +286,22 @@ confirm-field visibility fix, class-based contact grid. **Battle scene pass (DON
 arena stage treatment (warm stage lights, green field re-tuned to warm umber, ground-contact
 shadow ellipses under sprites that fade on faint), inset "official" message box, panel-language
 combatant info, accent seam on the trainer banner — purely presentational; all battle
-animations/cue-playback/interactions untouched. **Layered gym scenery (DONE):**
-`gymSceneArt.js` — per-specialty battle backdrops (Pewter = mountainous rock arena: dusk sky,
-3 parallax ridge layers, rocky platforms, boulders), phase-seeded ambient loops (dust motes /
-mist / platform glow stay continuous across arena re-renders via negative animation-delay),
-cursor parallax with persisted depth offsets, hit/crit dust bursts wired into the cue
-applier. All decorative; reduced-motion-safe; unknown gyms render without a backdrop.
-184 tests.
-**Rebrand to PokeChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
+animations/cue-playback/interactions untouched. **Layered gym scenery (DONE, v2 + polish):**
+`gymSceneArt.js` — per-specialty battle backdrops (Pewter = mountainous rock arena: dusk sky
+with twinkling stars + breathing sun glow, 3 parallax ridge layers, rock ledge under the
+enemy's footing, foreground shelf with strata / boulders / amber crystals / dry grass, birds
+crossing the sky), phase-seeded ambient loops (dust motes / mist / stars / sun / crystal
+glints / birds stay continuous across arena re-renders via negative animation-delay), cursor
+parallax with persisted depth offsets, click-dust on the scene, hit/crit dust bursts wired
+into the cue applier. All decorative; reduced-motion-safe; unknown gyms render without a
+backdrop. Battle platforms are DOM elements inside each sprite quadrant
+(`.battle-platform--enemy/--player`, sharing the ground-shadow anchors) — alignment by
+construction, not SVG math; hovering a combatant warms its rock. **Polish pass:** every cue
+animation targets the sprite `<img>` (floor never rides a lunge — source-guarded in
+gymScene.test.js); backdrop gains organic contours, atmospheric gradients, horizon glow,
+grain speckle, aerial blur, crystal halos, and a vignette. Branding accented
+**PokéChallenger** everywhere. 187 tests.
+**Rebrand to PokéChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
 256px, transparent), favicon, footer tagline, package name, and all doc references updated;
 the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to
 `poke-challenger` (via the API, owner-authorized); the old URL keeps redirecting. Local

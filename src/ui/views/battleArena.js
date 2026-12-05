@@ -28,7 +28,11 @@ import { itemDisplay } from '../../data/items.js';
 import { getMove } from '../../engine/moveCatalog.js';
 import { getChallenge, getGymConfig, resetChallenge } from '../../state/challenge.js';
 import { gymBadgeArt } from '../../components/gymBadgeArt.js';
-import { gymSceneArt, attachSceneParallax } from '../../components/gymSceneArt.js';
+import {
+  gymSceneArt,
+  attachSceneParallax,
+  attachSceneClickDust,
+} from '../../components/gymSceneArt.js';
 import { createBattleController } from '../battleController.js';
 import {
   cueClass,
@@ -306,6 +310,7 @@ function renderScene(snap) {
   if (scenery) {
     scene.appendChild(scenery);
     attachSceneParallax(scene, scenery);
+    attachSceneClickDust(scene);
   }
 
   const oppInfo = document.createElement('div');
@@ -324,6 +329,9 @@ function renderScene(snap) {
   if (snap.opponent.fainted && faintCueSide !== 'opponent') {
     oppSprite.classList.add('battle-quadrant--fainted');
   }
+  // Rocky battle platform: a DOM element inside the sprite quadrant sharing
+  // the sprite's foot anchor, so it can never drift out of alignment.
+  oppSprite.appendChild(battlePlatform('enemy'));
   oppSprite.appendChild(
     pokemonSprite(snap.opponent.speciesId, { alt: snap.opponent.name, className: 'battle-sprite' }),
   );
@@ -335,6 +343,7 @@ function renderScene(snap) {
   if (snap.player.fainted && faintCueSide !== 'player') {
     playerSprite.classList.add('battle-quadrant--fainted');
   }
+  playerSprite.appendChild(battlePlatform('player'));
   playerSprite.appendChild(
     pokemonSprite(snap.player.speciesId, {
       alt: snap.player.name,
@@ -428,6 +437,14 @@ function applyCueToScene(scene, cue) {
       quadrant.classList.remove(...cls.split(' '));
     }, 900);
   }
+}
+
+/** Rocky battle platform for a sprite quadrant (see .battle-platform CSS). */
+function battlePlatform(side) {
+  const p = document.createElement('div');
+  p.className = `battle-platform battle-platform--${side}`;
+  p.setAttribute('aria-hidden', 'true');
+  return p;
 }
 
 /** Spawn a short-lived dust burst on a quadrant (hit/crit feedback). */

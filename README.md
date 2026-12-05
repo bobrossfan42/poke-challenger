@@ -1,4 +1,4 @@
-# PokeChallenger
+# PokéChallenger
 
 **Developer:** Anthony
 
@@ -10,7 +10,7 @@ The full development brief — requirements, gameplay rules, roadmap and course 
 
 ## Project Overview
 
-PokeChallenger is a standalone, replayable Gym simulator. Players select a Gym Challenge, prepare a team of three preconfigured Pokémon, select a limited supply of recovery items, and battle five Gym Trainers before challenging the Gym Leader.
+PokéChallenger is a standalone, replayable Gym simulator. Players select a Gym Challenge, prepare a team of three preconfigured Pokémon, select a limited supply of recovery items, and battle five Gym Trainers before challenging the Gym Leader.
 
 The gameplay centers on:
 
@@ -28,7 +28,7 @@ Key features (planned, developed incrementally):
 - **Persistent challenge resources** — HP, PP, status conditions, and faints carry between encounters; recovery items are limited.
 - **Firebase Authentication and Firestore** for accounts and saved data.
 
-PokeChallenger is not a roguelike or RPG campaign — each Gym Challenge is independent, with no permanent progression between challenges.
+PokéChallenger is not a roguelike or RPG campaign — each Gym Challenge is independent, with no permanent progression between challenges.
 
 ## Technologies
 
@@ -190,14 +190,35 @@ Prompts used at each development stage and their outcomes are documented here as
 
 - **Battle Scene Pass:** The last screen to receive a dedicated look — the arena is now a proper stage: faint warm stage lights anchor each combatant's zone, the old green field gradient is re-tuned to a warm umber that belongs to the charcoal-violet palette, and soft ground-contact shadows anchor each sprite to the field (fading with the sprite when it faints). The message feed becomes a deep, inset "official" text box; combatant info panels adopt the panel language (gradient surface + inset highlight); the trainer banner carries an accent seam along its lower edge, echoing the header and gym-card seams. Every battle animation, cue-playback rule, and playtest-validated interaction is untouched — the pass is purely presentational. Suite: 181 tests, all passing.
 - **Layered Gym Scenery:** The arena now stages fights on a real backdrop. `gymSceneArt.js` builds a per-specialty scene — Pewter's Rock gym gets a mountainous arena: dusk sky with a low sun glow, three parallax ridge layers, rocky battle platforms under each combatant, and framing boulders. Ambient motion: drifting dust motes, a slow mist band, and breathing platform glows — all phase-seeded from a module epoch with negative animation-delay so the loops read continuous despite the arena's frequent re-renders. Cursor parallax shifts the ridge layers by depth (offset persisted across re-renders, skipped under reduced motion), and hit/crit cues burst impact dust at the struck Pokémon's feet. Decorative throughout: the engine never waits on any of it, and unknown gyms simply render without a backdrop. Covered by `tests/gymScene.test.js`.
-- **Rebrand — PokeChallenger:** The project is renamed from *Pokemon Battle
-  Lab* to **PokeChallenger**, built around challenging gym leaders and earning
+- **Rebrand — PokéChallenger:** The project is renamed from *Pokemon Battle
+  Lab* to **PokéChallenger**, built around challenging gym leaders and earning
   their badges. A new emblem (keyed from a baked-in checkerboard to true
   transparency and trimmed to the mark; 256px PNG) serves as the header
   logo beside the wordmark and as the site favicon, replacing the CSS-drawn
   pokeball and the SVG favicon. Wordmark, footer tagline, page title, meta
   description, package name, and every doc reference are updated; repo URLs
-  now point at `poke-challenger`.
+  now point at `poke-challenger`. All branding uses the accented
+  **PokéChallenger** (as Pokémon media does).
+- **Arena Scenery v2:** The battle backdrop was rebuilt with more depth and
+  color: twinkling stars, a breathing sun glow, a rock ledge under the
+  enemy's footing, and a foreground shelf with strata, boulder clusters,
+  amber crystal clusters (rock-type flavor), dry-grass tufts, and birds
+  crossing the sky — every loop phase-seeded like the motes and mist. The
+  rocky battle platforms moved out of the SVG into DOM elements inside each
+  sprite quadrant sharing the sprite's foot anchor, so platform/sprite
+  alignment is structural and can never drift; hovering a combatant warms
+  its rock, and clicking any bare spot of the scene kicks up a dust puff.
+  Suite: 186 tests, all passing.
+- **Arena Polish Pass:** The floor no longer rides combat cues — every
+  sprite animation (lunge, shake, crit slam, faint, slide-in, heal, status,
+  sturdy jolt) now targets the sprite `<img>` through descendant selectors,
+  so platforms, ground shadows, and the backdrop stay planted through
+  attacks (source-level guard in `tests/gymScene.test.js`). Backdrop polish:
+  organic quadratic-contour ridges, per-layer atmospheric gradient fills,
+  a horizon glow pooling behind the far ridge, gradient-softened mist, aerial
+  blur on the far layer, tiled rock-grain speckle over shelf and ledge, soft
+  amber halos on the crystal glints, and a vignette frame that pulls the eye
+  to center stage. Suite: 187 tests, all passing.
 
 ## Notes
 

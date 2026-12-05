@@ -34,7 +34,7 @@ export function createShell(container, activePage) {
   const footer = document.createElement('footer');
   footer.className = 'app-footer';
   footer.textContent =
-    'PokeChallenger — challenge Pokémon gyms and earn their badges. Fan project; not affiliated with Nintendo or The Pokémon Company.';
+    'PokéChallenger — challenge Pokémon gyms and earn their badges. Fan project; not affiliated with Nintendo or The Pokémon Company.';
   shell.appendChild(footer);
 
   container.appendChild(shell);
@@ -60,7 +60,7 @@ function createHeader(activePage) {
   logo.setAttribute('aria-hidden', 'true');
   title.appendChild(logo);
   const wordmark = document.createElement('span');
-  wordmark.textContent = 'PokeChallenger';
+  wordmark.textContent = 'PokéChallenger';
   title.appendChild(wordmark);
   inner.appendChild(title);
 

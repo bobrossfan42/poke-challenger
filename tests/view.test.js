@@ -68,6 +68,23 @@ describe('Battle Arena view — type-tinted move buttons', () => {
       expect(btn.style.getPropertyValue('--move-type')).toContain('--type-');
     }
   });
+
+  it('anchors a rocky battle platform inside each sprite quadrant', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    renderBattleArena(el);
+    [...el.querySelectorAll('button')]
+      .find((b) => b.textContent.includes('Begin Battle'))
+      .click();
+
+    const enemy = el.querySelector('.battle-quadrant--enemy');
+    const player = el.querySelector('.battle-quadrant--player');
+    // Platform is the quadrant's FIRST child (sprite paints over it) and
+    // lives in the same quadrant as its sprite: alignment by construction.
+    expect(enemy.firstElementChild.classList.contains('battle-platform--enemy')).toBe(true);
+    expect(player.firstElementChild.classList.contains('battle-platform--player')).toBe(true);
+    expect(enemy.querySelector('.battle-sprite')).toBeTruthy();
+    expect(player.querySelector('.battle-sprite')).toBeTruthy();
+  });
 });
 
 describe('Between-battle screens — intermission / results / preparation', () => {

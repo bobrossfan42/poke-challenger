@@ -1,5 +1,5 @@
 /**
- * PokeChallenger — application entry point.
+ * PokéChallenger — application entry point.
  * Boots the hash router; each route renders into #app via the shell.
  */
 

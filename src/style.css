@@ -1,4 +1,4 @@
-/* PokeChallenger — stylesheet entry point.
+/* PokéChallenger — stylesheet entry point.
    Import order matters: tokens/reset, then layout, then components. */
 
 @import './styles/base.css';

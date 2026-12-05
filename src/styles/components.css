@@ -1,5 +1,5 @@
 /* ============================================================
-   PokeChallenger — Components: buttons, cards, forms,
+   PokéChallenger — Components: buttons, cards, forms,
    badges, HP bars, grids, notices
    ============================================================ */
 
@@ -715,12 +715,15 @@
   transition: opacity 0.2s ease;
 }
 
-/* Sprite animation hooks — the quadrant wrapper carries the classes so
-   the <img> itself never needs re-selecting. Everything is wrapped in the
-   reduced-motion media query: users who prefer reduced motion get zero
-   animation classes applied (the view also skips queueing timers). */
+/* Sprite animation hooks — the quadrant wrapper carries the cue classes
+   (the view adds them there), but every animation targets the sprite <img>
+   via a descendant selector: the FLOOR stays put. Platforms, ground
+   shadows, and the backdrop never travel with a lunge, shake, faint, or
+   slide. Everything is wrapped in the reduced-motion media query: users
+   who prefer reduced motion get zero animation classes applied (the view
+   also skips queueing timers). */
 @media (prefers-reduced-motion: no-preference) {
-  .battle-quadrant--sprite { will-change: transform, filter; }
+  .battle-quadrant--sprite .battle-sprite { will-change: transform, filter; }
 
   /* Camera weight: hits and crits shake the WHOLE scene (applied by the
   view via sceneCueClass), so impacts register beyond the sprite. */
@@ -730,35 +733,35 @@
   /* Attacker lunges toward the foe — a heavy committed strike with
   wind-up, an impact HOLD at full extension, and a weighted settle.
   Deliberately far larger than idle motion so it reads against the
-  looping BW gifs. */
-  .sprite-anim--lunge.sprite-anim--player { animation: pbl-lunge-right 0.65s cubic-bezier(0.3, 0, 0.2, 1); }
-  .sprite-anim--lunge.sprite-anim--opponent { animation: pbl-lunge-left 0.65s cubic-bezier(0.3, 0, 0.2, 1); }
+  looping BW gifs. The floor does not move with the strike. */
+  .sprite-anim--lunge.sprite-anim--player .battle-sprite { animation: pbl-lunge-right 0.65s cubic-bezier(0.3, 0, 0.2, 1); }
+  .sprite-anim--lunge.sprite-anim--opponent .battle-sprite { animation: pbl-lunge-left 0.65s cubic-bezier(0.3, 0, 0.2, 1); }
 
   /* Defender rocks back on being hit; super-effective hits rock harder.
   (No flash anywhere — motion alone communicates the hit.) */
-  .sprite-anim--hit { animation: pbl-shake 0.5s ease-in-out; }
-  .sprite-anim--hit.sprite-anim--super { animation: pbl-shake-hard 0.6s ease-in-out; }
-  .sprite-anim--hit.sprite-anim--weak { animation: pbl-shake-soft 0.4s ease-in-out; }
+  .sprite-anim--hit .battle-sprite { animation: pbl-shake 0.5s ease-in-out; }
+  .sprite-anim--hit.sprite-anim--super .battle-sprite { animation: pbl-shake-hard 0.6s ease-in-out; }
+  .sprite-anim--hit.sprite-anim--weak .battle-sprite { animation: pbl-shake-soft 0.4s ease-in-out; }
 
   /* Critical hit: a violent rocking slam (motion only, no flash). */
-  .sprite-anim--crit { animation: pbl-crit-slam 0.55s ease-in-out; }
+  .sprite-anim--crit .battle-sprite { animation: pbl-crit-slam 0.55s ease-in-out; }
 
   /* Faint: slow fade + drop out of the scene (matches the 1000ms cue span
-     so the KO beat has room to breathe). */
-  .sprite-anim--faint { animation: pbl-faint 0.95s ease-in forwards; }
+     so the KO beat has room to breathe). The ground stays standing. */
+  .sprite-anim--faint .battle-sprite { animation: pbl-faint 0.95s ease-in forwards; }
 
   /* Switch: slide in from the side. */
-  .sprite-anim--slideIn.sprite-anim--player { animation: pbl-slide-up 0.4s ease-out; }
-  .sprite-anim--slideIn.sprite-anim--opponent { animation: pbl-slide-down 0.4s ease-out; }
+  .sprite-anim--slideIn.sprite-anim--player .battle-sprite { animation: pbl-slide-up 0.4s ease-out; }
+  .sprite-anim--slideIn.sprite-anim--opponent .battle-sprite { animation: pbl-slide-down 0.4s ease-out; }
 
   /* Heal: green pulse. */
-  .sprite-anim--heal { animation: pbl-heal-pulse 0.6s ease-out; }
+  .sprite-anim--heal .battle-sprite { animation: pbl-heal-pulse 0.6s ease-out; }
 
   /* Status applied: brief color tint. */
-  .sprite-anim--status { animation: pbl-status-tint 0.6s ease-out; }
+  .sprite-anim--status .battle-sprite { animation: pbl-status-tint 0.6s ease-out; }
 
   /* Sturdy: held-ground jolt. */
-  .sprite-anim--sturdy { animation: pbl-sturdy-jolt 0.35s ease-out; }
+  .sprite-anim--sturdy .battle-sprite { animation: pbl-sturdy-jolt 0.35s ease-out; }
 
   /* Lunge: deep wind-up away from the foe, then a heavy strike that
   HOLDS at full extension (~48px, scaled up, tilted) before a weighted
@@ -1716,9 +1719,61 @@
   z-index: 1;
 }
 
+/* Rocky battle platforms: DOM elements inside each sprite quadrant, sharing
+   the sprite's foot anchor (same offsets as the ground shadows), so they can
+   never drift out of alignment with the sprites. Mound top sits ~20px above
+   the feet line so each Pokémon stands IN the rock; the enemy mound centers
+   on the enemy shadow (right 80px), the player's on the player shadow
+   (left 80px). Hovering a combatant's quadrant warms the rock; fainting
+   leaves the ground standing (mainline behavior). The player mound's lower
+   edge clips at the scene boundary — that's the foreground shelf line. */
+.battle-platform {
+  position: absolute;
+  bottom: -24px;
+  width: 176px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    #6a5643 0%,
+    #55453a 42%,
+    #3a2f28 72%,
+    #2c241f 100%
+  );
+  box-shadow:
+    inset 0 5px 7px rgb(255 205 160 / 0.16),
+    inset 0 -8px 10px rgb(0 0 0 / 0.45),
+    0 10px 16px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  transition: filter 0.25s ease;
+}
+
+.battle-platform--enemy {
+  right: -8px;
+}
+
+.battle-platform--player {
+  left: -8px;
+}
+
+.battle-quadrant--sprite:hover .battle-platform {
+  filter: brightness(1.3) saturate(1.15);
+}
+
 /* Parallax layers ease toward the cursor instead of snapping. */
 .scene-layer {
   transition: transform 0.35s ease-out;
+}
+
+/* Aerial perspective: the far ridge sits in haze, so it reads slightly
+   soft against the crisper mid/near layers. */
+.scene-layer[data-depth="3"] {
+  filter: blur(0.6px);
+}
+
+/* Crystal glints carry a soft amber halo (static light, not motion). */
+.scene-crystal-glow {
+  filter: drop-shadow(0 0 6px rgb(255 179 122 / 0.55));
 }
 
 /* Dust motes: phase-seeded float loops (delays set inline by the builder).
@@ -1746,9 +1801,30 @@
     animation: pbl-mist-drift 46s ease-in-out infinite alternate;
   }
 
-  .scene-platform-glow {
-    animation: pbl-platform-breathe 6.5s ease-in-out infinite;
+  .scene-star {
+    animation: pbl-star-twinkle 3.2s ease-in-out infinite;
   }
+
+  .scene-sun {
+    animation: pbl-sun-breathe 7s ease-in-out infinite;
+  }
+
+  .scene-crystal-glow {
+    animation: pbl-crystal-glint 4.5s ease-in-out infinite;
+  }
+
+  .scene-birds {
+    animation: pbl-birds-drift 55s linear infinite;
+  }
+}
+
+/* Static fallbacks (reduced motion): stars half-lit, crystal glints soft. */
+.scene-star {
+  opacity: 0.5;
+}
+
+.scene-crystal-glow {
+  opacity: 0.35;
 }
 
 @keyframes pbl-mote-float {
@@ -1778,13 +1854,42 @@
   }
 }
 
-@keyframes pbl-platform-breathe {
+@keyframes pbl-star-twinkle {
   0%,
   100% {
-    opacity: 0.1;
+    opacity: 0.25;
   }
   50% {
-    opacity: 0.2;
+    opacity: 0.9;
+  }
+}
+
+@keyframes pbl-sun-breathe {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pbl-crystal-glint {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes pbl-birds-drift {
+  from {
+    transform: translateX(-140px);
+  }
+  to {
+    transform: translateX(940px);
   }
 }
 

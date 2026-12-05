@@ -1,4 +1,4 @@
-# PokeChallenger — Project Foundation and Development Brief
+# PokéChallenger — Project Foundation and Development Brief
 
 > **Primary project specification.** Established requirements must not be changed without approval.
 > This file is the canonical spec for the project; it is kept in-repo so every development
@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-PokeChallenger is a browser-based Pokémon battle game inspired by Gym challenges from the Generation I–III Pokémon games.
+PokéChallenger is a browser-based Pokémon battle game inspired by Gym challenges from the Generation I–III Pokémon games.
 
 Players select a Gym Challenge, prepare a team of three preconfigured Pokémon, receive a fixed allotment of recovery items, and battle two Gym Trainers before challenging the Gym Leader.
 
@@ -30,7 +30,7 @@ Each Gym Challenge is independent. There is no permanent character progression, 
 
 ### Design references and inspiration
 
-PokeChallenger should take inspiration from the gameplay presentation and user experience of PokeRogue, alongside the classic Pokémon Generation I–III games.
+PokéChallenger should take inspiration from the gameplay presentation and user experience of PokeRogue, alongside the classic Pokémon Generation I–III games.
 
 Use PokeRogue as a design reference for:
 - Clear and intuitive Pokémon battle interfaces (including the classic 2×2 battle-scene layout).
@@ -40,10 +40,10 @@ Use PokeRogue as a design reference for:
 - Effective presentation of Pokémon sprites, HP, moves and battle information.
 - Responsive and accessible gameplay interfaces.
 
-The objective is to identify useful design principles and adapt them to PokeChallenger's specific gameplay structure.
+The objective is to identify useful design principles and adapt them to PokéChallenger's specific gameplay structure.
 
 Important distinctions:
-- PokeChallenger is a standalone Gym Challenge simulator, not a roguelike.
+- PokéChallenger is a standalone Gym Challenge simulator, not a roguelike.
 - Do not implement PokeRogue's permanent progression, unlock systems, randomized run structure or unrelated gameplay mechanics.
 - The classic Pokémon Gym experience remains the primary gameplay reference.
 - Do not reproduce PokeRogue's branding, proprietary artwork or interface designs directly. Develop an original visual identity and interface appropriate to this project.
