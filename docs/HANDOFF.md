@@ -270,6 +270,16 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
 > without my go-ahead.
 ## 12. Current State (authoritative — supersedes §3's stage banner)
 
+**Visual redesign (DONE — "Pokeball Console"):** global token-level overhaul replacing the
+slate+gold theme: warm charcoal-violet surfaces, pokeball-red accent (#ff6062 / #e8454a),
+cream text, amber --color-warning (mid HP + warning notices — decoupled from the accent so
+caution states never read as brand red), rounder radii (8/12/18). Identity: CSS pokeball
+beside the title (.app-title::before), faint pokeball watermark (body::after data-URI SVG),
+red ambient glows + header seam, pokeball favicon. Interactive layer (hover/lift/transitions/
+entrance animations/type-tinted move buttons/17 type colors) deliberately unchanged.
+Music system: BUILT then REVERTED per user decision (092dcf9) — user-drop-in tracks rejected;
+game ships zero audio. If music returns, ask for a compliant source first.
+
 **UI overhaul pass 2 (in progress):** batch 1 (Pokédex / Trainer Account / Contact) is done
 and pushed — themed Pokédex (type-accent cards, halo detail panel, accent stat bars),
 segmented auth tabs + confirm-field visibility fix, class-based contact grid; 181 tests.

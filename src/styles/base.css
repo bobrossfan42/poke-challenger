@@ -1,23 +1,26 @@
 /* ============================================================
    Pokemon Battle Lab — Base: design tokens, reset, typography
-   Original visual identity: "lab console" theme — deep slate
-   panels, bright accent, monospace numerals for data.
+   Visual identity: "pokeball console" — warm charcoal-violet
+   surfaces, pokeball-red accent, cream text, mainline-menu
+   roundness. Interactive layer (hover highlights, transitions,
+   entrance animations) unchanged from the previous pass.
    ============================================================ */
 
 :root {
   /* Color palette */
-  --color-bg: #0f1420;
-  --color-bg-raised: #1a2233;
-  --color-panel: #202b40;
-  --color-panel-border: #33415e;
-  --color-text: #e8edf5;
-  --color-text-muted: #93a1b8;
-  --color-accent: #ffd166;
-  --color-accent-strong: #ffb703;
-  --color-accent-text: #221a00;
+  --color-bg: #17141d;
+  --color-bg-raised: #201c29;
+  --color-panel: #252030;
+  --color-panel-border: #3d3650;
+  --color-text: #f2eee7;
+  --color-text-muted: #a49cb2;
+  --color-accent: #ff6062; /* bright pokeball red — text, links, focus, glows */
+  --color-accent-strong: #e8454a; /* deep red — borders, gradient base */
+  --color-accent-text: #fff5f3; /* warm white — text on red buttons */
   --color-success: #4ade80;
   --color-danger: #f87171;
   --color-info: #60a5fa;
+  --color-warning: #fbbf24; /* amber — caution (mid HP, warnings) */
 
   /* Type badge colors — Generation III (17 types, no Fairy) */
   --type-normal: #a8a878;
@@ -38,11 +41,11 @@
   --type-dark: #705848;
   --type-steel: #b8b8d0;
 
-  /* Surfaces & gradients (game-console sheen) */
-  --color-bg-deep: #0a0e16;
-  --grad-panel: linear-gradient(180deg, #1e2739, #171e2d);
-  --grad-btn: linear-gradient(180deg, #2b3651, #212c42);
-  --grad-accent: linear-gradient(180deg, #ffdf8e, #ffb703);
+  /* Surfaces & gradients (warm console sheen) */
+  --color-bg-deep: #100e16;
+  --grad-panel: linear-gradient(180deg, #282233, #201b29);
+  --grad-btn: linear-gradient(180deg, #342d42, #282233);
+  --grad-accent: linear-gradient(180deg, #ff6a6c, #e04347);
 
   /* Spacing & shape */
   --space-1: 0.25rem;
@@ -51,15 +54,15 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px; /* mainline-menu roundness */
 
   /* Typography */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
 
-  --shadow-panel: 0 4px 16px rgb(0 0 0 / 0.35);
+  --shadow-panel: 0 6px 22px rgb(0 0 0 / 0.45);
 }
 
 *,
@@ -72,16 +75,13 @@ body {
   margin: 0;
   font-family: var(--font-body);
   background-color: var(--color-bg);
-  /* Faint dot grid — a subtle "console" texture under everything. */
-  background-image: radial-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1.6px);
-  background-size: 26px 26px;
   color: var(--color-text);
   line-height: 1.5;
 }
 
-/* Ambient layer: slow-drifting colored glows (gold + the gym-type warm
-   browns) behind all content. Fixed and pointer-events:none, so it never
-   affects layout, clicks, or scrolling content. */
+/* Ambient layer: slow-drifting red/coral glows behind all content. Fixed
+   and pointer-events:none, so it never affects layout, clicks, or
+   scrolling content. */
 body::before {
   content: '';
   position: fixed;
@@ -89,9 +89,34 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(36% 30% at 16% 20%, rgb(255 209 102 / 0.07), transparent 70%),
-    radial-gradient(42% 36% at 84% 28%, rgb(184 160 56 / 0.1), transparent 72%),
-    radial-gradient(55% 45% at 50% 100%, rgb(224 192 104 / 0.05), transparent 70%);
+    radial-gradient(36% 30% at 16% 20%, rgb(255 96 98 / 0.06), transparent 70%),
+    radial-gradient(42% 36% at 84% 28%, rgb(232 69 74 / 0.075), transparent 72%),
+    radial-gradient(55% 45% at 50% 100%, rgb(255 122 89 / 0.04), transparent 70%);
+}
+
+/* Pokeball watermark — a large, faint line-art pokeball anchored in the
+   bottom-right corner. Purely decorative; fixed + pointer-events:none. */
+body::after {
+  content: '';
+  position: fixed;
+  right: -14vmin;
+  bottom: -14vmin;
+  width: 62vmin;
+  height: 62vmin;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cg%20fill='none'%20stroke='%23ff6062'%20stroke-width='4'%3E%3Ccircle%20cx='50'%20cy='50'%20r='46'/%3E%3Cpath%20d='M4%2050h24M72%2050h24'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='14'/%3E%3C/g%3E%3Ccircle%20cx='50'%20cy='50'%20r='6'%20fill='%23ff6062'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+::selection {
+  background: rgb(255 96 98 / 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -24,7 +24,7 @@
   border-color: var(--color-accent);
   transform: translateY(-1px);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 4px 14px rgb(0 0 0 / 0.4),
-    0 0 14px rgb(255 209 102 / 0.18);
+    0 0 14px rgb(255 96 98 / 0.18);
 }
 
 .btn:active {
@@ -42,7 +42,7 @@
 .btn--primary:hover {
   filter: brightness(1.07);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 4px 16px rgb(0 0 0 / 0.4),
-    0 0 18px rgb(255 183 3 / 0.35);
+    0 0 18px rgb(232 69 74 / 0.35);
 }
 
 .btn--danger {
@@ -99,7 +99,7 @@
   border-color: var(--color-accent);
   transform: translateY(-2px);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 6px 18px rgb(0 0 0 / 0.45),
-    0 0 16px rgb(255 209 102 / 0.15);
+    0 0 16px rgb(255 96 98 / 0.16);
 }
 
 .card--selected {
@@ -224,7 +224,9 @@
   transition: width 0.3s;
 }
 
-.hp-bar__fill--mid { background: var(--color-accent); }
+/* Mid HP uses the warning amber — deliberately NOT the accent accent,
+   which is now pokeball red (same hue family as the low/danger fill). */
+.hp-bar__fill--mid { background: var(--color-warning); }
 .hp-bar__fill--low { background: var(--color-danger); }
 
 /* Damage trail (mainline look): a pale segment left behind by just-lost
@@ -451,9 +453,9 @@
 }
 
 .notice--warning {
-  background: rgb(255 209 102 / 0.1);
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  background: rgb(251 191 36 / 0.1);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
 }
 
 /* ---------- Item / team slots ---------- */
@@ -647,11 +649,12 @@
   height: 13px;
   border-radius: 50%;
   border: 1px solid rgb(0 0 0 / 0.65);
+  /* Classic pokeball pip: red top, dark band, cream base. */
   background: linear-gradient(
     to bottom,
-    var(--color-danger) 0 42%,
-    #16161a 42% 58%,
-    #f2f2f2 58% 100%
+    var(--color-accent-strong) 0 42%,
+    #17141d 42% 58%,
+    #efe9dd 58% 100%
   );
 }
 
