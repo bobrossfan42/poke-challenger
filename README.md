@@ -40,8 +40,9 @@ resource management across an entire challenge. Key features:
   id), email, and first/last login dates; passwords are never stored 
 - 4. Hugging Face — the Qwen-Image-2.1-Studio Space generated the project logo; see
   AI Tooling for the reason 
-- 5. AI-generated logo — shipped as `public/poke-challenger-logo.png`; the generation
-  prompt is recorded in AI Tooling 
+- 5. AI-generated logo — shipped as `public/poke-challenger-logo.png`, generated with
+  the [Qwen-Image-2.1-Studio Space](https://huggingface.co/spaces/xyzanonimous5/Qwen-Image-2.1-Studio)
+  on Hugging Face; the generation prompt is recorded in AI Tooling 
 - 6. Agentic harness (Codex) — development ran on the Pi Harness with local Qwen4
   after Codex free-plan limits; rationale in AI Tooling, per-stage prompt record in the
   Development Prompt Log 
