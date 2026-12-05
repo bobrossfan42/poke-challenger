@@ -234,7 +234,9 @@ describe('Battle Arena view — turn loop (regression)', () => {
     [...el.querySelectorAll('button')].find((b) =>
       b.textContent.includes('Begin Battle'),
     ).click();
-    expect(el.querySelector('.party-pokes'), 'single-mon trainers show no indicator').toBeNull();
+    // Single-Pokémon trainers still show their pip count — one pokeball.
+    expect(el.querySelectorAll('.party-pokes__ball').length).toBe(1);
+    expect(el.querySelectorAll('.party-pokes__ball--fainted').length).toBe(0);
 
     // Encounter 1 (Lass Dana) fields two Pokémon → two pips.
     resetChallenge();
@@ -261,6 +263,7 @@ describe('Battle Arena view — turn loop (regression)', () => {
     ).click();
 
     let sawFaintFrame = false;
+    let faintSide = null;
     for (let turn = 0; turn < 20 && !sawFaintFrame; turn++) {
       if (!clickFirstMoveButton()) {
         vi.advanceTimersByTime(8_000); // playback mid-reveal
@@ -272,20 +275,57 @@ describe('Battle Arena view — turn loop (regression)', () => {
         const faintQuads = [...el.querySelectorAll('.sprite-anim--faint')];
         if (faintQuads.length) {
           sawFaintFrame = true;
+          faintSide = faintQuads[0].dataset.side;
           for (const q of faintQuads) {
             expect(
               q.classList.contains('battle-quadrant--fainted'),
               'the instant-hide class must not mask the faint animation',
             ).toBe(false);
           }
+          // The banner must still show the CURRENT trainer during KO
+          // playback: the route advances the instant the battle ends, but
+          // the trainer's portrait/name must not flip mid-faint.
+          const bannerText = el.querySelector('.trainer-banner')?.textContent ?? '';
+          expect(bannerText, 'banner keeps the current trainer during playback').toContain(
+            'Milo',
+          );
+          expect(bannerText, 'banner must not flip to the next trainer').not.toContain('Dana');
           break;
         }
         if (!el.querySelector('.battle-scene')) break; // cut to destination
       }
       if (!el.querySelector('.battle-scene')) break;
-      vi.advanceTimersByTime(8_000);
     }
     expect(sawFaintFrame, 'a KO should occur within 20 turns').toBe(true);
+
+    // No redisplay: a beat after the faint frame, a STILL-fainted Pokémon
+    // must be hidden again — it may never pop back into view between
+    // frames (regression: the hide-suppression used to be a timed window,
+    // so the next frame redisplayed the fallen Pokémon before the cut).
+    if (faintSide) {
+      // Sample the whole post-faint window (next frame + playback end):
+      // whenever the battlefield is up and the fainted side still reads
+      // 0 HP, its sprite must be hidden — never redisplayed.
+      for (let k = 0; k < 12; k++) {
+        vi.advanceTimersByTime(150);
+        const scene = el.querySelector('.battle-scene');
+        if (!scene) break; // cut to destination — nothing left to check
+        const hpText =
+          el.querySelector(`.combatant-info--${faintSide} .combatant-info__hp`)?.textContent ??
+          '';
+        if (hpText.startsWith('0 /')) {
+          const quad = scene.querySelector(`.battle-quadrant[data-side="${faintSide}"]`);
+          // Hidden = persistent hide class OR mid-fade animation class.
+          // Neither = the redisplay bug (fully visible fallen Pokémon).
+          expect(
+            quad &&
+              (quad.classList.contains('battle-quadrant--fainted') ||
+                quad.classList.contains('sprite-anim--faint')),
+            'a fainted Pokémon must not redisplay between frames',
+          ).toBe(true);
+        }
+      }
+    }
   });
 
   it('opens the Switch and Bag panels from the action row', () => {

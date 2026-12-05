@@ -65,6 +65,11 @@ export function createBattleController({ seed, onChange } = {}) {
     // Presentation cues for the most recent action batch (fire-and-forget:
     // the view decorates with CSS animations; the engine never waits).
     pendingCues: [],
+    // The encounter this controller's current battle belongs to. Pinned at
+    // startBattle: the store's live encounter advances the MOMENT the
+    // battle ends, but playback must keep showing THIS trainer's banner
+    // until the KO presentation completes.
+    battleEncounter: null,
   };
 
   function notify() {
@@ -124,6 +129,11 @@ export function createBattleController({ seed, onChange } = {}) {
 
     const encounter = getCurrentEncounter();
     if (!encounter) throw new Error('No current encounter');
+
+    // Pin the trainer whose battle this is: the store's encounter index
+    // advances when the battle ends, and the banner must not flip to the
+    // next trainer mid-KO-playback.
+    state.battleEncounter = encounter;
 
     state.battle = new Battle({
       playerTeam: ch.team,

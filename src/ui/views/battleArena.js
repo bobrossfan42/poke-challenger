@@ -58,12 +58,14 @@ let playback = null;
 let playbackEnabled = true;
 
 /**
- * Sides whose faint animation is currently playing. The persistent
- * `battle-quadrant--fainted` class hides the sprite instantly — while a
- * faint cue is animating, it must NOT be applied, or the animation is
- * masked (the sprite would vanish before the fade is visible).
+ * The side whose faint animation is playing on the CURRENT frame render.
+ * The persistent `battle-quadrant--fainted` class hides the sprite
+ * instantly — on the faint frame itself it must not be applied, or the
+ * fade animation is masked. It is a per-render flag, NOT a timed window:
+ * every later frame re-applies the hide, so a fainted Pokémon can never
+ * redisplay between frames.
  */
-const faintAnimating = new Set();
+let faintCueSide = null;
 
 /** Test hook: disable frame-by-frame playback (instant final renders). */
 export function setPlaybackEnabled(enabled) {
@@ -107,7 +109,7 @@ export function renderBattleArena(el) {
     controllerFor = challenge;
     lastPlayedBatch = -1; // fresh controller → fresh cue-batch counter
     playback = null;
-    faintAnimating.clear();
+    faintCueSide = null;
   }
 
   const s = controller.getState();
@@ -198,11 +200,17 @@ function renderBattle(s) {
   const snap = frame ? frame.snapshot : s.snapshot;
   const messages = frame ? frame.messages : s.messages;
 
-  if (s.encounter) {
+  if (s.encounter || s.battleEncounter) {
     // Party pips live in the trainer banner (tied to the portrait), and
     // must track the playback frame so a pip greys as the KO reveals.
+    // The banner shows the PINNED battle encounter: the store's live
+    // encounter advances the instant the battle ends, and must not flip
+    // to the next trainer mid-KO-playback.
     wrap.appendChild(
-      renderTrainerBanner(s.encounter, (frame ? frame.snapshot : snap).opponentParty),
+      renderTrainerBanner(
+        s.battleEncounter ?? s.encounter,
+        (frame ? frame.snapshot : snap).opponentParty,
+      ),
     );
   }
 
@@ -274,8 +282,8 @@ function renderTrainerBanner(enc, party) {
       : `Gym Trainer ${enc.index} of the route.`;
   text.appendChild(sub);
   // Classic party indicators (mainline style): pokeball pips under the
-  // trainer's name — greyed out for fainted team members. Hidden for
-  // single-Pokémon trainers and on the intro screen (no party yet).
+  // trainer's name — one per opponent Pokémon, greyed out when fainted.
+  // Absent on the intro screen (no party yet).
   const pokes = renderPartyPokes(party);
   if (pokes) text.appendChild(pokes);
   banner.appendChild(text);
@@ -300,7 +308,7 @@ function renderScene(snap) {
   // the persisted state must carry it too (otherwise the sprite pops
   // back to life on the next frame/screen). EXCEPT while its faint
   // animation is playing — the instant-hide class would mask the fade.
-  if (snap.opponent.fainted && !faintAnimating.has('opponent')) {
+  if (snap.opponent.fainted && faintCueSide !== 'opponent') {
     oppSprite.classList.add('battle-quadrant--fainted');
   }
   oppSprite.appendChild(
@@ -311,7 +319,7 @@ function renderScene(snap) {
   const playerSprite = document.createElement('div');
   playerSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--player';
   playerSprite.dataset.side = 'player';
-  if (snap.player.fainted && !faintAnimating.has('player')) {
+  if (snap.player.fainted && faintCueSide !== 'player') {
     playerSprite.classList.add('battle-quadrant--fainted');
   }
   playerSprite.appendChild(
@@ -337,7 +345,7 @@ function renderScene(snap) {
  * Hidden for single-Pokémon trainers (the games don't show pips there).
  */
 function renderPartyPokes(party) {
-  if (!Array.isArray(party) || party.length < 2) return null;
+  if (!Array.isArray(party) || party.length === 0) return null;
   const row = document.createElement('div');
   row.className = 'party-pokes';
   row.setAttribute('aria-label', `Opponent party: ${party.length} Pokémon`);
@@ -436,18 +444,17 @@ function schedulePlayback(timeline, el) {
     window.setTimeout(() => {
       if (!playback || playback.batch !== timeline.batch) return; // superseded
       const cue = frame.event ? eventToCue(frame.event) : null;
-      // Mark the faint BEFORE rendering: the persistent instant-hide class
-      // must not mask this frame's faint animation (see faintAnimating).
-      if (cue?.kind === 'faint') faintAnimating.add(cue.side);
+      // Suppress the instant-hide class for THIS render only, so the faint
+      // fade is visible; every later frame re-hides the sprite (no
+      // redisplay between frames).
+      if (cue?.kind === 'faint') faintCueSide = cue.side;
       playback.index = i;
       renderBattleArena(el);
+      faintCueSide = null;
       // Apply this frame's animation cue to the freshly rendered scene.
       if (cue) {
         const scene = el.querySelector('.battle-scene');
         if (scene) applyCueToScene(scene, cue);
-      }
-      if (cue?.kind === 'faint') {
-        window.setTimeout(() => faintAnimating.delete(cue.side), cueSpanMs(cue));
       }
     }, t);
   });
