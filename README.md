@@ -241,6 +241,13 @@ Prompts used at each development stage and their outcomes are documented here as
   device-local ledger) and the SDK is never downloaded (lazy chunks). `firebase.json` wires
   Hosting (`dist/`, SPA rewrite, asset cache headers) and the Firestore rules. Suite: 206
   tests (7 new Firebase-layer tests against a mocked SDK), build green.
+- **Phase 5 LIVE:** Firebase project `poke-project-6e537` connected — web app registered via
+  the CLI, config in the uncommitted `.env`, Email/Password Auth enabled, owner-only Firestore
+  rules deployed, and the app hosted at **https://poke-project-6e537.web.app** (smoke-tested:
+  root, logo, sprites, SPA rewrite all 200). Sign-in / register / password-reset run against
+  Firebase Auth; the badge ledger and run history sync to `users/{uid}` with a one-time
+  device→cloud migration on first sign-in. The test suite stays gate-deterministic via
+  `tests/setup.js` regardless of local `.env`. Suite: 206 tests.
 
 ## Notes
 
