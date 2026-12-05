@@ -20,7 +20,7 @@
  */
 
 import { notice } from '../../components/notice.js';
-import { typeBadges } from '../../components/typeBadge.js';
+import { typeBadges, GEN3_TYPES } from '../../components/typeBadge.js';
 import { hpBar } from '../../components/hpBar.js';
 import { pokemonSprite } from '../../data/sprites.js';
 import { trainerSpriteUrl } from '../../data/trainerSprites.js';
@@ -543,6 +543,14 @@ function renderMoves(b) {
     const btn = document.createElement('button');
     btn.className = 'btn move-btn';
     btn.dataset.slug = m.slug;
+    // Mainline-style type-tinted move buttons: only when the move's type
+    // maps to one of the 17 Gen III type colors (typeless/Struggle moves
+    // keep the neutral panel look).
+    const typeKey = String(m.type ?? '').toLowerCase();
+    if (GEN3_TYPES.includes(typeKey)) {
+      btn.classList.add('move-btn--typed');
+      btn.style.setProperty('--move-type', `var(--type-${typeKey})`);
+    }
     if (m.pp <= 0) btn.disabled = true;
 
     const label = document.createElement('span');

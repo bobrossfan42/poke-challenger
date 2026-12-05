@@ -33,6 +33,35 @@ function moveButtonCount() {
   return document.querySelectorAll('.move-btn').length;
 }
 
+describe('Battle Arena view — type-tinted move buttons', () => {
+  let el;
+
+  beforeEach(() => {
+    resetChallenge();
+    setPlaybackEnabled(false);
+    document.body.innerHTML = '';
+    el = document.createElement('section');
+    document.body.appendChild(el);
+  });
+
+  it('tints every move button with its Gen III type color', () => {
+    // Bulbasaur lead: vinewhip/sleeppowder (Grass) + tackle/growl (Normal)
+    // — all four moves map to Gen III type colors.
+    startChallenge('pewter', [1, 7, 25]);
+    renderBattleArena(el);
+    [...el.querySelectorAll('button')]
+      .find((b) => b.textContent.includes('Begin Battle'))
+      .click();
+
+    const buttons = [...el.querySelectorAll('.move-btn')];
+    expect(buttons).toHaveLength(4);
+    for (const btn of buttons) {
+      expect(btn.classList.contains('move-btn--typed')).toBe(true);
+      expect(btn.style.getPropertyValue('--move-type')).toContain('--type-');
+    }
+  });
+});
+
 describe('Gym Selection view — challenge card', () => {
   let el;
 
