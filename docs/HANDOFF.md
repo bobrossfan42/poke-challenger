@@ -330,6 +330,10 @@ optimistic cache; `whenSynced()`), loginPage (real credential flow, mapped error
 reset email, config-aware copy), `firebase.json` (hosting + rules), `tests/firebase.test.js`
 (7 tests, mocked SDK, both gates). Gate off = pre-Phase-5 behavior exactly; SDK chunks are
 lazy so unconfigured builds never download them. 206 tests.
+**Config status (2026-12-05):** project id `poke-project-6e537` known — pinned in
+`.firebaserc`; `.env` staged with the project id only (the other five vars left empty on
+purpose: placeholder strings would trip the gate with fake creds). Gate stays OFF until the
+five real values from the console `firebaseConfig` snippet land; then deploy rules + hosting.
 **Rebrand to PokéChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
 256px, transparent), favicon, footer tagline, package name, and all doc references updated;
 the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to
