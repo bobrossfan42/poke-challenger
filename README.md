@@ -1,7 +1,7 @@
-# PokéChallenger
+PokéChallenger
 
-**Student:** Anthony Huang  
-**Live demo:** https://poke-project-6e537.web.app · **Repository:** https://github.com/bobrossfan42/poke-challenger
+Student: Anthony Huang  
+Live demo: https://poke-project-6e537.web.app · Repository: https://github.com/bobrossfan42/poke-challenger
 
 A browser-based Pokémon Gym Challenge simulator: pick a Gym, prepare a team of three,
 manage a limited supply of recovery items, and battle two Gym Trainers before challenging
@@ -9,10 +9,10 @@ the Gym Leader for their badge.
 
 ## Project Overview
 
-PokéChallenger is a standalone, replayable Gym simulator built on **Generation III
-(FireRed/LeafGreen) battle mechanics**, **Generation V (Black/White) animated sprites**,
-and the **original 151 Pokémon**. It solves the problem of experiencing a faithful,
-self-contained Gym Challenge in the browser: no installs, no ROMs, no emulator — a
+PokéChallenger is a standalone, replayable Gym simulator built on Generation III
+(FireRed/LeafGreen) battle mechanics, Generation V (Black/White) animated sprites,
+and the original 151 Pokémon. It solves the problem of experiencing a faithful,
+self-contained Pokémon gym battle in the browser: no installs, no old consoles, no ROMs, no emulator — a
 complete route from team preparation to badge award.
 
 Gameplay centers on team composition, type matchups, move selection, battle strategy, and
@@ -26,38 +26,30 @@ resource management across an entire challenge. Key features:
 - Pokédex with search and type filtering across all 151 species
 - Firebase Authentication and Firestore: accounts plus per-user badge ledger and run
   history synced across devices
-- A badge ledger where victories stack (the Brock ×55 case) and a running challenge
+- A badge ledger where victories stack and a running challenge
   history
 
-Each Gym Challenge is independent — no permanent progression between challenges. The app
-is verified by 210 automated tests.
 
 ## Assignment Requirements
 
-- **1. Three pages** — Login (Trainer Account), Main Project (Gym Selection, Team
-  Preparation, Battle Arena, Results, Pokédex), and Contact ✓
-- **2. Firebase Authentication** — account creation, sign-in, password reset; live on the
-  demo URL above ✓
-- **3. Save user information** — Firestore `users/{uid}` records the user id (document
-  id), email, and first/last login dates; passwords are never stored ✓
-- **4. Hugging Face** — the Qwen-Image-2.1-Studio Space generated the project logo; see
-  AI Tooling for the reason ✓
-- **5. AI-generated logo** — shipped as `public/poke-challenger-logo.png`; the generation
-  prompt is recorded verbatim in AI Tooling ✓
-- **6. Agentic harness (Codex)** — development ran on the Pi Harness with local Qwen4
+- 1. Three pages — Login (Trainer Account), Main Project (Gym Selection, Team
+  Preparation, Battle Arena, Results, Pokédex), and Contact 
+- 2. Firebase Authentication — account creation, sign-in, password reset; live on the
+  demo URL above 
+- 3. Save user information — Firestore `users/{uid}` records the user id (document
+  id), email, and first/last login dates; passwords are never stored 
+- 4. Hugging Face — the Qwen-Image-2.1-Studio Space generated the project logo; see
+  AI Tooling for the reason 
+- 5. AI-generated logo — shipped as `public/poke-challenger-logo.png`; the generation
+  prompt is recorded in AI Tooling 
+- 6. Agentic harness (Codex) — development ran on the Pi Harness with local Qwen4
   after Codex free-plan limits; rationale in AI Tooling, per-stage prompt record in the
-  Development Prompt Log ✓
-- **7. Git and GitHub** — public repository with regular commits; no secrets, tokens, or
-  `.env` files committed ✓
-- **8. Ollama (optional)** — not used; the local-AI need is met by Qwen4 on the Basalt
-  engine (AI Tooling) ✓
-- **9. n8n (optional)** — not used ✓
-- **README requirements** — title and student name, idea and problem solved, tools list,
-  HF Space and reason, logo prompts, per-stage prompts with outcomes, problems and
-  solutions, Ollama/n8n information, and run instructions: all in this file ✓
-- **Submission requirements** — complete project files ✓ · working Firebase login ✓ ·
-  working Hugging Face feature (logo generation) ✓ · logo generated ✓ · this README ✓ ·
-  public repository link ✓ · demo video (≤4 min mp4): in progress, final phase
+  Development Prompt Log 
+- 7. Git and GitHub — public repository with regular commits; no secrets, tokens, or
+  `.env` files committed 
+- 8. Ollama (optional) — not used; the local-AI need is met by Qwen4 on the Basalt
+  engine (AI Tooling) 
+- 9. n8n (optional) — not used 
 
 ## AI Tooling & Assignment Compliance
 
@@ -100,7 +92,6 @@ what was used, and — where a tool was substituted — why.
   resources (VRAM-friendly). The per-stage record of what each development step
   created, changed, or fixed is the [Development Prompt Log](#development-prompt-log)
   and the [Development Log](#development-log) below.
-- **n8n (req 9 — optional):** not used.
 
 ## Technologies
 
