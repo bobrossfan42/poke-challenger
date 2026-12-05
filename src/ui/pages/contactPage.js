@@ -34,10 +34,8 @@ export function renderContactPage(el) {
     <h1>About &amp; Contact</h1>
     <p>PokéChallenger is a browser-based Gym Challenge simulator with
     Generation III battle mechanics. Built as a course project with
-    vanilla JavaScript, Vite, and Firebase. Development was not merely
-    AI-assisted: it was done purely through a local LLM —
-    <strong>Qwen 4-35B-A3B</strong> — running on-device, with no cloud AI
-    services in the loop.</p>
+    vanilla JavaScript, Vite, and Firebase. Development was done with
+    local AI — <strong>Qwen 4-35B-A3B</strong> — running on-device.</p>
   `;
   page.appendChild(heading);
 
