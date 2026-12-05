@@ -565,14 +565,30 @@
 @media (prefers-reduced-motion: no-preference) {
   .battle-quadrant--sprite { will-change: transform, filter; }
 
-  /* Attacker lunges toward the foe. */
-  .sprite-anim--lunge.sprite-anim--player { animation: pbl-lunge-right 0.35s ease-out; }
-  .sprite-anim--lunge.sprite-anim--opponent { animation: pbl-lunge-left 0.35s ease-out; }
+  /* Attacker lunges toward the foe — a committed hop with wind-up and
+  settle, deliberately larger than idle motion so it reads clearly against
+  the looping BW gifs. */
+  .sprite-anim--lunge.sprite-anim--player { animation: pbl-lunge-right 0.55s ease-out; }
+  .sprite-anim--lunge.sprite-anim--opponent { animation: pbl-lunge-left 0.55s ease-out; }
 
-  /* Defender shakes; super-effective hits shake harder. */
-  .sprite-anim--hit { animation: pbl-shake 0.4s ease-in-out; }
-  .sprite-anim--hit.sprite-anim--super { animation: pbl-shake-hard 0.5s ease-in-out; }
-  .sprite-anim--hit.sprite-anim--weak { animation: pbl-shake-soft 0.3s ease-in-out; }
+  /* Defender shakes AND flashes (official-games damage blink): two
+  animations on one element — shake + opacity flicker. Super-effective hits
+  shake harder; the flash is the same in every case. */
+  .sprite-anim--hit {
+    animation:
+      pbl-shake 0.45s ease-in-out,
+      pbl-damage-flash 0.5s linear;
+  }
+  .sprite-anim--hit.sprite-anim--super {
+    animation:
+      pbl-shake-hard 0.55s ease-in-out,
+      pbl-damage-flash 0.5s linear;
+  }
+  .sprite-anim--hit.sprite-anim--weak {
+    animation:
+      pbl-shake-soft 0.35s ease-in-out,
+      pbl-damage-flash 0.5s linear;
+  }
 
   /* Critical hit: bright flash. */
   .sprite-anim--crit { animation: pbl-crit-flash 0.45s ease-out; }
@@ -593,13 +609,34 @@
   /* Sturdy: held-ground jolt. */
   .sprite-anim--sturdy { animation: pbl-sturdy-jolt 0.35s ease-out; }
 
+  /* Lunge: brief wind-up away from the foe, then a long committed hop
+  toward it with slight overshoot and settle (~40px amplitude — unmistakable
+  beside idle GIF loops). */
   @keyframes pbl-lunge-right {
-    30% { transform: translate(14px, -6px); }
-    100% { transform: translate(0, 0); }
+    15% { transform: translate(-10px, 0) scale(0.97); }
+    40% { transform: translate(38px, -12px) scale(1.09); }
+    60% { transform: translate(26px, -5px) scale(1.03); }
+    80% { transform: translate(8px, 0) scale(1.01); }
+    100% { transform: translate(0, 0) scale(1); }
   }
   @keyframes pbl-lunge-left {
-    30% { transform: translate(-14px, -6px); }
-    100% { transform: translate(0, 0); }
+    15% { transform: translate(10px, 0) scale(0.97); }
+    40% { transform: translate(-38px, -12px) scale(1.09); }
+    60% { transform: translate(-26px, -5px) scale(1.03); }
+    80% { transform: translate(-8px, 0) scale(1.01); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  /* Official-games-style damage blink: rapid opacity flicker layered on
+  top of the shake — the struck sprite appears to flash in and out. */
+  @keyframes pbl-damage-flash {
+    0% { opacity: 1; }
+    16% { opacity: 0.15; }
+    32% { opacity: 1; }
+    48% { opacity: 0.15; }
+    64% { opacity: 1; }
+    80% { opacity: 0.3; }
+    100% { opacity: 1; }
   }
   @keyframes pbl-shake {
     20%, 60% { transform: translateX(-6px); }

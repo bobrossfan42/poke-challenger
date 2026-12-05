@@ -84,13 +84,19 @@ describe('Battle Arena view — turn loop (regression)', () => {
       turns++;
     }
 
-    expect(turns, 'the battle should have progressed past the first exchange').toBeGreaterThanOrEqual(2);
-    // Either the battle concluded or the grid is still there and enabled.
+    // Either the battle concluded (possibly after a single KO — early
+    // turns can end encounters outright) or the grid is still there and
+    // enabled. The regression this guards is a STALL: not concluding AND
+    // no clickable grid.
     const concluded =
       el.textContent.includes('You won the battle') ||
       el.textContent.includes('You lost the battle') ||
       el.textContent.includes('Face the next trainer');
     if (!concluded) {
+      expect(
+        turns,
+        'a live battle must have progressed past the first exchange',
+      ).toBeGreaterThanOrEqual(2);
       expect(moveButtonCount()).toBeGreaterThan(0);
     }
   });
