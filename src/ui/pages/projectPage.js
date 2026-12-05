@@ -27,11 +27,16 @@ export function renderProjectPage(el, view) {
 
   el.appendChild(renderSubNav(view));
 
+  const target = SUB_VIEWS.find((v) => v.key === view) ?? SUB_VIEWS[0];
+
   const content = document.createElement('section');
   content.id = 'project-view';
+  // Per-view root class: lets styles scope one-shot entrance animations to
+  // static views (e.g. .view--gym) without replaying them on frequent
+  // re-renders (the battle arena re-renders every playback frame).
+  content.classList.add(`view--${target.key}`);
   el.appendChild(content);
 
-  const target = SUB_VIEWS.find((v) => v.key === view) ?? SUB_VIEWS[0];
   target.render(content);
 }
 

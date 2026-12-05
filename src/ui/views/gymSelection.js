@@ -1,14 +1,22 @@
 /**
- * Gym Selection view (Phase 4.6) — data-driven from the gym registry.
+ * Gym Selection view (Phase 4.6, restyled in the playtest-polish pass) —
+ * data-driven from the gym registry.
  *
  * Gyms come from src/data/gyms/ (registered at startup); nothing about a
  * gym is hardcoded here. Today the registry ships one gym (Pewter); future
  * gyms appear automatically as configs are added.
+ *
+ * Each gym renders as a centered "challenge card" themed to the gym's
+ * type(s): a type-gradient banner, the Leader's portrait, the badge the
+ * route awards (original vector art — see components/gymBadgeArt.js), and
+ * the route/supply summary.
  */
 
 import { GYM_IDS } from '../../data/gyms/index.js';
 import { getGymConfig, getChallenge } from '../../state/challenge.js';
 import { typeBadge } from '../../components/typeBadge.js';
+import { gymBadgeArt } from '../../components/gymBadgeArt.js';
+import { trainerSpriteUrl } from '../../data/trainerSprites.js';
 import { notice } from '../../components/notice.js';
 import { navigate, ROUTES } from '../router.js';
 
@@ -31,65 +39,127 @@ export function renderGymSelection(el) {
       notice('A Gym Challenge is already in progress — continue it from the Battle Arena.', 'info'),
     );
     const resume = document.createElement('button');
-    resume.className = 'btn btn--primary';
-    resume.style.marginBottom = '1rem';
+    resume.className = 'btn btn--primary gym-resume';
     resume.textContent = 'Continue Challenge →';
     resume.addEventListener('click', () => navigate(ROUTES.PROJECT_BATTLE));
     el.appendChild(resume);
   }
 
-  const grid = document.createElement('div');
-  grid.className = 'card-grid';
+  const list = document.createElement('div');
+  list.className = 'gym-list';
 
   for (const gymId of GYM_IDS) {
     const gym = getGymConfig(gymId);
     if (!gym) continue;
-
-    const card = document.createElement('article');
-    card.className = 'card';
-
-    const title = document.createElement('h3');
-    title.textContent = gym.gym.name;
-    card.appendChild(title);
-
-    // Specialty badge.
-    const badges = document.createElement('div');
-    badges.className = 'type-badges';
-    badges.appendChild(typeBadge(gym.gym.specialty.toLowerCase()));
-    card.appendChild(badges);
-
-    const desc = document.createElement('p');
-    desc.className = 'muted';
-    desc.textContent = gym.gym.description;
-    card.appendChild(desc);
-
-    const meta = document.createElement('p');
-    meta.className = 'data-mono';
-    meta.style.fontSize = '0.8rem';
-    const trainers = gym.encounters.filter((e) => e.kind === 'trainer').length;
-    meta.textContent =
-      `${gym.gym.leader.name}, ${gym.gym.leader.title} · ` +
-      `${trainers} Gym Trainers + Leader · badge: ${gym.gym.badge}`;
-    card.appendChild(meta);
-
-    const pool = document.createElement('p');
-    pool.className = 'muted';
-    pool.style.fontSize = '0.8rem';
-    pool.textContent = `Selection pool: ${gym.playerPool.length} Pokémon · ` +
-      `items: ${gym.itemAllotment.map((a) => `${a.quantity}× ${a.item}`).join(', ')}`;
-    card.appendChild(pool);
-
-    const footer = document.createElement('div');
-    footer.className = 'card__footer';
-    const btn = document.createElement('button');
-    btn.className = 'btn btn--primary';
-    btn.textContent = active ? 'New challenge (restarts)' : 'Start Challenge';
-    btn.addEventListener('click', () => navigate(ROUTES.PROJECT_PREPARE));
-    footer.appendChild(btn);
-    card.appendChild(footer);
-
-    grid.appendChild(card);
+    list.appendChild(renderGymCard(gym, Boolean(active)));
   }
 
-  el.appendChild(grid);
+  el.appendChild(list);
+}
+
+/**
+ * One centered Gym Challenge card: type-themed banner, Leader portrait,
+ * reward badge art, route summary, and the challenge CTA.
+ */
+function renderGymCard(gym, hasActiveChallenge) {
+  const specialty = gym.gym.specialty.toLowerCase();
+  const card = document.createElement('article');
+  card.className = `gym-card gym-card--${specialty}`;
+
+  /* ---------- banner: city + name + specialty badge ---------- */
+  const banner = document.createElement('header');
+  banner.className = 'gym-card__banner';
+
+  const city = document.createElement('span');
+  city.className = 'gym-card__city';
+  city.textContent = `${gym.gym.city} · ${gym.gym.specialty} Gym`;
+  banner.appendChild(city);
+
+  const title = document.createElement('h2');
+  title.className = 'gym-card__title';
+  title.textContent = gym.gym.name;
+  banner.appendChild(title);
+
+  const badges = document.createElement('div');
+  badges.className = 'type-badges gym-card__badges';
+  badges.appendChild(typeBadge(specialty));
+  banner.appendChild(badges);
+
+  card.appendChild(banner);
+
+  /* ---------- body: Leader portrait + reward badge ---------- */
+  const body = document.createElement('div');
+  body.className = 'gym-card__body';
+
+  const leaderEnc = gym.encounters.find((e) => e.kind === 'leader');
+  const leaderSprite = leaderEnc?.trainer?.sprite;
+
+  const leader = document.createElement('div');
+  leader.className = 'gym-card__leader';
+  if (leaderSprite) {
+    const frame = document.createElement('div');
+    frame.className = 'gym-card__portrait-frame';
+    const img = document.createElement('img');
+    img.className = 'gym-card__portrait';
+    img.src = trainerSpriteUrl(leaderSprite);
+    img.alt = `${gym.gym.leader.name}, ${gym.gym.leader.title}`;
+    frame.appendChild(img);
+    leader.appendChild(frame);
+  }
+  const leaderInfo = document.createElement('div');
+  leaderInfo.className = 'gym-card__leader-info';
+  const leaderName = document.createElement('span');
+  leaderName.className = 'gym-card__leader-name';
+  leaderName.textContent = gym.gym.leader.name;
+  leaderInfo.appendChild(leaderName);
+  const leaderTitle = document.createElement('span');
+  leaderTitle.className = 'gym-card__leader-title muted';
+  leaderTitle.textContent = gym.gym.leader.title;
+  leaderInfo.appendChild(leaderTitle);
+  leader.appendChild(leaderInfo);
+  body.appendChild(leader);
+
+  const badgeWrap = document.createElement('div');
+  badgeWrap.className = 'gym-card__badge-wrap';
+  badgeWrap.appendChild(gymBadgeArt(gym.gym.badge));
+  const badgeName = document.createElement('span');
+  badgeName.className = 'gym-card__badge-name';
+  badgeName.textContent = gym.gym.badge;
+  badgeWrap.appendChild(badgeName);
+  body.appendChild(badgeWrap);
+
+  card.appendChild(body);
+
+  /* ---------- summary ---------- */
+  const desc = document.createElement('p');
+  desc.className = 'gym-card__desc muted';
+  desc.textContent = gym.gym.description;
+  card.appendChild(desc);
+
+  const trainers = gym.encounters.filter((e) => e.kind === 'trainer').length;
+  const meta = document.createElement('p');
+  meta.className = 'gym-card__meta data-mono';
+  meta.textContent =
+    `${trainers} Gym Trainers + Leader · badge: ${gym.gym.badge}`;
+  card.appendChild(meta);
+
+  const pool = document.createElement('p');
+  pool.className = 'gym-card__pool muted';
+  pool.textContent = `Selection pool: ${gym.playerPool.length} Pokémon · ` +
+    `items: ${gym.itemAllotment.map((a) => `${a.quantity}× ${a.item}`).join(', ')}`;
+  card.appendChild(pool);
+
+  /* ---------- CTA ---------- */
+  const footer = document.createElement('footer');
+  footer.className = 'gym-card__footer';
+  const btn = document.createElement('button');
+  btn.className = 'btn btn--primary gym-card__cta';
+  btn.textContent = hasActiveChallenge
+    ? 'New challenge (restarts)'
+    : 'Start Challenge';
+  btn.addEventListener('click', () => navigate(ROUTES.PROJECT_PREPARE));
+  footer.appendChild(btn);
+  card.appendChild(footer);
+
+  return card;
 }

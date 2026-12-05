@@ -16,6 +16,7 @@ import {
   startChallenge,
 } from '../src/state/challenge.js';
 import { renderBattleArena, setPlaybackEnabled } from '../src/ui/views/battleArena.js';
+import { renderGymSelection } from '../src/ui/views/gymSelection.js';
 
 registerAllGyms();
 
@@ -31,6 +32,61 @@ function clickFirstMoveButton() {
 function moveButtonCount() {
   return document.querySelectorAll('.move-btn').length;
 }
+
+describe('Gym Selection view — challenge card', () => {
+  let el;
+
+  beforeEach(() => {
+    resetChallenge();
+    document.body.innerHTML = '';
+    el = document.createElement('section');
+    document.body.appendChild(el);
+  });
+
+  it('renders the centered Pewter card with badge art, leader portrait and CTA', () => {
+    renderGymSelection(el);
+
+    expect(el.querySelector('.gym-list')).toBeTruthy();
+    const card = el.querySelector('.gym-card');
+    expect(card).toBeTruthy();
+    expect(card.classList.contains('gym-card--rock')).toBe(true);
+    expect(card.querySelector('.gym-card__title').textContent).toBe('Pewter Gym Challenge');
+    expect(card.querySelector('.gym-card__city').textContent).toContain('Pewter City');
+
+    // Reward badge art + name.
+    expect(card.querySelector('.gym-badge svg')).toBeTruthy();
+    expect(card.querySelector('.gym-card__badge-name').textContent).toBe('Boulder Badge');
+
+    // Brock's FRLG portrait.
+    const portrait = card.querySelector('.gym-card__portrait');
+    expect(portrait).toBeTruthy();
+    expect(portrait.getAttribute('src') ?? portrait.getAttribute('src')).toContain('brock');
+
+    // Route summary reflects the two-trainer route.
+    expect(card.querySelector('.gym-card__meta').textContent).toContain(
+      '2 Gym Trainers + Leader',
+    );
+
+    // CTA navigates to Team Preparation.
+    const cta = [...card.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Start Challenge'),
+    );
+    expect(cta).toBeTruthy();
+    cta.click();
+    expect(window.location.hash).toContain('/project/prepare');
+  });
+
+  it('offers a restart CTA + continue banner when a challenge is active', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    renderGymSelection(el);
+
+    expect(el.querySelector('.notice')).toBeTruthy();
+    const cta = [...el.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('New challenge'),
+    );
+    expect(cta).toBeTruthy();
+  });
+});
 
 describe('Battle Arena view — turn loop (regression)', () => {
   let el;
