@@ -1,0 +1,18 @@
+{
+  "name": "pokemon-battle-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser-based Pokémon Gym Challenge simulator with Generation III battle mechanics.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
