@@ -8,6 +8,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { registerAllGyms } from '../src/data/gyms/index.js';
 import {
   beginEncounter,
@@ -267,6 +268,18 @@ describe('Gym Selection view — challenge card', () => {
       b.textContent.includes('New challenge'),
     );
     expect(cta).toBeTruthy();
+  });
+
+  it('the allotment chip row respects the gym card horizontal inset (source guard)', () => {
+    // happy-dom does not load the app stylesheet, so computed padding cannot
+    // be asserted from the DOM. This guards the convention at the source
+    // level: .gym-card has no padding of its own (the banner is full-bleed),
+    // so every direct-child section — including the allotment chips — must
+    // carry the shared horizontal inset or it visibly misaligns.
+    const css = readFileSync('src/styles/components.css', 'utf8'); // vitest cwd = project root
+    const rule = css.match(/\.gym-card__stock\s*\{([^}]*)\}/);
+    expect(rule, '.gym-card__stock rule missing from components.css').toBeTruthy();
+    expect(rule[1]).toMatch(/padding:\s*0\s+var\(--space-4\)/);
   });
 });
 

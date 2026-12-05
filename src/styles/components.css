@@ -1332,5 +1332,9 @@
 }
 
 .gym-card__stock {
+  /* Direct child of .gym-card (which has no padding of its own — the banner
+     is full-bleed), so it must carry the same horizontal inset as the other
+     card sections (.gym-card__desc/__meta/__pool/__footer). */
+  padding: 0 var(--space-4);
   margin-bottom: var(--space-3);
 }
