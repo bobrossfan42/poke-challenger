@@ -12,10 +12,19 @@ describe('eventToMessage', () => {
   });
 
   it('formats type-effectiveness feedback', () => {
-    expect(eventToMessage({ type: 'damage', effectiveness: 2 })).toBe("It's super effective!");
-    expect(eventToMessage({ type: 'damage', effectiveness: 4 })).toBe("It's super effective!");
-    expect(eventToMessage({ type: 'damage', effectiveness: 0.5 })).toBe("It's not very effective…");
-    expect(eventToMessage({ type: 'damage', effectiveness: 1 })).toBeNull();
+    expect(
+      eventToMessage({ type: 'damage', name: 'Geodude', damage: 23, effectiveness: 2 }),
+    ).toBe("It's super effective! Geodude took 23 HP.");
+    expect(
+      eventToMessage({ type: 'damage', name: 'Geodude', damage: 40, effectiveness: 4 }),
+    ).toBe("It's super effective! Geodude took 40 HP.");
+    expect(
+      eventToMessage({ type: 'damage', name: 'Geodude', damage: 7, effectiveness: 0.5 }),
+    ).toBe("It's not very effective… Geodude took 7 HP.");
+    // Neutral hits now report the damage number too.
+    expect(
+      eventToMessage({ type: 'damage', name: 'Geodude', damage: 12, effectiveness: 1 }),
+    ).toBe('Geodude took 12 HP.');
   });
 
   it('formats status conditions with mainline labels', () => {

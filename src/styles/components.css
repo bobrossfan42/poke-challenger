@@ -177,6 +177,7 @@
 /* ---------- HP bars ---------- */
 
 .hp-bar {
+  position: relative;
   height: 10px;
   border-radius: 999px;
   background: var(--color-bg);
@@ -185,6 +186,8 @@
 }
 
 .hp-bar__fill {
+  position: relative;
+  z-index: 1;
   height: 100%;
   border-radius: 999px;
   background: var(--color-success);
@@ -193,6 +196,23 @@
 
 .hp-bar__fill--mid { background: var(--color-accent); }
 .hp-bar__fill--low { background: var(--color-danger); }
+
+/* Damage trail (mainline look): a pale segment left behind by just-lost
+   HP, draining a beat after the fill. Only ever present while animating. */
+.hp-bar__trail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--color-danger);
+  opacity: 0.55;
+  transition: width 0.55s ease 0.35s; /* delayed catch-up drain */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-bar__fill,
+  .hp-bar__trail { transition: none; }
+}
 
 /* ---------- Battle arena: classic 2x2 battle scene ---------- */
 

@@ -56,10 +56,13 @@ export function eventToMessage(event, ctx = {}) {
       return `${event.name} used ${moveName(event.move)}!`;
 
     case 'damage': {
+      // Every hit reports the post-calculation HP loss alongside the
+      // effectiveness call.
+      const took = `${event.name} took ${event.damage} HP.`;
       const eff = event.effectiveness;
-      if (eff >= 2) return "It's super effective!";
-      if (eff > 0 && eff < 1) return "It's not very effective…";
-      return null;
+      if (eff >= 2) return `It's super effective! ${took}`;
+      if (eff > 0 && eff < 1) return `It's not very effective… ${took}`;
+      return took;
     }
 
     case 'critical':
@@ -143,7 +146,7 @@ export function eventToMessage(event, ctx = {}) {
     }
 
     case 'recoil':
-      return `${event.name} is hurt by recoil!`;
+      return `${event.name} took ${event.amount} HP from recoil!`;
 
     case 'flinch':
       return `${event.name} flinched!`;

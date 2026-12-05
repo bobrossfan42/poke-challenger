@@ -339,7 +339,9 @@ function renderCombatantPanel(c, side) {
   panel.appendChild(row);
 
   panel.appendChild(typeBadges(c.types));
-  panel.appendChild(hpBar(c.hp, c.maxHp));
+  panel.appendChild(
+    hpBar(c.hp, c.maxHp, { key: `combatant-${side}-${c.speciesId}` }),
+  );
 
   const hpText = document.createElement('div');
   hpText.className = 'combatant-info__hp data-mono';
@@ -589,7 +591,7 @@ function renderPartyPicker(onPick, opts = {}) {
       nameRow.appendChild(badge);
     }
     info.appendChild(nameRow);
-    info.appendChild(hpBar(mon.hp, mon.maxHp));
+    info.appendChild(hpBar(mon.hp, mon.maxHp, { key: `party-${mon.speciesId}` }));
     const hp = document.createElement('span');
     hp.className = 'data-mono muted';
     hp.style.fontSize = '0.75rem';
@@ -744,7 +746,9 @@ function renderIntermission(s) {
       nameRow.appendChild(badge);
     }
     info.appendChild(nameRow);
-    info.appendChild(hpBar(mon.hp, mon.maxHp));
+    info.appendChild(
+      hpBar(mon.hp, mon.maxHp, { key: `intermission-${mon.speciesId}` }),
+    );
     const hp = document.createElement('span');
     hp.className = 'data-mono muted';
     hp.style.fontSize = '0.75rem';
