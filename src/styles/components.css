@@ -614,8 +614,9 @@
   /* Critical hit: a violent rocking slam (motion only, no flash). */
   .sprite-anim--crit { animation: pbl-crit-slam 0.55s ease-in-out; }
 
-  /* Faint: fade + drop out of the scene. */
-  .sprite-anim--faint { animation: pbl-faint 0.8s ease-in forwards; }
+  /* Faint: slow fade + drop out of the scene (matches the 1000ms cue span
+     so the KO beat has room to breathe). */
+  .sprite-anim--faint { animation: pbl-faint 0.95s ease-in forwards; }
 
   /* Switch: slide in from the side. */
   .sprite-anim--slideIn.sprite-anim--player { animation: pbl-slide-up 0.4s ease-out; }

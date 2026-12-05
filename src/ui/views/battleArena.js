@@ -103,17 +103,14 @@ export function renderBattleArena(el) {
 
   const s = controller.getState();
 
-  // Battle-end screens cut directly (the resolution phase plays its own
-  // KO sequence from cues — see below).
-  if (s.phase === 'intermission' || s.phase === 'challengeOver') playback = null;
-
   // Turn-timeline playback: reveal the resolved turn exchange-by-exchange.
+  // This includes battle-ENDING turns — the KO must play out on the field
+  // (strike → faint → beat) before cutting to the destination screen.
   const canPlay =
     playbackEnabled &&
     !prefersReducedMotion() &&
     s.timeline &&
-    s.timeline.batch !== playbackBatch &&
-    (s.phase === 'fighting' || s.phase === 'mustSwitch');
+    s.timeline.batch !== playbackBatch;
   if (canPlay) {
     playbackBatch = s.timeline.batch;
     lastPlayedBatch = s.cueBatch; // cues play per-frame, not via playCues
@@ -130,42 +127,21 @@ export function renderBattleArena(el) {
       el.appendChild(renderBattle(s));
       break;
     case 'intermission':
-    case 'challengeOver': {
-      // The final KO must play out on the field — attacker's strike, the
-      // faint, the beat — BEFORE cutting to the next screen. If the
-      // ending action's cues haven't been played yet, hold the battle
-      // scene and let the sequence resolve first.
-      const unresolved = (s.pendingCues?.length ?? 0) > 0 && s.cueBatch !== lastPlayedBatch;
-      if (unresolved && !prefersReducedMotion()) {
-        el.appendChild(renderResolving(s, el));
+    case 'challengeOver':
+      // While the ending turn's timeline plays, keep the battlefield up;
+      // once it resolves, cut to the destination screen.
+      if (playbackActive(s)) {
+        el.appendChild(renderBattle(s));
       } else {
         el.appendChild(s.phase === 'intermission' ? renderIntermission(s) : renderChallengeOver(s));
       }
       break;
-    }
   }
 }
 
-/**
- * Phase: battle-resolution. Renders the frozen final battlefield, plays
- * the unplayed cue sequence (strike → faint → beat), then re-renders into
- * the real intermission / challenge-over screen once it resolves.
- */
-function renderResolving(s, el) {
-  const wrap = document.createElement('div');
-  if (s.encounter) wrap.appendChild(renderTrainerBanner(s.encounter));
-
-  const scene = renderScene(s.snapshot);
-  wrap.appendChild(scene);
-  wrap.appendChild(renderLog(s.messages));
-  playCues(scene, s);
-
-  // Total cue timeline (sequential spans) plus a closing beat, then cut
-  // to the destination screen.
-  const total = (s.pendingCues ?? []).reduce((ms, cue) => ms + cueSpanMs(cue), 0);
-  window.setTimeout(() => renderBattleArena(el), total + 600);
-
-  return wrap;
+/** True while a resolved turn is being revealed frame-by-frame. */
+function playbackActive(s) {
+  return !!playback && !!s.timeline && playback.batch === s.timeline.batch;
 }
 
 /* -------------------- phase: intro -------------------- */
@@ -385,33 +361,48 @@ function currentPlaybackFrame(s) {
   return s.timeline.frames[playback.index] ?? null;
 }
 
+/** Brief beat between the click and the first frame (registers the input). */
+const PRE_BEAT_MS = 160;
+
+/** Span a frame owns on screen: its own event's cue duration. */
+function frameSpanMs(frame) {
+  const cue = frame.event ? eventToCue(frame.event) : null;
+  return cue ? cueSpanMs(cue) : 380; // message-only beats get a short slot
+}
+
 /**
- * Reveal a resolved turn frame-by-frame: each frame is shown for its
- * cue's span (so HP drops and log lines land in engine order — one
- * exchange at a time), then the final controller state takes over.
+ * Reveal a resolved turn frame-by-frame: the pre-turn state shows for a
+ * brief beat, then each frame plays for ITS OWN span (so the lunge
+ * completes before the reaction, the faint has room to breathe) and HP /
+ * log lines land in engine order — one exchange at a time. When the
+ * timeline resolves, the final controller state takes over.
  */
 function schedulePlayback(timeline, el) {
-  let t = 0;
+  let t = PRE_BEAT_MS;
   timeline.frames.forEach((frame, i) => {
     if (i === 0) return; // frame 0 renders immediately with the kickoff
-    const cue = frame.event ? eventToCue(frame.event) : null;
-    t += cue ? cueSpanMs(cue) : 380; // message-only beats get a short slot
+    // Frame i-1 owns the screen until now: accumulate ITS span. (Frame 0
+    // is the pre-turn state — the PRE beat already covers its screen time.)
+    if (i > 1) t += frameSpanMs(timeline.frames[i - 1]);
     window.setTimeout(() => {
       if (!playback || playback.batch !== timeline.batch) return; // superseded
       playback.index = i;
       renderBattleArena(el);
       // Apply this frame's animation cue to the freshly rendered scene.
+      const cue = frame.event ? eventToCue(frame.event) : null;
       if (cue) {
         const scene = el.querySelector('.battle-scene');
         if (scene) applyCueToScene(scene, cue);
       }
     }, t);
   });
+  // The last frame keeps the screen for its own span, plus a closing beat.
+  const last = timeline.frames[timeline.frames.length - 1];
   window.setTimeout(() => {
     if (!playback || playback.batch !== timeline.batch) return;
     playback = null; // playback done → final state renders (controls return)
     renderBattleArena(el);
-  }, t + 350);
+  }, t + frameSpanMs(last) + 300);
 }
 
 function renderCombatantPanel(c, side) {

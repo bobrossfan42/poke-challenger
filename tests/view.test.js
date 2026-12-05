@@ -146,9 +146,11 @@ describe('Battle Arena view — turn loop (regression)', () => {
       expect(mid, 'log grows as frames reveal').toBeGreaterThan(before.lines);
 
       // After the full timeline: controls return and the screen matches
-      // the engine's resolved state.
+      // the engine's resolved state (or the battle ended → destination).
       vi.advanceTimersByTime(20_000);
-      const ended = /You (won|lost) the battle/.test(el.textContent);
+      const ended =
+        /You (won|lost) the battle/.test(el.textContent) ||
+        !el.querySelector('.battle-scene');
       if (!ended) {
         expect(moveButtonCount(), 'move grid returns after playback').toBeGreaterThan(0);
         expect(
@@ -170,46 +172,51 @@ describe('Battle Arena view — turn loop (regression)', () => {
 
   it('holds the battlefield to play the final KO before cutting screens', () => {
     vi.useFakeTimers();
+    setPlaybackEnabled(true); // the ending now plays through the timeline too
     startChallenge('pewter', [1, 7, 25]);
     renderBattleArena(el);
     [...el.querySelectorAll('button')].find((b) =>
       b.textContent.includes('Begin Battle'),
     ).click();
 
-    // Play turns until the first battle resolves.
+    // Play turns until the battlefield cuts to the destination screen.
+    // Every click starts a timeline playback; advance past it before the
+    // next click (controls are disabled mid-playback by design).
     let ended = false;
-    for (let i = 0; i < 40 && !ended; i++) {
-      if (/You (won|lost) the battle/.test(el.textContent)) {
-        ended = true;
+    for (let i = 0; i < 60 && !ended; i++) {
+      if (!el.querySelector('.battle-scene')) {
+        ended = true; // already cut to the destination screen
         break;
       }
       const forced = [...el.querySelectorAll('.party-row')].find((b) => !b.disabled);
       if (forced && el.textContent.includes('choose a replacement')) {
         forced.click();
+        vi.advanceTimersByTime(8_000);
         continue;
       }
       if (!clickFirstMoveButton()) {
-        ended = true;
-        break;
+        // No enabled move button: playback in progress — let it finish.
+        vi.advanceTimersByTime(8_000);
+        continue;
       }
+      // Right after the click (this turn — possibly the battle-ending KO):
+      // the sequence plays on the FIELD; the next screen must not appear.
+      expect(
+        el.querySelector('.battle-scene'),
+        'battlefield holds while the turn plays out',
+      ).toBeTruthy();
+      expect(
+        el.textContent,
+        'next-trainer screen must not appear before playback resolves',
+      ).not.toContain('Face the next trainer');
+      vi.advanceTimersByTime(8_000);
     }
-    expect(ended, 'the battle should resolve within 40 clicks').toBe(true);
+    expect(ended, 'the battle should resolve within 60 turns').toBe(true);
 
-    // The KO sequence must be playing on the FIELD — the next screen must
-    // NOT have appeared yet, even though the controller already finished.
-    expect(el.querySelector('.battle-scene'), 'battlefield should still be on screen').toBeTruthy();
-    expect(
-      el.textContent,
-      'next-trainer screen must not appear before the KO plays out',
-    ).not.toContain('Face the next trainer');
-
-    // Advance past the resolution timeline (cues + closing beat).
-    vi.advanceTimersByTime(15_000);
-
-    // Now the scene cuts to the destination screen.
+    // The scene has now cut to the destination screen.
     expect(
       el.querySelector('.battle-scene'),
-      'battlefield should be replaced once the KO sequence resolves',
+      'battlefield should be replaced once playback resolves',
     ).toBeNull();
     expect(el.querySelector('.btn')).toBeTruthy();
   });

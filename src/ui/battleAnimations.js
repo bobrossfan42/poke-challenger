@@ -74,7 +74,10 @@ export function cueClass(cue) {
 export function cueSpanMs(cue) {
   switch (cue.kind) {
     case 'lunge':
-      return 480; // impact hold resolves; the settle tail may overlap
+      // Full lunge duration (0.65s): the strike must COMPLETE before the
+      // defender's reaction frame — overlapping reads as "both attack at
+      // the same time".
+      return 660;
     case 'hit':
       if (cue.strength === 'super') return 480;
       if (cue.strength === 'weak') return 360;
@@ -82,7 +85,9 @@ export function cueSpanMs(cue) {
     case 'crit':
       return 520;
     case 'faint':
-      return 850; // the faint animation holds its end state
+      // The faint animation (0.95s) plus a closing beat — a KO needs
+      // room to breathe; rushing it was reads as "the bar never updated".
+      return 1000;
     case 'slideIn':
       return 450;
     default:
