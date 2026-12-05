@@ -95,7 +95,12 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  vi.unstubAllEnvs();
+  // Re-pin the gate OFF (as tests/setup.js does) instead of unstubbing to
+  // the ambient `.env`, which now carries real config and would flip the
+  // gate ON mid-file after a gate-on test.
+  for (const key of ENV_KEYS) {
+    vi.stubEnv(key, '');
+  }
 });
 
 describe('gate off (no Firebase config)', () => {
