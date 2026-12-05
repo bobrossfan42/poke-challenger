@@ -67,7 +67,8 @@ what was used, and — where a tool was substituted — why.
   model above. Pi fulfills the same requirement — prompt-per-stage agentic development
   instead of one mega-prompt — with the advantage of running entirely on local
   resources (VRAM-friendly). The per-stage record of what each development step
-  created, changed, or fixed is the [Development Log](#development-log) below.
+  created, changed, or fixed is the [Development Prompt Log](#development-prompt-log)
+  and the [Development Log](#development-log) below.
 - **n8n (req 9 — optional):** not used.
 
 ## Project Structure
@@ -285,6 +286,77 @@ Prompts used at each development stage and their outcomes are documented here as
   shape/size checks; reads closed, owner reviews in console). With Firebase unconfigured
   the form says so honestly instead of faking success. Removed the two developer-facing
   blue status notes (auth form, feedback panel). Suite: 209 tests.
+
+## Development Prompt Log
+
+Paraphrased essences of the significant prompts issued to the agentic harness across
+development (not verbatim): the phase-driven prompts that ushered in each stage of
+change, and the playtest-driven prompts that addressed issues found while playing.
+Each entry is followed by what the harness created, changed, or fixed.
+
+### Phase-driven prompts
+
+- **Scaffold (Phase 1).** *Essence:* stand up the three-page app — login, main project,
+  contact — with hash routing, shared shell navigation, and client-side validation on a
+  common token system.
+  *Outcome:* router, shell, and all three pages with validation; the design tokens in
+  `base.css` that every later pass reuses.
+- **Data pipeline (Phase 2).** *Essence:* build build-time scripts that produce the
+  151-species Pokédex dataset, the Gen V animated sprite set, and a Gen III move catalog
+  from external sources, with the runtime never calling external APIs.
+  *Outcome:* fetch scripts and JSON datasets; sprite, item, and trainer asset trees.
+- **Battle engine (Phase 3).** *Essence:* implement Gen III battle mechanics — damage
+  formula, type chart, statuses, stat stages, items — verified against external
+  references, rejecting unsupported mechanics loudly instead of approximating them.
+  *Outcome:* engine modules plus fidelity corrections, including move-value drift fixed
+  in the dataset and the pipeline together.
+- **Gym Challenge (Phase 4).** *Essence:* build the challenge route — two Gym Trainers,
+  then the Leader — with player-controlled deployment order, an animation-gating battle
+  controller, and results/badge flow.
+  *Outcome:* challenge store, arena and results views, identity-guarded controller.
+- **UI overhaul.** *Essence:* restyle the app into one consistent console-like look with
+  type-tinted move buttons and between-battle polish; every item reference carries its
+  sprite.
+  *Outcome:* component CSS overhaul passes; deployment-order controls; item-sprite audit.
+- **Arena scenery.** *Essence:* add layered, specialty-keyed gym backdrops with parallax
+  and phase-seeded decorative loops; platforms align to sprites by construction and never
+  move with cue animations; all motion decorative and reduced-motion aware.
+  *Outcome:* the `gymSceneArt` module, DOM platforms inside the sprite quadrants,
+  sprite-targeted cue animations with a source-level regression guard.
+- **Rebrand & ledger.** *Essence:* rebrand to PokéChallenger with the accented name and
+  the AI-generated emblem; add a badge ledger and run-history store behind a swappable
+  backend interface.
+  *Outcome:* full rebrand sweep, transparent-logo pipeline fix, history store with the
+  badge case on the account page.
+- **Firebase (Phase 5).** *Essence:* connect Firebase behind a config gate — Auth
+  sessions, Firestore-backed history with a one-time device-to-cloud migration,
+  owner-only security rules, and a hosted deployment.
+  *Outcome:* gated session/history/feedback layers, deployed rules and hosting, and
+  mocked-SDK tests covering both gate states.
+
+### Playtest-driven prompts
+
+- **“Platforms don’t sit under the sprites and drift when the scene rescales.”**
+  *Outcome:* platforms rebuilt as DOM children of the sprite quadrants — alignment by
+  construction, immune to SVG scaling.
+- **“The floor and platforms move with the Pokémon during hit and lunge cues.”**
+  *Outcome:* cue animations retargeted to the sprite image; platforms, shadows, and
+  backdrop stay planted; a source-level guard prevents regression.
+- **“The logo renders inside a light box instead of on transparency.”**
+  *Outcome:* diagnosed a baked-in checkerboard in the source PNG; alpha-keyed, trimmed,
+  and re-emitted a true-transparent logo.
+- **“An open tab shows a hybrid of old and new styles and loses the gym card.”**
+  *Outcome:* traced to a stale HMR session; the hard-refresh runbook is documented in
+  HANDOFF.
+- **“The login button renders as an unlabeled nub.”**
+  *Outcome:* the submit button carries its label from first render and shares a size row
+  with the reset button.
+- **“The feedback form claims success but sends nothing.”**
+  *Outcome:* real Firestore delivery with an honest unconfigured path; the fake success
+  message removed.
+- **“A move is missing a verified secondary effect.”** *(Psybeam’s confusion)*
+  *Outcome:* verified against four references, wired into the catalog, and pinned by a
+  descriptor test.
 
 ## Notes
 
