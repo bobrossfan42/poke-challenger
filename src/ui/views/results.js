@@ -12,6 +12,7 @@ import { hpBar } from '../../components/hpBar.js';
 import { notice } from '../../components/notice.js';
 import { pokemonSprite } from '../../data/sprites.js';
 import { itemDisplay } from '../../data/items.js';
+import { gymBadgeArt } from '../../components/gymBadgeArt.js';
 import { navigate, ROUTES } from '../router.js';
 
 const STATUS_LABELS = { psn: 'PSN', brn: 'BRN', par: 'PAR', slp: 'SLP', frz: 'FRZ' };
@@ -56,6 +57,18 @@ export function renderResults(el) {
     ),
   );
 
+  // Victory moment: the earned badge, front and center.
+  if (won && gym) {
+    const badgeWrap = document.createElement('div');
+    badgeWrap.className = 'results-badge';
+    badgeWrap.appendChild(gymBadgeArt(gym.gym.badge));
+    const cap = document.createElement('p');
+    cap.className = 'results-badge__caption';
+    cap.textContent = `${gym.gym.badge} earned — the ${gym.gym.name} route is complete.`;
+    badgeWrap.appendChild(cap);
+    el.appendChild(badgeWrap);
+  }
+
   // Route record.
   const panel = document.createElement('div');
   panel.className = 'panel';
@@ -72,7 +85,8 @@ export function renderResults(el) {
     li.textContent =
       `${r.kind === 'leader' ? 'Gym Leader' : `Trainer ${r.index}`} — ${r.trainer}: ` +
       (r.won ? 'defeated ✓' : 'defeat ✗');
-    if (!r.won) li.classList.add('results-list__loss');
+    if (r.won) li.classList.add('results-list__win');
+    else li.classList.add('results-list__loss');
     list.appendChild(li);
   }
   if (!challenge.results.length) {
@@ -147,7 +161,21 @@ export function renderResults(el) {
     const display = itemDisplay(slug);
     const chip = document.createElement('div');
     chip.className = 'team-slot team-slot--filled';
-    chip.textContent = `${display?.name ?? slug} ×${qty}`;
+    if (display) {
+      const img = document.createElement('img');
+      img.src = display.spriteUrl;
+      img.alt = display.name;
+      img.loading = 'lazy';
+      img.addEventListener(
+        'error',
+        () => {
+          img.src = display.fallbackUrl;
+        },
+        { once: true },
+      );
+      chip.appendChild(img);
+    }
+    chip.appendChild(document.createTextNode(`${display?.name ?? slug} ×${qty}`));
     row.appendChild(chip);
   }
   if (!any) {

@@ -823,6 +823,10 @@
   color: var(--color-danger);
 }
 
+.results-list__win {
+  color: var(--color-success);
+}
+
 .card--fainted {
   opacity: 0.6;
 }
@@ -1172,4 +1176,130 @@
 
 .move-btn--typed:disabled {
   filter: grayscale(0.7);
+}
+
+/* ---------- Between-battle screens: intermission / results / preparation ---------- */
+
+/* Intermission: two-panel layout (team condition | recovery bag) that
+   stacks on narrow screens. */
+.intermission-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 860px) {
+  .intermission-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.intermission-panel h2 {
+  margin-bottom: var(--space-1);
+}
+
+.intermission-panel > p {
+  font-size: 0.82rem;
+}
+
+/* Read-only status rows (intermission): no hover affordance, no pointer. */
+.party-row--static {
+  cursor: default;
+}
+
+.party-row--static:hover {
+  border-color: var(--color-panel-border);
+}
+
+/* Bag stock chips: icon + name + count at a glance. */
+.bag-stock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.bag-stock__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.3rem var(--space-2);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.03);
+  font-size: 0.8rem;
+}
+
+.bag-stock__chip img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+/* Item-use rows: item icon → target mon sprite, both carrying art. */
+.bag-row--use {
+  flex-wrap: wrap;
+}
+
+.bag-row__sprite--mon {
+  width: 40px;
+  height: 40px;
+}
+
+.bag-row--use .bag-row__info strong {
+  display: block;
+}
+
+.bag-row--use .bag-row__info small {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.intermission-next {
+  width: 100%;
+  padding-block: var(--space-3);
+}
+
+/* Results: victory badge moment. */
+.results-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.results-badge--inline {
+  margin: 0 0 var(--space-4);
+}
+
+.results-badge__caption {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+
+/* Preparation: base-stats line on pool cards (facts only). */
+.pool-card__stats {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  margin: 0.15rem 0 0.35rem;
+}
+
+/* Entrance animations for static views — scoped by .view--{key} so they
+   never replay on battle-arena re-renders. */
+@media (prefers-reduced-motion: no-preference) {
+  .view--prepare .page-heading,
+  .view--results .page-heading {
+    animation: pbl-rise-in 0.45s ease-out both;
+  }
+
+  .view--prepare .card-grid,
+  .view--results .card-grid {
+    animation: pbl-rise-in 0.5s ease-out 0.1s both;
+  }
 }

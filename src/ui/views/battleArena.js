@@ -26,7 +26,8 @@ import { pokemonSprite } from '../../data/sprites.js';
 import { trainerSpriteUrl } from '../../data/trainerSprites.js';
 import { itemDisplay } from '../../data/items.js';
 import { getMove } from '../../engine/moveCatalog.js';
-import { getChallenge, resetChallenge } from '../../state/challenge.js';
+import { getChallenge, getGymConfig, resetChallenge } from '../../state/challenge.js';
+import { gymBadgeArt } from '../../components/gymBadgeArt.js';
 import { createBattleController } from '../battleController.js';
 import {
   cueClass,
@@ -864,6 +865,7 @@ function openEtherPicker(row, b, onUse) {
 
 function renderIntermission(s) {
   const wrap = document.createElement('div');
+  wrap.className = 'intermission';
 
   wrap.appendChild(
     notice(
@@ -872,27 +874,36 @@ function renderIntermission(s) {
     ),
   );
 
-  const panel = document.createElement('div');
-  panel.className = 'panel';
+  const grid = document.createElement('div');
+  grid.className = 'intermission-grid';
+
+  /* ---------- left panel: party condition ---------- */
+  const partyPanel = document.createElement('div');
+  partyPanel.className = 'panel intermission-panel';
+
   const h = document.createElement('h2');
   h.textContent = 'Tend to your team';
-  panel.appendChild(h);
+  partyPanel.appendChild(h);
 
   const p = document.createElement('p');
   p.className = 'muted';
-  p.textContent = 'Optional: use items between battles. The next trainer is waiting.';
-  panel.appendChild(p);
+  p.textContent =
+    'Condition carries into the next battle — HP, PP, and statuses persist (spec §2.4).';
+  partyPanel.appendChild(p);
 
-  // Party status (read-only).
   const statusList = document.createElement('div');
   statusList.className = 'party-list';
   s.challenge.team.forEach((mon) => {
     const row = document.createElement('div');
     row.className = 'party-row party-row--static';
+    if (mon.fainted) row.classList.add('party-row--fainted');
+
     const img = pokemonSprite(mon.speciesId, { alt: mon.name, className: 'party-row__sprite' });
     row.appendChild(img);
+
     const info = document.createElement('div');
     info.className = 'party-row__info';
+
     const nameRow = document.createElement('div');
     const strong = document.createElement('strong');
     strong.textContent = mon.name;
@@ -903,23 +914,71 @@ function renderIntermission(s) {
       badge.textContent = STATUS_LABELS[mon.status] ?? mon.status.toUpperCase();
       nameRow.appendChild(badge);
     }
+    nameRow.appendChild(typeBadges(mon.types));
     info.appendChild(nameRow);
-    info.appendChild(
-      hpBar(mon.hp, mon.maxHp, { key: `intermission-${mon.speciesId}` }),
-    );
+
+    info.appendChild(hpBar(mon.hp, mon.maxHp, { key: `intermission-${mon.speciesId}` }));
+
+    const ppNow = mon.moves.reduce((sum, m) => sum + m.pp, 0);
+    const ppMax = mon.moves.reduce((sum, m) => sum + m.maxPp, 0);
     const hp = document.createElement('span');
     hp.className = 'data-mono muted';
     hp.style.fontSize = '0.75rem';
-    hp.textContent = mon.fainted ? 'Fainted' : `${mon.hp}/${mon.maxHp} HP`;
+    hp.textContent = mon.fainted
+      ? 'Fainted'
+      : `${mon.hp}/${mon.maxHp} HP · ${ppNow}/${ppMax} PP`;
     info.appendChild(hp);
+
     row.appendChild(info);
     statusList.appendChild(row);
   });
-  panel.appendChild(statusList);
+  partyPanel.appendChild(statusList);
+  grid.appendChild(partyPanel);
 
-  // Item uses that make sense right now.
-  const healPanel = document.createElement('div');
-  healPanel.className = 'bag-list';
+  /* ---------- right panel: recovery bag ---------- */
+  const bagPanel = document.createElement('div');
+  bagPanel.className = 'panel intermission-panel';
+
+  const h2 = document.createElement('h2');
+  h2.textContent = 'Recovery bag';
+  bagPanel.appendChild(h2);
+
+  const p2 = document.createElement('p');
+  p2.className = 'muted';
+  p2.textContent = 'Fixed allotment for the whole route — no refills (spec §2.5).';
+  bagPanel.appendChild(p2);
+
+  // Stock chips: icon + name + count at a glance.
+  const stock = document.createElement('div');
+  stock.className = 'bag-stock';
+  for (const [slug, qty] of Object.entries(s.challenge.inventory)) {
+    if (qty <= 0) continue;
+    const display = itemDisplay(slug);
+    const chip = document.createElement('span');
+    chip.className = 'bag-stock__chip';
+    chip.title = display?.description ?? '';
+    if (display) {
+      const chipImg = document.createElement('img');
+      chipImg.src = display.spriteUrl;
+      chipImg.alt = display.name;
+      chipImg.loading = 'lazy';
+      chipImg.addEventListener(
+        'error',
+        () => {
+          chipImg.src = display.fallbackUrl;
+        },
+        { once: true },
+      );
+      chip.appendChild(chipImg);
+    }
+    chip.appendChild(document.createTextNode(`${display?.name ?? slug} ×${qty}`));
+    stock.appendChild(chip);
+  }
+  bagPanel.appendChild(stock);
+
+  // Concrete uses: item icon → target mon sprite, both carrying sprites.
+  const useList = document.createElement('div');
+  useList.className = 'bag-list';
   let offered = 0;
   for (const [slug, qty] of Object.entries(s.challenge.inventory)) {
     if (qty <= 0) continue;
@@ -929,34 +988,73 @@ function renderIntermission(s) {
       if ((slug === 'potion' || slug === 'superpotion') && mon.hp >= mon.maxHp) return;
       if (slug === 'fullheal' && !mon.status) return;
       offered++;
+
       const row = document.createElement('div');
-      row.className = 'bag-row';
-      const label = document.createElement('span');
-      label.textContent = `${display?.name ?? slug} → ${mon.name}`;
-      row.appendChild(label);
+      row.className = 'bag-row bag-row--use';
+
+      if (display) {
+        const itemImg = document.createElement('img');
+        itemImg.className = 'bag-row__sprite';
+        itemImg.src = display.spriteUrl;
+        itemImg.alt = display.name;
+        itemImg.loading = 'lazy';
+        itemImg.addEventListener(
+          'error',
+          () => {
+            itemImg.src = display.fallbackUrl;
+          },
+          { once: true },
+        );
+        row.appendChild(itemImg);
+      }
+
+      const monImg = pokemonSprite(mon.speciesId, {
+        alt: mon.name,
+        className: 'bag-row__sprite bag-row__sprite--mon',
+      });
+      row.appendChild(monImg);
+
+      const info = document.createElement('div');
+      info.className = 'bag-row__info';
+      const line1 = document.createElement('strong');
+      line1.textContent = `${display?.name ?? slug} → ${mon.name}`;
+      info.appendChild(line1);
+      const line2 = document.createElement('small');
+      line2.className = 'muted';
+      const statusLabel = mon.status
+        ? ` · ${STATUS_LABELS[mon.status] ?? mon.status.toUpperCase()}`
+        : '';
+      line2.textContent = `${mon.hp}/${mon.maxHp} HP${statusLabel}`;
+      info.appendChild(line2);
+      row.appendChild(info);
+
       const btn = document.createElement('button');
-      btn.className = 'btn';
+      btn.className = 'btn btn--small';
       btn.textContent = 'Use';
       btn.addEventListener('click', () => controller.healBetweenEncounters(slug, i));
       row.appendChild(btn);
-      healPanel.appendChild(row);
+
+      useList.appendChild(row);
     });
   }
   if (!offered) {
-    const p2 = document.createElement('p');
-    p2.className = 'muted';
-    p2.textContent = 'No item uses recommended right now — your team is in good shape.';
-    healPanel.appendChild(p2);
+    const p3 = document.createElement('p');
+    p3.className = 'muted';
+    p3.textContent = 'No item uses right now — your team is in good shape.';
+    useList.appendChild(p3);
   }
-  panel.appendChild(healPanel);
+  bagPanel.appendChild(useList);
+  grid.appendChild(bagPanel);
 
+  wrap.appendChild(grid);
+
+  // Route continues.
   const next = document.createElement('button');
-  next.className = 'btn btn--primary';
+  next.className = 'btn btn--primary intermission-next';
   next.textContent = 'Face the next trainer →';
   next.addEventListener('click', () => controller.continueRoute());
-  panel.appendChild(next);
+  wrap.appendChild(next);
 
-  wrap.appendChild(panel);
   return wrap;
 }
 
@@ -977,6 +1075,21 @@ function renderChallengeOver(s) {
 
   const panel = document.createElement('div');
   panel.className = 'panel';
+
+  // Victory moment: the earned badge, front and center.
+  if (won) {
+    const gym = getGymConfig(s.challenge.gymId);
+    if (gym) {
+      const badgeWrap = document.createElement('div');
+      badgeWrap.className = 'results-badge results-badge--inline';
+      badgeWrap.appendChild(gymBadgeArt(gym.gym.badge));
+      const cap = document.createElement('p');
+      cap.className = 'results-badge__caption';
+      cap.textContent = `${gym.gym.badge} earned — challenge complete.`;
+      badgeWrap.appendChild(cap);
+      panel.appendChild(badgeWrap);
+    }
+  }
 
   const summary = document.createElement('ul');
   for (const r of s.challenge.results) {

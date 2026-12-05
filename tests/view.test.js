@@ -12,11 +12,14 @@ import { registerAllGyms } from '../src/data/gyms/index.js';
 import {
   beginEncounter,
   getChallenge,
+  recordEncounterResult,
   resetChallenge,
   startChallenge,
 } from '../src/state/challenge.js';
 import { renderBattleArena, setPlaybackEnabled } from '../src/ui/views/battleArena.js';
 import { renderGymSelection } from '../src/ui/views/gymSelection.js';
+import { renderPreparation } from '../src/ui/views/preparation.js';
+import { renderResults } from '../src/ui/views/results.js';
 
 registerAllGyms();
 
@@ -59,6 +62,110 @@ describe('Battle Arena view — type-tinted move buttons', () => {
       expect(btn.classList.contains('move-btn--typed')).toBe(true);
       expect(btn.style.getPropertyValue('--move-type')).toContain('--type-');
     }
+  });
+});
+
+describe('Between-battle screens — intermission / results / preparation', () => {
+  let el;
+
+  beforeEach(() => {
+    resetChallenge();
+    setPlaybackEnabled(false); // instant renders, no timers
+    document.body.innerHTML = '';
+    el = document.createElement('section');
+    el.id = 'project-view';
+    document.body.appendChild(el);
+  });
+
+  it('intermission: two-panel layout, sprite-carrying bag rows, party condition', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    renderBattleArena(el);
+    [...el.querySelectorAll('button')]
+      .find((b) => b.textContent.includes('Begin Battle'))
+      .click();
+
+    // Fight Youngster Milo (two Pokémon) to the intermission, handling
+    // forced switches the same way the turn-loop test does.
+    for (let i = 0; i < 120 && !el.querySelector('.intermission'); i++) {
+      if (clickFirstMoveButton()) continue;
+      const forced = [...el.querySelectorAll('.party-row')].find(
+        (b) => !b.disabled && el.textContent.includes('choose a replacement'),
+      );
+      if (forced) {
+        forced.click();
+        continue;
+      }
+      break;
+    }
+
+    const inter = el.querySelector('.intermission');
+    expect(inter, 'battle should reach the intermission screen').toBeTruthy();
+
+    // Two-panel grid: party condition + recovery bag.
+    expect(inter.querySelectorAll('.intermission-panel')).toHaveLength(2);
+
+    // Party condition rows carry type badges; live rows show a PP readout
+    // (fainted rows read "Fainted" instead — at least one mon survived,
+    // or the battle would have ended in defeat).
+    const rows = inter.querySelectorAll('.party-row--static');
+    expect(rows).toHaveLength(3);
+    expect(rows[0].querySelector('.type-badges')).toBeTruthy();
+    const withPP = [...rows].filter((r) => r.textContent.includes('PP'));
+    expect(withPP.length).toBeGreaterThan(0);
+
+    // Bag: stock chips always render with item icons.
+    const chips = inter.querySelectorAll('.bag-stock__chip');
+    expect(chips.length).toBeGreaterThan(0);
+    expect(chips[0].querySelector('img')).toBeTruthy();
+
+    // Use rows carry BOTH the item icon and the target mon sprite; a
+    // spotless team shows the "no item uses" note instead.
+    const useRows = inter.querySelectorAll('.bag-row--use');
+    if (useRows.length) {
+      expect(
+        useRows[0].querySelector('img.bag-row__sprite:not(.bag-row__sprite--mon)'),
+      ).toBeTruthy();
+      expect(useRows[0].querySelector('img.bag-row__sprite--mon')).toBeTruthy();
+    } else {
+      expect(inter.textContent).toContain('No item uses right now');
+    }
+
+    // Generic continue button — no opponent-name spoiler.
+    const next = [...inter.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Face the next trainer'),
+    );
+    expect(next).toBeTruthy();
+    expect(inter.textContent).not.toContain('Face Lass Dana');
+  });
+
+  it('results: won challenge shows badge art, colored record, and item icons', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    for (let i = 0; i < 3; i++) recordEncounterResult(true);
+    renderResults(el);
+
+    // Victory badge moment.
+    expect(el.querySelector('.results-badge svg')).toBeTruthy();
+    expect(el.textContent).toContain('Boulder Badge earned');
+
+    // Route record: all three wins colored as wins.
+    expect(el.querySelectorAll('.results-list__win')).toHaveLength(3);
+    expect(el.querySelectorAll('.results-list__loss')).toHaveLength(0);
+
+    // Leftover items carry their icons.
+    const chips = [...el.querySelectorAll('.team-slot--filled')];
+    expect(chips.length).toBeGreaterThan(0);
+    expect(chips.every((c) => c.querySelector('img'))).toBe(true);
+  });
+
+  it('preparation: route copy names two trainers; pool cards show base stats', () => {
+    renderPreparation(el);
+    const text = el.textContent.replace(/\s+/g, ' ');
+    expect(text).toContain('two Gym Trainers');
+    expect(text).not.toContain('five Gym Trainers');
+
+    const stats = el.querySelector('.pool-card__stats');
+    expect(stats).toBeTruthy();
+    expect(stats.textContent).toMatch(/HP \d+ · ATK \d+ · DEF \d+/);
   });
 });
 

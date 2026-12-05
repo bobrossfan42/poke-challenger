@@ -50,7 +50,7 @@ export function renderPreparation(el) {
     <h1>Team Preparation</h1>
     <p>Select exactly three Pokémon for the ${gym.gym.name}. Levels, stats
     and movesets are preconfigured. Your team's HP, PP, status conditions,
-    fainted state and items all persist across the whole route — five Gym
+    fainted state and items all persist across the whole route — two Gym
     Trainers, then ${gym.gym.leader.name}.</p>
   `;
   el.appendChild(heading);
@@ -163,6 +163,15 @@ function renderPoolCard(gymId, entry) {
   lvl.style.fontSize = '0.8rem';
   lvl.textContent = `Lv. ${entry.level}`;
   card.appendChild(lvl);
+
+  // Base stats — facts only, same spirit as the moveset line.
+  const bs = species.baseStats;
+  const stats = document.createElement('p');
+  stats.className = 'data-mono muted pool-card__stats';
+  stats.textContent =
+    `HP ${bs.hp} · ATK ${bs.attack} · DEF ${bs.defense} · ` +
+    `SP.A ${bs.specialAttack} · SP.D ${bs.specialDefense} · SPD ${bs.speed}`;
+  card.appendChild(stats);
 
   const moves = document.createElement('p');
   moves.className = 'muted';

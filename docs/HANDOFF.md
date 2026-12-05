@@ -296,3 +296,29 @@ localhost:5173, reports defects, each fixed + regression-tested + pushed). Lates
   leader ≤25% weak team.
 - **Test state:** 158 tests / 15 files, all passing; `npm run build` green. HEAD: `6465d24`
   plus the route-revision commit that follows it.
+
+### UI overhaul — pass 1 + between-battle screens (post route revision)
+
+- **Gym Selection:** themed challenge card (`src/ui/views/gymSelection.js`) — type-gradient
+  banner, Brock's FRLG portrait, original inline-SVG Boulder Badge
+  (`src/components/gymBadgeArt.js`, keyed by `gym.badge`; float + shine motion), route/pool
+  summary, full-width CTA. `.gym-card--{specialty}` themes future gyms via `--gym-a/--gym-b`.
+- **Global chrome:** ambient drift glows, dot-grid texture, gradient buttons/panels, gold
+  header seam, accent nav underlines. View entrance animations are scoped by a
+  `.view--{key}` root class (added in `projectPage.js`) so they never replay on
+  battle-arena re-renders.
+- **Move buttons:** type-tinted mainline enamel for the 17 Gen III types
+  (`.move-btn--typed`, inline `--move-type: var(--type-{key})`); typeless moves stay neutral.
+- **Intermission:** two-panel grid — party condition (type/status badges, HP bar, PP readout)
+  beside the recovery bag (stock chips with item icons; use rows carry item sprite + target
+  mon sprite; Gen III effect as chip tooltip). Continue button stays generic
+  ("Face the next trainer →") — no opponent-name spoiler (user call).
+- **Challenge-over / Results:** victory moment stages the earned badge art
+  (`.results-badge`); route record colors wins/losses (`.results-list__win/__loss`);
+  leftover-item chips carry item icons.
+- **Preparation:** pool cards show a compact base-stats line (`.pool-card__stats`, facts
+  only); stale "five Gym Trainers" copy fixed (preparation, contact page, spec overview).
+- **Item icons:** `public/items/` has potion/superpotion/ether/fullheal PNGs; every other
+  slug falls back to the PokeAPI sprites CDN via `itemDisplay().fallbackUrl` (error-swap
+  pattern, same as before).
+- **Test state:** 164 tests / 15 files, all passing; `npm run build` green.

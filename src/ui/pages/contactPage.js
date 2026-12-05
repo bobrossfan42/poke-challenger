@@ -52,7 +52,7 @@ function renderInfo() {
     <h2>Project information</h2>
     <p><strong>What is this?</strong> A standalone Pokémon Gym Challenge
     simulator: pick a gym, prepare a team of three, manage limited recovery
-    items, and fight through five Gym Trainers and the Gym Leader.</p>
+    items, and fight through two Gym Trainers and the Gym Leader.</p>
     <p><strong>Mechanics:</strong> Generation III (FireRed/LeafGreen) battle
     rules, presented with Generation V animated sprites.</p>
     <p class="muted">This is a fan-made student project. Pokémon is a trademark

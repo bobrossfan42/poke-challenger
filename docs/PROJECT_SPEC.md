@@ -8,7 +8,7 @@
 
 Pokemon Battle Lab is a browser-based Pokémon battle game inspired by Gym challenges from the Generation I–III Pokémon games.
 
-Players select a Gym Challenge, prepare a team of three preconfigured Pokémon, select a limited supply of recovery items, and battle five Gym Trainers before challenging the Gym Leader.
+Players select a Gym Challenge, prepare a team of three preconfigured Pokémon, receive a fixed allotment of recovery items, and battle two Gym Trainers before challenging the Gym Leader.
 
 The central gameplay experience revolves around:
 - Team composition.
