@@ -577,17 +577,17 @@
   .sprite-anim--hit {
     animation:
       pbl-shake 0.45s ease-in-out,
-      pbl-damage-flash 0.5s linear;
+      pbl-damage-flash 0.45s ease-in-out;
   }
   .sprite-anim--hit.sprite-anim--super {
     animation:
       pbl-shake-hard 0.55s ease-in-out,
-      pbl-damage-flash 0.5s linear;
+      pbl-damage-flash 0.45s ease-in-out;
   }
   .sprite-anim--hit.sprite-anim--weak {
     animation:
       pbl-shake-soft 0.35s ease-in-out,
-      pbl-damage-flash 0.5s linear;
+      pbl-damage-flash 0.45s ease-in-out;
   }
 
   /* Critical hit: bright flash. */
@@ -627,15 +627,13 @@
     100% { transform: translate(0, 0) scale(1); }
   }
 
-  /* Official-games-style damage blink: rapid opacity flicker layered on
-  top of the shake — the struck sprite appears to flash in and out. */
+  /* Official-games-style damage blink, tuned gentle: two soft dips
+  (never fully vanishing) layered on top of the shake. */
   @keyframes pbl-damage-flash {
     0% { opacity: 1; }
-    16% { opacity: 0.15; }
-    32% { opacity: 1; }
-    48% { opacity: 0.15; }
-    64% { opacity: 1; }
-    80% { opacity: 0.3; }
+    22% { opacity: 0.35; }
+    44% { opacity: 1; }
+    66% { opacity: 0.45; }
     100% { opacity: 1; }
   }
   @keyframes pbl-shake {
