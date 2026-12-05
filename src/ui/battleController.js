@@ -125,6 +125,20 @@ export function createBattleController({ seed, onChange } = {}) {
       seed: seed ?? Math.floor(Math.random() * 2 ** 31),
       onEvent,
     });
+
+    // The Battle constructor seeds the lead from team[0] unconditionally,
+    // but faints persist across encounters (spec §2.4): a fainted lead
+    // must never deploy. Send out the first available Pokémon instead.
+    if (state.battle.activePlayer.fainted) {
+      const ok = state.battle.switchAfterFaint('player');
+      if (!ok) {
+        // Whole team fainted — the challenge should already be over; this
+        // is a defensive guard, not a normal path.
+        state.battle = null;
+        throw new Error('No available Pokémon — the challenge cannot continue');
+      }
+    }
+
     state.phase = 'fighting';
 
     const t = encounter.trainer;

@@ -121,6 +121,22 @@ describe('battle controller', () => {
     }
   });
 
+  it('never deploys a fainted lead into a new battle (spec §2.4 faints persist)', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    const ch = getChallenge();
+    // Simulate a lead that fainted in an earlier encounter.
+    ch.team[0].fainted = true;
+    ch.team[0].hp = 0;
+
+    const c = createBattleController({ seed: 5 });
+    c.startBattle();
+    const s = c.getState();
+    expect(s.battle.activePlayer.fainted).toBe(false);
+    expect(s.battle.activePlayer.name).not.toBe(ch.team[0].name);
+    // The intro log must name the deployed Pokémon, not the fainted one.
+    expect(s.messages.some((m) => m.includes(`Go, ${s.battle.activePlayer.name}!`))).toBe(true);
+  });
+
   it('notifies subscribers on every state change', () => {
     startChallenge('pewter', [1, 7, 25]);
     const c = createBattleController({ seed: 5 });
