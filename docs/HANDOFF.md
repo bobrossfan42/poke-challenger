@@ -66,9 +66,27 @@ Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
   (PokeAPI sprites), `src/data/items.js` resolver + `itemDisplay()`. `spriteFile` on catalog
   entries keeps pipeline/engine in sync. Tests: `tests/items.test.js` (14) +
   `tests/itemData.test.js` (6).
-- **Next:** 4.4 Battle Arena wiring (engine ↔ UI via onEvent/snapshot, move grid with PP,
-  message box, Switch/Bag panels, live HP bars, trainer portrait + dialogue, AI opponent);
-  4.5 battle environment + attack animations; 4.6 balance harness (`scripts/balance.mjs`).
+- **4.4 DONE:** Battle Arena is fully engine-driven (full-manual controls). New:
+  `src/ui/battleController.js` (DOM-free phase machine: intro → fighting → mustSwitch →
+  intermission → challengeOver; opponent moves from the deterministic AI; post-faint flows;
+  records outcomes via `recordEncounterResult`), `src/ui/battleMessages.js` (pure event →
+  mainline-style lines). `battleArena.js` rewritten: trainer banner w/ FRLG portrait + intro
+  dialogue, scene quadrants (BW front/back sprites, live HP bars, status badges), message log,
+  2×2 move grid w/ live PP + hover detail, Switch/Bag panels (item = turn; Ether prompts move
+  via prompt() — proper picker in 4.5), forced replacement, intermission w/ targeted item
+  uses, challenge-over summary. `preparation.js` rewired to real gym registry +
+  `startChallenge` (mock pool gone). Engine `snapshot()` now includes speciesId/level/types.
+  Move display names added to the gen3-moves dataset pipeline (`name` field; regenerate with
+  `npm run data:gen3-moves`). Tests: `tests/controller.test.js` (8) +
+  `tests/battleMessages.test.js` (10) — 126 total. Controller is module-level in the view
+  (survives sub-nav clicks; lost on refresh, like the challenge store).
+- **Remaining mock consumers:** `gymSelection.js` + `results.js` still use `src/data/mock.js`
+  (results.js has the latent `MOCK_BATTLE.hp` bug) — retire in 4.6.
+- **Next:** 4.5 battle environment polish (field background per reference screenshot,
+  attack animations as CSS layers respecting prefers-reduced-motion, sequenced off the event
+  stream; Bag move-picker panel replacing the Ether prompt()); 4.6 balance harness
+  (`scripts/balance.mjs`) + Pewter tuning + retire mock.js (rewire gym selection/results to
+  real state).
 
 ## 3a. Phase 3 detail (COMPLETE, committed + pushed)
 

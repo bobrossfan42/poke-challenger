@@ -127,6 +127,19 @@ Prompts used at each development stage and their outcomes are documented here as
 - **Phase 2 — Pokémon Data:** Built the build-time data pipeline: normalized 151-species Pokédex (PokéAPI, FireRed/LeafGreen flavor text, Gen III type corrections for Gen VI Fairy retypes), 353-move Generation III move table (Pokémon Showdown base data + Gen 3 override layer, category derived from type, special damage rules captured), and 302 locally hosted animated Black/White sprites with remote fallback. Rewrote the Pokédex view for the full 151 with search, type filter, and a detail panel. Added data integrity tests (20 tests total).
 - **Phase 3 — Battle Engine:** Implemented the Generation III battle engine as pure, UI-independent ES modules with fully injectable seeded randomness: Gen III stat formulas with nature modifiers, the verified 17-type effectiveness chart with case-normalized lookups, type-based physical/special split, the full damage formula (burn halving, STAB, effectiveness, ×2 criticals, 85–100% random factor, Levitate immunity, typeless Struggle/confusion rules), status conditions (sleep 1–4 turns, paralysis speed/skip, freeze thaw, 33% confusion self-hit, 1/8 poison and 1/16 burn residuals), ±6 stat stages, a curated ~30-move catalog whose numbers are read from the validated Gen III dataset (unimplemented moves are rejected, never approximated), a deterministic rule-based AI, and the Battle orchestrator (priority/speed turn order, switching, fainting, forced switches, PP consumption, Struggle, victory detection, event sink for UI). Added 47 engine unit tests and 13 headless battle-simulation tests (determinism across seeds, faint/switch, Struggle, status immunity, victory detection). Suite: 60 tests, all passing.
 - **Phase 4.1 — Gym Data (Pewter):** Added the first data-driven Gym Challenge config (`src/data/gyms/pewter-gym.json`): a fixed-order linear route of five Gym Trainers followed by Gym Leader Brock (three Pokémon per spec §2.3), a curated 9-species player pool, and a fixed item allotment. Every learnset hand-verified against Bulbapedia/Serebii Generation III tables. Fixed three Generation III move values that the Pokémon Showdown base table had drifted to modern numbers (Tackle 35/95, Bubble 20 power, Vine Whip 35 power). Added gym schema/integrity tests. Also added the trainer-portrait pipeline (`npm run data:trainers`): authentic FireRed/LeafGreen trainer battle sprites from the pret/pokefirered decompilation, resolved class-key-first with a remote fallback and covered by tests.
+- **Phase 4.4 — Battle Arena Wiring:** The arena is now fully engine-driven with full-manual
+  controls. Added `src/ui/battleController.js` (intro → turn loop → faint handling →
+  intermission → route progression, headless and DOM-free) and `src/ui/battleMessages.js`
+  (pure event → mainline-style message translation: "It's super effective!", status labels,
+  item lines, trainer switch lines). The Battle Arena view renders live trainer portraits with
+  intro/defeat dialogue, battle-scene quadrants with BW sprites and live HP bars/status badges,
+  a scrolling message log, the 2×2 move grid with live PP and hover details, Switch and Bag
+  panels (in-battle item use consumes the turn; Ether prompts for a move), forced-replacement
+  flow after faints, an intermission screen with sensible between-battle item uses, and the
+  challenge-over summary. Team Preparation now starts a real challenge from the gym registry
+  (pool, preconfigured movesets, fixed allotment shown). Also added move display names to the
+  dataset pipeline and species/level/types to the engine snapshot. Covered by 18 new tests
+  (controller + message feed); 126 total.
 - **Phase 4.3 — Recovery Item Engine:** Added `src/engine/items.js` implementing the four
   allotment items with verified Gen III values (Potion 20 HP, Super Potion 50 HP, Full Heal
   curing status **and** confusion — the Gen III behavior — Ether restoring 10 PP to a chosen

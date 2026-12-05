@@ -192,6 +192,7 @@ function summarize(block) {
 
   return {
     num: extractNumber(block, 'num'),
+    name: extractScalar(block, 'name'),
     type: extractScalar(block, 'type'),
     basePower,
     fixedDamage: fixedDamage || undefined,

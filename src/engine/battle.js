@@ -511,6 +511,9 @@ export class Battle {
     const fmt = (c) => ({
       name: c.name,
       side: c.side,
+      speciesId: c.speciesId,
+      level: c.level,
+      types: c.types,
       hp: c.hp,
       maxHp: c.maxHp,
       status: c.status,

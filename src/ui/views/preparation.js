@@ -1,47 +1,75 @@
 /**
- * Team Preparation view — select exactly 3 Pokémon from the pool and
- * choose recovery items. Pool/items are Phase 1 placeholders; the
- * selection flow (3-of-N + item picks) mirrors the final design.
+ * Team Preparation view (Phase 4.4) — pick exactly 3 Pokémon from the gym's
+ * curated pool and begin the challenge.
+ *
+ * Real data throughout: the pool comes from the registered gym config
+ * (levels/movesets preconfigured per spec §2.2), the item allotment is
+ * fixed by the config (§2.5 — no picker), and "Begin Gym Challenge" starts
+ * the persistent challenge store (src/state/challenge.js).
  */
 
-import { MOCK_POOL, MOCK_ITEMS } from '../../data/mock.js';
+import pokedex from '../../data/pokedex/pokedex-151.json';
+import { getGymConfig, startChallenge, getChallenge } from '../../state/challenge.js';
+import { GYM_IDS } from '../../data/gyms/index.js';
 import { typeBadges } from '../../components/typeBadge.js';
 import { notice } from '../../components/notice.js';
+import { pokemonSprite } from '../../data/sprites.js';
+import { itemDisplay } from '../../data/items.js';
+import { getMove } from '../../engine/moveCatalog.js';
 import { navigate, ROUTES } from '../router.js';
 
-// Mock selection state — persists while navigating views within this tab.
-// Phase 4 replaces this with real Gym Challenge state (src/state/challenge.js).
+// Selection state persists while navigating views within this tab.
 const selection = new Set();
 
 export function renderPreparation(el) {
   el.innerHTML = '';
 
+  const gymId = GYM_IDS[0];
+  const gym = getGymConfig(gymId);
+  if (!gym) {
+    el.appendChild(notice('No gym configurations are registered.', 'warning'));
+    return;
+  }
+
+  // An active challenge overrides selection — jump straight to the arena.
+  if (getChallenge()) {
+    el.appendChild(
+      notice('A Gym Challenge is already in progress — head to the Battle Arena to continue.', 'info'),
+    );
+    const btn = document.createElement('button');
+    btn.className = 'btn btn--primary';
+    btn.textContent = 'Continue Challenge →';
+    btn.addEventListener('click', () => navigate(ROUTES.PROJECT_BATTLE));
+    el.appendChild(btn);
+    return;
+  }
+
   const heading = document.createElement('div');
   heading.className = 'page-heading';
   heading.innerHTML = `
     <h1>Team Preparation</h1>
-    <p>Select exactly three Pokémon for the Pewter City Gym Challenge.
-    Levels, stats and movesets are preconfigured. Your team, HP, PP, status
-    conditions and items all persist across the whole challenge.</p>
+    <p>Select exactly three Pokémon for the ${gym.gym.name}. Levels, stats
+    and movesets are preconfigured. Your team's HP, PP, status conditions,
+    fainted state and items all persist across the whole route — five Gym
+    Trainers, then ${gym.gym.leader.name}.</p>
   `;
   el.appendChild(heading);
 
-  el.appendChild(renderTeamSlots(el));
+  el.appendChild(renderTeamSlots());
 
-  el.appendChild(notice('Pool, levels and items are placeholders until Phase 2 (data) and Phase 4 (challenge system).', 'warning'));
-
-  el.appendChild(renderItemPicker());
+  // Fixed item allotment (spec §2.5) — shown, not chosen.
+  el.appendChild(renderAllotment(gym));
 
   const h2 = document.createElement('h2');
-  h2.textContent = 'Available Pokémon';
+  h2.textContent = 'Selection pool';
   el.appendChild(h2);
 
   const grid = document.createElement('div');
   grid.className = 'card-grid';
-  for (const mon of MOCK_POOL) grid.appendChild(renderPoolCard(mon));
+  for (const entry of gym.playerPool) grid.appendChild(renderPoolCard(gymId, entry));
   el.appendChild(grid);
 
-  el.appendChild(renderActionBar());
+  el.appendChild(renderActionBar(gymId));
 }
 
 function renderTeamSlots() {
@@ -67,22 +95,37 @@ function renderTeamSlots() {
   return wrap;
 }
 
-function renderItemPicker() {
+function renderAllotment(gym) {
   const wrap = document.createElement('div');
   wrap.className = 'panel';
   wrap.style.marginBottom = '1.5rem';
 
   const h2 = document.createElement('h2');
-  h2.textContent = 'Recovery items';
+  h2.textContent = 'Recovery items (fixed allotment)';
   wrap.appendChild(h2);
 
   const row = document.createElement('div');
   row.className = 'slot-row';
-  for (const item of MOCK_ITEMS) {
+  for (const allot of gym.itemAllotment) {
+    const display = itemDisplay(allot.item);
     const chip = document.createElement('div');
     chip.className = 'team-slot team-slot--filled';
-    chip.innerHTML = `<strong>${item.name}</strong><span class="muted">×${item.count}</span>`;
-    chip.title = item.description;
+    chip.title = display?.description ?? '';
+
+    if (display) {
+      const img = document.createElement('img');
+      img.src = display.spriteUrl;
+      img.alt = display.name;
+      img.loading = 'lazy';
+      img.addEventListener('error', () => {
+        img.src = display.fallbackUrl;
+      }, { once: true });
+      chip.appendChild(img);
+    }
+
+    const label = document.createElement('span');
+    label.innerHTML = `<strong>${display?.name ?? allot.item}</strong> ×${allot.quantity}`;
+    chip.appendChild(label);
     row.appendChild(chip);
   }
   wrap.appendChild(row);
@@ -91,58 +134,75 @@ function renderItemPicker() {
   note.className = 'muted';
   note.style.fontSize = '0.85rem';
   note.textContent =
-    'Item selection rules (how many you may carry) are open for balancing in Phase 4. Effects follow Generation III rules.';
+    'The allotment is fixed for this challenge — no refills, no unlimited healing (spec §2.5). ' +
+    'Items work in battle (using one costs your turn) and between encounters.';
   wrap.appendChild(note);
   return wrap;
 }
 
-function renderPoolCard(mon) {
+function renderPoolCard(gymId, entry) {
+  const species = pokedex.find((p) => p.id === entry.speciesId);
   const card = document.createElement('article');
   card.className = 'card card--selectable';
-  card.dataset.pokemonId = String(mon.id);
+  card.dataset.pokemonId = String(entry.speciesId);
 
-  const img = document.createElement('img');
-  img.className = 'card__sprite';
-  img.src = mon.sprite;
-  img.alt = mon.name;
-  img.loading = 'lazy';
+  const img = pokemonSprite(entry.speciesId, {
+    alt: species.displayName,
+    className: 'card__sprite',
+  });
   card.appendChild(img);
 
   const name = document.createElement('h3');
-  name.textContent = `#${String(mon.id).padStart(3, '0')} ${mon.name}`;
+  name.textContent = `#${String(entry.speciesId).padStart(3, '0')} ${species.displayName}`;
   card.appendChild(name);
 
-  card.appendChild(typeBadges(mon.types));
+  card.appendChild(typeBadges(species.types));
 
   const lvl = document.createElement('p');
   lvl.className = 'data-mono muted';
   lvl.style.fontSize = '0.8rem';
-  lvl.textContent = `Lv. ${mon.level}`;
+  lvl.textContent = `Lv. ${entry.level}`;
   card.appendChild(lvl);
+
+  const moves = document.createElement('p');
+  moves.className = 'muted';
+  moves.style.fontSize = '0.8rem';
+  moves.textContent = entry.moves
+    .map((slug) => getMove(slug)?.name ?? slug)
+    .join(' · ');
+  card.appendChild(moves);
+
+  if (entry.blurb) {
+    const blurb = document.createElement('p');
+    blurb.className = 'muted';
+    blurb.style.fontSize = '0.8rem';
+    blurb.textContent = entry.blurb;
+    card.appendChild(blurb);
+  }
 
   const footer = document.createElement('div');
   footer.className = 'card__footer';
   const tag = document.createElement('span');
   tag.className = 'muted';
   tag.dataset.role = 'select-tag';
-  tag.textContent = selection.has(mon.id) ? 'Selected ✓' : 'Click to select';
+  tag.textContent = selection.has(entry.speciesId) ? 'Selected ✓' : 'Click to select';
   footer.appendChild(tag);
   card.appendChild(footer);
 
   card.addEventListener('click', () => {
-    if (selection.has(mon.id)) {
-      selection.delete(mon.id);
+    if (selection.has(entry.speciesId)) {
+      selection.delete(entry.speciesId);
     } else if (selection.size < 3) {
-      selection.add(mon.id);
+      selection.add(entry.speciesId);
     }
     refreshSelectionUI();
   });
 
-  if (selection.has(mon.id)) card.classList.add('card--selected');
+  if (selection.has(entry.speciesId)) card.classList.add('card--selected');
   return card;
 }
 
-function renderActionBar() {
+function renderActionBar(gymId) {
   const bar = document.createElement('div');
   bar.style.marginTop = '1.5rem';
   bar.id = 'prep-actions';
@@ -152,7 +212,16 @@ function renderActionBar() {
   btn.textContent = 'Begin Gym Challenge →';
   btn.disabled = selection.size !== 3;
   btn.title = selection.size !== 3 ? 'Select exactly three Pokémon' : '';
-  btn.addEventListener('click', () => navigate(ROUTES.PROJECT_BATTLE));
+  btn.addEventListener('click', () => {
+    try {
+      startChallenge(gymId, [...selection]);
+    } catch (err) {
+      // startChallenge validates loudly (spec §4.2 rule) — surface it.
+      alert(err.message);
+      return;
+    }
+    navigate(ROUTES.PROJECT_BATTLE);
+  });
   bar.appendChild(btn);
 
   return bar;
@@ -188,11 +257,11 @@ function syncTeamSlots() {
       slot.textContent = `Slot ${i + 1}`;
       return;
     }
-    const mon = MOCK_POOL.find((m) => m.id === id);
+    const species = pokedex.find((p) => p.id === id);
     slot.className = 'team-slot team-slot--filled';
-    const img = document.createElement('img');
-    img.src = mon.sprite;
-    img.alt = mon.name;
-    slot.append(img, document.createTextNode(mon.name));
+    const img = pokemonSprite(id, { alt: species.displayName });
+    img.style.width = '64px';
+    img.style.height = '64px';
+    slot.append(img, document.createTextNode(species.displayName));
   });
 }

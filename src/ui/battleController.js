@@ -1,0 +1,259 @@
+/**
+ * Battle controller (Phase 4.4) — the single bridge between the Gym
+ * Challenge store, the battle engine, and the Battle Arena view.
+ *
+ * Responsibilities:
+ * - Build a Battle from the current challenge state (live team combatants,
+ *   freshly built opponents, the shared inventory bag).
+ * - Translate every engine event into a mainline-style message via
+ *   eventToMessage() and keep a capped battle log.
+ * - Drive turns: the player acts fully manually; the opponent chooses moves
+ *   with the deterministic rule-based AI (spec §4.3 — no generative AI in
+ *   combat decisions).
+ * - Enforce mainline post-faint flow: the opponent auto-sends its next
+ *   Pokémon; the player must pick a replacement (or lose when the team is
+ *   wiped).
+ * - Record encounter outcomes into the challenge store and manage the
+ *   between-encounters phase (items usable outside battle, then continue).
+ *
+ * No DOM in this module — unit tested headlessly (tests/controller.test.js).
+ */
+
+import {
+  getChallenge,
+  getCurrentEncounter,
+  getOpponents,
+  getInventory,
+  recordEncounterResult,
+  useItemOutsideBattle,
+  onChallengeChange,
+} from '../state/challenge.js';
+import { Battle } from '../engine/battle.js';
+import { chooseMove } from '../engine/ai.js';
+import { eventToMessage } from './battleMessages.js';
+
+const MAX_LOG_LINES = 60;
+
+/**
+ * Create a controller for the active challenge.
+ *
+ * Phases:
+ * - 'intro'          → trainer intro shown; call startBattle()
+ * - 'fighting'       → a turn is awaiting the player's action
+ * - 'mustSwitch'     → active player mon fainted; player picks a replacement
+ * - 'intermission'   → encounter won; heal with items, then continueRoute()
+ * - 'challengeOver'  → challenge won or lost; navigate to Results
+ *
+ * @param {object} [opts]
+ * @param {number} [opts.seed] - RNG seed (tests inject fixed seeds)
+ * @param {(state: object) => void} [opts.onChange] - notified after every
+ *   state change (messages, phase, snapshot)
+ */
+export function createBattleController({ seed, onChange } = {}) {
+  const challenge = getChallenge();
+  if (!challenge) throw new Error('No active challenge — start one from Team Preparation');
+
+  const listeners = new Set();
+  if (onChange) listeners.add(onChange);
+
+  const state = {
+    phase: 'intro',
+    messages: [],
+    battle: null,
+    winner: null, // last battle's winner: 'player' | 'opponent-side'
+  };
+
+  function notify() {
+    for (const fn of listeners) fn(getState());
+  }
+
+  function pushLines(lines) {
+    for (const line of lines) {
+      if (!line) continue;
+      state.messages.push(line);
+    }
+    if (state.messages.length > MAX_LOG_LINES) {
+      state.messages.splice(0, state.messages.length - MAX_LOG_LINES);
+    }
+  }
+
+  function onEvent(event) {
+    const encounter = getCurrentEncounter();
+    const trainerName = encounter?.trainer?.name;
+    pushLines([eventToMessage(event, { trainerName })]);
+  }
+
+  function getState() {
+    const ch = getChallenge();
+    const encounter = getCurrentEncounter();
+    return {
+      ...state,
+      challenge: ch,
+      encounter,
+      battle: state.battle,
+      snapshot: state.battle ? state.battle.snapshot() : null,
+    };
+  }
+
+  /* -------------------- battle lifecycle -------------------- */
+
+  function startBattle() {
+    const ch = getChallenge();
+    if (!ch) throw new Error('No active challenge');
+    if (state.phase !== 'intro') throw new Error('Battle already in progress');
+
+    const encounter = getCurrentEncounter();
+    if (!encounter) throw new Error('No current encounter');
+
+    state.battle = new Battle({
+      playerTeam: ch.team,
+      opponentTeam: getOpponents(),
+      inventory: getInventory(),
+      seed: seed ?? Math.floor(Math.random() * 2 ** 31),
+      onEvent,
+    });
+    state.phase = 'fighting';
+
+    const t = encounter.trainer;
+    pushLines([
+      `${t.name}: "${encounter.intro}"`,
+      `${t.name} sent out ${state.battle.activeOpponent.name}!`,
+      `Go, ${state.battle.activePlayer.name}!`,
+    ]);
+    notify();
+    return getState();
+  }
+
+  /* -------------------- turn actions -------------------- */
+
+  /** Opponent AI choice: deterministic, rule-based (spec §4.3). */
+  function opponentChoice() {
+    const b = state.battle;
+    const idx = chooseMove({
+      user: b.activeOpponent,
+      target: b.activePlayer,
+      moves: b.activeOpponent.moves,
+    });
+    // -1 (all PP gone) → any index works; the engine forces Struggle.
+    return { kind: 'move', index: Math.max(0, idx) };
+  }
+
+  function assertFighting() {
+    if (state.phase !== 'fighting') {
+      throw new Error(`Cannot act during phase "${state.phase}"`);
+    }
+  }
+
+  function resolveTurn(playerChoice) {
+    assertFighting();
+    const b = state.battle;
+    b.takeTurn({ player: playerChoice, opponent: opponentChoice() });
+
+    if (b.over) {
+      finishBattle();
+      return getState();
+    }
+
+    // Opponent auto-sends its next Pokémon after a faint (mainline behavior).
+    if (b.activeOpponent.fainted) {
+      b.switchAfterFaint('opponent');
+    }
+
+    // Player must choose a replacement after a faint.
+    if (b.activePlayer.fainted) {
+      const survivors = b.playerTeam.filter((c) => !c.fainted);
+      if (survivors.length === 0) {
+        finishBattle(); // team wiped — engine already declared the winner
+      } else {
+        state.phase = 'mustSwitch';
+      }
+    }
+
+    notify();
+    return getState();
+  }
+
+  function chooseMoveAction(index) {
+    return resolveTurn({ kind: 'move', index });
+  }
+
+  function chooseSwitchAction(index) {
+    return resolveTurn({ kind: 'switch', index });
+  }
+
+  function useItemAction(slug, moveIndex) {
+    return resolveTurn({ kind: 'item', slug, moveIndex });
+  }
+
+  /** Replacement after a faint (phase 'mustSwitch'). */
+  function chooseForcedSwitch(index) {
+    if (state.phase !== 'mustSwitch') {
+      throw new Error('No forced switch is pending');
+    }
+    const ok = state.battle.switchAfterFaint('player', index);
+    if (!ok) throw new Error('Invalid switch target');
+    state.phase = 'fighting';
+    notify();
+    return getState();
+  }
+
+  /* -------------------- outcomes -------------------- */
+
+  function finishBattle() {
+    const b = state.battle;
+    const playerWon = b.winner === 'player';
+    state.winner = playerWon ? 'player' : 'opponent';
+    pushLines([
+      playerWon
+        ? `You won the battle! (${b.turn} turns)`
+        : `You lost the battle… (${b.turn} turns)`,
+    ]);
+    recordEncounterResult(playerWon);
+
+    const ch = getChallenge();
+    state.phase = ch.phase === 'battling' ? 'intermission' : 'challengeOver';
+    if (state.phase === 'intermission') {
+      const next = getCurrentEncounter();
+      if (next) {
+        pushLines([`Next up: ${next.trainer.name} — "${next.intro}"`]);
+      }
+    }
+  }
+
+  /** Between encounters: use an item on a party member (mainline bag rules). */
+  function healBetweenEncounters(slug, teamIndex, moveIndex) {
+    if (state.phase !== 'intermission') {
+      throw new Error('Items between battles are only available in the intermission');
+    }
+    const result = useItemOutsideBattle(slug, teamIndex, moveIndex);
+    notify();
+    return result;
+  }
+
+  /** Advance to the next encounter (phase 'intermission' → 'intro'). */
+  function continueRoute() {
+    if (state.phase !== 'intermission') {
+      throw new Error('Nothing to continue from');
+    }
+    state.battle = null;
+    state.messages = [];
+    state.phase = 'intro';
+    notify();
+    return getState();
+  }
+
+  return {
+    getState,
+    startBattle,
+    chooseMoveAction,
+    chooseSwitchAction,
+    useItemAction,
+    chooseForcedSwitch,
+    healBetweenEncounters,
+    continueRoute,
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+  };
+}

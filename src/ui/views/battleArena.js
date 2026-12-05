@@ -1,37 +1,39 @@
 /**
- * Battle Arena view — classic battle-scene layout.
+ * Battle Arena view (Phase 4.4) — fully manual, engine-driven battles.
  *
- * Layout (inspired by the original Pokémon games and PokeRogue's clear
- * presentation — original implementation, no copied assets):
+ * Layout (classic battle-scene arrangement):
  *
  *   +------------------------+----------------------+
- *   | opponent info panel    | opponent sprite      |
+ *   | opponent info panel    | opponent front sprite|
  *   +------------------------+----------------------+
- *   | player sprite (back)   | player info panel    |
+ *   | player back sprite     | player info panel    |
  *   +------------------------+----------------------+
- *   | message / battle log                (full width)
+ *   | trainer banner + battle log (full width)      |
  *   +----------------------------------+-------------+
  *   | moves 2x2 grid                  | move detail |
  *   +----------------------------------+-------------+
+ *   | Switch / Bag action panels                      |
+ *   +-------------------------------------------------+
  *
- * Phase 1–2: presentation only, driven by mock data. Phase 3 connects the
- * engine; no battle calculations live in the UI.
+ * All battle calculations live in the engine (src/engine/); this view only
+ * renders controller state and forwards player input. No mock data.
  */
 
-import { MOCK_BATTLE } from '../../data/mock.js';
+import { notice } from '../../components/notice.js';
 import { typeBadges } from '../../components/typeBadge.js';
 import { hpBar } from '../../components/hpBar.js';
-import { notice } from '../../components/notice.js';
 import { pokemonSprite } from '../../data/sprites.js';
+import { trainerSpriteUrl } from '../../data/trainerSprites.js';
+import { itemDisplay } from '../../data/items.js';
+import { getMove } from '../../engine/moveCatalog.js';
+import { getChallenge, resetChallenge } from '../../state/challenge.js';
+import { createBattleController } from '../battleController.js';
 import { navigate, ROUTES } from '../router.js';
-import { GEN3_TYPES } from '../../components/typeBadge.js';
 
-/** Gen III move table (Phase 2 dataset) for the move detail panel. */
-import gen3Moves from '../../data/gen3/gen3-moves.json';
+const STATUS_LABELS = { psn: 'PSN', brn: 'BRN', par: 'PAR', slp: 'SLP', frz: 'FRZ' };
 
-function findMove(slug) {
-  return gen3Moves.moves.find((m) => m.slug === slug);
-}
+/** Controller survives sub-nav clicks within this tab (module-level). */
+let controller = null;
 
 export function renderBattleArena(el) {
   el.innerHTML = '';
@@ -40,114 +42,245 @@ export function renderBattleArena(el) {
   heading.className = 'page-heading';
   heading.innerHTML = `
     <h1>Battle Arena</h1>
-    <p>Encounter 1 of 6 — Gym Trainer battle. Layout preview; the battle
-    engine arrives in Phase 3.</p>
+    <p>Face the Gym Trainers in order, then the Gym Leader. Every turn is
+    yours to choose: a move, a switch, or an item.</p>
   `;
   el.appendChild(heading);
 
-  el.appendChild(notice('Moves are disabled — no battle calculations run in the UI by design.', 'info'));
+  const challenge = getChallenge();
+  if (!challenge) {
+    el.appendChild(
+      notice('No active Gym Challenge. Prepare a team of three to begin.', 'warning'),
+    );
+    const btn = document.createElement('button');
+    btn.className = 'btn btn--primary';
+    btn.textContent = 'Go to Team Preparation';
+    btn.addEventListener('click', () => {
+      resetChallenge();
+      controller = null;
+      navigate(ROUTES.PROJECT_PREPARE);
+    });
+    el.appendChild(btn);
+    return;
+  }
 
-  el.appendChild(renderScene());
-  el.appendChild(renderMessageBox());
-  el.appendChild(renderControls());
+  // (Re)create the controller when this view has none.
+  if (!controller) {
+    controller = createBattleController({ onChange: () => renderBattleArena(el) });
+  }
+
+  const s = controller.getState();
+
+  switch (s.phase) {
+    case 'intro':
+      el.appendChild(renderIntro(s));
+      break;
+    case 'fighting':
+    case 'mustSwitch':
+      el.appendChild(renderBattle(s));
+      break;
+    case 'intermission':
+      el.appendChild(renderIntermission(s));
+      break;
+    case 'challengeOver':
+      el.appendChild(renderChallengeOver(s));
+      break;
+  }
 }
 
-/* ---------------- Battle scene: 2x2 field quadrants ---------------- */
+/* -------------------- phase: intro -------------------- */
 
-function renderScene() {
+function renderIntro(s) {
+  const wrap = document.createElement('div');
+  const enc = s.encounter;
+
+  wrap.appendChild(renderTrainerBanner(enc));
+
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  const p = document.createElement('p');
+  const strong = document.createElement('strong');
+  strong.textContent = `${enc.trainer.name} says:`;
+  p.appendChild(strong);
+  p.append(` “${enc.intro}”`);
+  panel.appendChild(p);
+
+  const meta = document.createElement('p');
+  meta.className = 'muted data-mono';
+  meta.textContent =
+    `Encounter ${enc.index} — ${enc.kind === 'leader' ? 'Gym Leader battle (3 Pokémon)' : `Gym Trainer battle (${enc.team.length} Pokémon)`}`;
+  panel.appendChild(meta);
+
+  const btn = document.createElement('button');
+  btn.className = 'btn btn--primary';
+  btn.textContent = 'Begin Battle!';
+  btn.addEventListener('click', () => controller.startBattle());
+  panel.appendChild(btn);
+
+  wrap.appendChild(panel);
+  return wrap;
+}
+
+/* -------------------- phase: fighting / mustSwitch -------------------- */
+
+function renderBattle(s) {
+  const wrap = document.createElement('div');
+  const snap = s.snapshot;
+  const b = s.battle;
+
+  if (s.encounter) wrap.appendChild(renderTrainerBanner(s.encounter));
+
+  // Battle scene quadrants.
+  wrap.appendChild(renderScene(snap));
+
+  // Message log.
+  wrap.appendChild(renderLog(s.messages));
+
+  if (s.phase === 'mustSwitch') {
+    wrap.appendChild(
+      notice('Your active Pokémon fainted — choose a replacement.', 'warning'),
+    );
+    wrap.appendChild(
+      renderPartyPicker((index) => controller.chooseForcedSwitch(index), {
+        battle: b,
+        excludeActive: false,
+      }),
+    );
+    return wrap;
+  }
+
+  // Move grid + detail.
+  wrap.appendChild(renderMoves(b));
+
+  // Action panels: Switch and Bag.
+  wrap.appendChild(renderActionPanels(b));
+
+  return wrap;
+}
+
+function renderTrainerBanner(enc) {
+  const banner = document.createElement('div');
+  banner.className = 'trainer-banner panel';
+
+  const sprite = enc.trainer?.sprite;
+  if (sprite) {
+    const img = document.createElement('img');
+    img.className = 'trainer-banner__sprite';
+    img.src = trainerSpriteUrl(sprite);
+    img.alt = `${enc.trainer.name} portrait`;
+    img.loading = 'lazy';
+    img.addEventListener('error', () => img.remove(), { once: true });
+    banner.appendChild(img);
+  }
+
+  const text = document.createElement('div');
+  const strong = document.createElement('strong');
+  strong.textContent = `${enc.trainer.name} — ${enc.trainer.class}`;
+  text.appendChild(strong);
+  const sub = document.createElement('p');
+  sub.className = 'muted';
+  sub.style.margin = '0.25rem 0 0';
+  sub.textContent =
+    enc.kind === 'leader'
+      ? 'Gym Leader — the challenge ends with this battle.'
+      : `Gym Trainer ${enc.index} of the route.`;
+  text.appendChild(sub);
+  banner.appendChild(text);
+
+  return banner;
+}
+
+function renderScene(snap) {
   const scene = document.createElement('div');
   scene.className = 'battle-scene panel';
 
-  // Quadrant 1: opponent info panel (top-left)
   const oppInfo = document.createElement('div');
   oppInfo.className = 'battle-quadrant battle-quadrant--info';
-  oppInfo.appendChild(renderInfoPanel(MOCK_BATTLE.opponent, 'opponent'));
+  oppInfo.appendChild(renderCombatantPanel(snap.opponent, 'opponent'));
   scene.appendChild(oppInfo);
 
-  // Quadrant 2: opponent sprite (top-right)
   const oppSprite = document.createElement('div');
   oppSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--enemy';
   oppSprite.appendChild(
-    pokemonSprite(dexIdFromName(MOCK_BATTLE.opponent.name), {
-      alt: MOCK_BATTLE.opponent.name,
-      className: 'battle-sprite',
-    }),
+    pokemonSprite(snap.opponent.speciesId, { alt: snap.opponent.name, className: 'battle-sprite' }),
   );
   scene.appendChild(oppSprite);
 
-  // Quadrant 3: player sprite, back view (bottom-left)
   const playerSprite = document.createElement('div');
   playerSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--player';
   playerSprite.appendChild(
-    pokemonSprite(dexIdFromName(MOCK_BATTLE.player.name), {
-      alt: MOCK_BATTLE.player.name,
+    pokemonSprite(snap.player.speciesId, {
+      alt: snap.player.name,
       back: true,
       className: 'battle-sprite',
     }),
   );
   scene.appendChild(playerSprite);
 
-  // Quadrant 4: player info panel (bottom-right)
   const playerInfo = document.createElement('div');
   playerInfo.className = 'battle-quadrant battle-quadrant--info';
-  playerInfo.appendChild(renderInfoPanel(MOCK_BATTLE.player, 'player'));
+  playerInfo.appendChild(renderCombatantPanel(snap.player, 'player'));
   scene.appendChild(playerInfo);
 
   return scene;
 }
 
-/** Map a display name to its dex number for sprite lookup (mock data only). */
-function dexIdFromName(name) {
-  const map = { Charizard: 6, Onix: 95 };
-  return map[name] ?? 1;
-}
-
-function renderInfoPanel(data, side) {
+function renderCombatantPanel(c, side) {
   const panel = document.createElement('div');
   panel.className = `combatant-info combatant-info--${side}`;
 
   const row = document.createElement('div');
   row.className = 'combatant-info__head';
-
   const name = document.createElement('strong');
-  name.textContent = side === 'opponent' ? `${data.trainer ?? ''} ${data.name}`.trim() : data.name;
+  name.textContent = c.name;
   row.appendChild(name);
-
   const lvl = document.createElement('span');
   lvl.className = 'data-mono';
-  lvl.textContent = `Lv.${data.level}`;
+  lvl.textContent = `Lv.${c.level}`;
   row.appendChild(lvl);
-
+  if (c.status) {
+    const badge = document.createElement('span');
+    badge.className = 'status-badge';
+    badge.textContent = STATUS_LABELS[c.status] ?? c.status.toUpperCase();
+    row.appendChild(badge);
+  }
   panel.appendChild(row);
-  panel.appendChild(typeBadges(data.types));
-  panel.appendChild(hpBar(data.hp, data.maxHp));
+
+  panel.appendChild(typeBadges(c.types));
+  panel.appendChild(hpBar(c.hp, c.maxHp));
 
   const hpText = document.createElement('div');
   hpText.className = 'combatant-info__hp data-mono';
-  hpText.textContent = `${data.hp} / ${data.maxHp} HP`;
+  hpText.textContent = `${c.hp} / ${c.maxHp} HP`;
   panel.appendChild(hpText);
 
   return panel;
 }
 
-/* ---------------- Message box (original-games text box role) ---------------- */
-
-function renderMessageBox() {
+function renderLog(messages) {
   const box = document.createElement('div');
   box.className = 'battle-message panel';
   box.setAttribute('aria-live', 'polite');
-  for (const line of MOCK_BATTLE.log) {
+  const recent = messages.slice(-8);
+  for (const line of recent) {
     const p = document.createElement('p');
     p.style.margin = '0 0 0.25rem';
     p.textContent = `▶ ${line}`;
     box.appendChild(p);
   }
+  if (!recent.length) {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.style.margin = '0';
+    p.textContent = 'The battle begins…';
+    box.appendChild(p);
+  }
   return box;
 }
 
-/* ---------------- Controls: 2x2 move grid + detail panel ---------------- */
+/* -------------------- moves grid + detail -------------------- */
 
-function renderControls() {
+function renderMoves(b) {
   const wrap = document.createElement('div');
   wrap.className = 'battle-controls';
 
@@ -157,113 +290,80 @@ function renderControls() {
   const detail = document.createElement('div');
   detail.className = 'move-detail panel';
 
-  let buttons = [];
+  const moves = b.availableMoves();
 
-  function selectMove(move) {
-    buttons.forEach((b) => b.classList.toggle('move-btn--selected', b.dataset.slug === move.slug));
-    renderMoveDetail(detail, move);
-  }
-
-  for (const mockMove of MOCK_BATTLE.player.moves) {
-    const real = findMove(slugify(mockMove.name));
-
-    // Wrapper owns the hover/focus listeners: disabled buttons don't fire
-    // mouse events reliably across browsers.
+  for (const m of moves) {
     const cell = document.createElement('div');
     cell.className = 'move-cell';
 
     const btn = document.createElement('button');
     btn.className = 'btn move-btn';
-    btn.dataset.slug = realSlug(mockMove.name, real);
-    btn.disabled = true;
+    btn.dataset.slug = m.slug;
+    if (m.pp <= 0) btn.disabled = true;
 
     const label = document.createElement('span');
     label.className = 'move-btn__label';
-    label.textContent = mockMove.name;
+    label.textContent = m.name;
 
     const meta = document.createElement('span');
     meta.className = 'move-btn__meta data-mono';
-    meta.innerHTML = `<span>${mockMove.type}</span><span>PP ${mockMove.pp}/${mockMove.maxPp}</span>`;
+    const typeSpan = document.createElement('span');
+    typeSpan.textContent = m.type;
+    const ppSpan = document.createElement('span');
+    ppSpan.textContent = `PP ${m.pp}/${m.maxPp}`;
+    meta.append(typeSpan, ppSpan);
 
     btn.append(label, meta);
+    btn.addEventListener('click', () => {
+      if (m.pp <= 0) return;
+      controller.chooseMoveAction(m.index);
+    });
 
-    const preview = () => {
-      if (real) renderMoveDetail(detail, real, mockMove);
-    };
-    cell.addEventListener('mouseenter', preview);
-    cell.addEventListener('focusin', preview);
+    cell.addEventListener('mouseenter', () => renderMoveDetail(detail, m));
+    cell.addEventListener('focusin', () => renderMoveDetail(detail, m));
 
     cell.appendChild(btn);
     grid.appendChild(cell);
-    buttons.push(btn);
+  }
+
+  // All PP gone? The engine forces Struggle — surface that clearly.
+  if (moves.length && moves.every((m) => m.pp <= 0)) {
+    const note = document.createElement('p');
+    note.className = 'muted';
+    note.textContent = 'No PP left — any action now triggers Struggle (with recoil).';
+    wrap.appendChild(note);
   }
 
   wrap.appendChild(grid);
   wrap.appendChild(detail);
+  if (moves.length) renderMoveDetail(detail, moves[0]);
 
-  // Default: show the first move.
-  const first = MOCK_BATTLE.player.moves[0];
-  renderMoveDetail(detail, findMove(slugify(first.name)), first);
-
-  const actions = document.createElement('div');
-  actions.className = 'battle-actions';
-
-  const switchBtn = document.createElement('button');
-  switchBtn.className = 'btn';
-  switchBtn.textContent = 'Switch';
-  switchBtn.disabled = true;
-  actions.appendChild(switchBtn);
-
-  const bagBtn = document.createElement('button');
-  bagBtn.className = 'btn';
-  bagBtn.textContent = `Bag (${2} items)`;
-  bagBtn.disabled = true;
-  actions.appendChild(bagBtn);
-
-  const resultsBtn = document.createElement('button');
-  resultsBtn.className = 'btn btn--danger';
-  resultsBtn.textContent = 'Skip preview → Results';
-  resultsBtn.addEventListener('click', () => navigate(ROUTES.PROJECT_RESULTS));
-  actions.appendChild(resultsBtn);
-
-  wrap.appendChild(actions);
   return wrap;
 }
 
-function slugify(name) {
-  return name.toLowerCase().replace(/[^a-z0-9]/g, '');
-}
-
-function realSlug(name, real) {
-  return real?.slug ?? slugify(name);
-}
-
-function renderMoveDetail(container, real, mockMove) {
+function renderMoveDetail(container, m) {
   container.innerHTML = '';
-
+  const real = getMove(m.slug);
   if (!real) {
     const p = document.createElement('p');
     p.className = 'muted';
-    p.textContent = 'Move data pending (Phase 2 dataset covers all Gen III moves).';
+    p.textContent = 'Move data unavailable.';
     container.appendChild(p);
     return;
   }
 
   const title = document.createElement('h3');
-  title.textContent =
-    mockMove?.name ?? real.slug[0].toUpperCase() + real.slug.slice(1);
+  title.textContent = real.name;
   container.appendChild(title);
 
   const badges = document.createElement('div');
   badges.className = 'type-badges';
   const typeLower = real.type.toLowerCase();
-  if (GEN3_TYPES.includes(typeLower)) {
-    const badge = document.createElement('span');
-    badge.className = 'type-badge';
-    badge.style.backgroundColor = `var(--type-${typeLower})`;
-    badge.textContent = real.type;
-    badges.appendChild(badge);
-  }
+  const badge = document.createElement('span');
+  badge.className = 'type-badge';
+  badge.style.backgroundColor = `var(--type-${typeLower})`;
+  badge.textContent = real.type;
+  badges.appendChild(badge);
   const cat = document.createElement('span');
   cat.className = 'type-badge';
   cat.style.backgroundColor = 'var(--color-panel-border)';
@@ -274,7 +374,7 @@ function renderMoveDetail(container, real, mockMove) {
   const stats = document.createElement('table');
   stats.className = 'move-detail__stats data-mono';
   const rows = [
-    ['PP', mockMove ? `${mockMove.pp}/${mockMove.maxPp}` : String(real.pp)],
+    ['PP', `${m.pp}/${m.maxPp}`],
     ['Power', typeof real.basePower === 'number' && real.basePower > 0 ? String(real.basePower) : '—'],
     ['Accuracy', real.accuracy === 'always' ? '✓' : typeof real.accuracy === 'number' ? `${real.accuracy}%` : '—'],
     ['Priority', String(real.priority ?? 0)],
@@ -290,22 +390,332 @@ function renderMoveDetail(container, real, mockMove) {
     stats.appendChild(tr);
   }
   container.appendChild(stats);
+}
 
-  // Fixed-height slot so the panel never changes size between moves —
-  // only the text inside changes.
-  const note = document.createElement('p');
-  note.className = 'move-detail__note muted';
-  const sec = real.secondary;
-  if (sec) {
-    const parts = [];
-    if (sec.chance) parts.push(`${sec.chance}%`);
-    if (sec.status) parts.push(sec.status);
-    if (sec.boosts) parts.push('stat change');
-    if (parts.length) {
-      note.textContent = `Secondary: ${parts.join(', ')} (implemented in Phase 3).`;
+/* -------------------- Switch / Bag panels -------------------- */
+
+function renderActionPanels(b) {
+  const wrap = document.createElement('div');
+  wrap.className = 'battle-actions';
+
+  // Switch panel (hidden until toggled).
+  const switchBox = document.createElement('div');
+  switchBox.className = 'panel';
+  switchBox.hidden = true;
+  const switchLabel = document.createElement('p');
+  switchLabel.className = 'form__label';
+  switchLabel.textContent = 'Switch to — uses your turn:';
+  switchBox.appendChild(switchLabel);
+  switchBox.appendChild(
+    renderPartyPicker((index) => controller.chooseSwitchAction(index), {
+      battle: b,
+      excludeActive: true,
+    }),
+  );
+  wrap.appendChild(switchBox);
+
+  // Bag panel (hidden until toggled).
+  const bagBox = document.createElement('div');
+  bagBox.className = 'panel';
+  bagBox.hidden = true;
+  const bagLabel = document.createElement('p');
+  bagLabel.className = 'form__label';
+  bagLabel.textContent = 'Bag — using an item uses your turn and applies to your active Pokémon:';
+  bagBox.appendChild(bagLabel);
+  bagBox.appendChild(renderBag((slug, moveIndex) => controller.useItemAction(slug, moveIndex), b));
+  wrap.appendChild(bagBox);
+
+  // Toggle buttons.
+  const switchBtn = document.createElement('button');
+  switchBtn.className = 'btn';
+  switchBtn.textContent = 'Switch';
+  switchBtn.addEventListener('click', () => {
+    switchBox.hidden = !switchBox.hidden;
+    if (!switchBox.hidden) bagBox.hidden = true;
+  });
+
+  const inv = b.inventory ?? {};
+  const totalItems = Object.values(inv).reduce((a, n) => a + n, 0);
+  const bagBtn = document.createElement('button');
+  bagBtn.className = 'btn';
+  bagBtn.textContent = `Bag (${totalItems} item${totalItems === 1 ? '' : 's'})`;
+  bagBtn.addEventListener('click', () => {
+    bagBox.hidden = !bagBox.hidden;
+    if (!bagBox.hidden) switchBox.hidden = true;
+  });
+
+  const resultsBtn = document.createElement('button');
+  resultsBtn.className = 'btn btn--danger';
+  resultsBtn.textContent = 'Abandon challenge';
+  resultsBtn.addEventListener('click', () => {
+    controller = null;
+    navigate(ROUTES.PROJECT_RESULTS);
+  });
+
+  wrap.append(switchBtn, bagBtn, resultsBtn);
+  return wrap;
+}
+
+/**
+ * Party picker list.
+ * @param {(index:number) => void} onPick
+ * @param {object} opts
+ * @param {object} opts.battle - live Battle (to find the active mon)
+ * @param {boolean} opts.excludeActive - hide the currently active mon
+ */
+function renderPartyPicker(onPick, opts = {}) {
+  const team = getChallenge().team;
+  const activeIndex = opts.battle
+    ? team.indexOf(opts.battle.activePlayer)
+    : -1;
+
+  const list = document.createElement('div');
+  list.className = 'party-list';
+
+  team.forEach((mon, index) => {
+    const row = document.createElement('button');
+    row.className = 'party-row';
+
+    const unavailable = mon.fainted || (opts.excludeActive && index === activeIndex);
+    if (unavailable) row.disabled = true;
+    if (mon.fainted) row.classList.add('party-row--fainted');
+
+    const img = pokemonSprite(mon.speciesId, { alt: mon.name, className: 'party-row__sprite' });
+    row.appendChild(img);
+
+    const info = document.createElement('div');
+    info.className = 'party-row__info';
+    const nameRow = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = mon.name;
+    nameRow.appendChild(strong);
+    if (mon.status) {
+      const badge = document.createElement('span');
+      badge.className = 'status-badge';
+      badge.textContent = STATUS_LABELS[mon.status] ?? mon.status.toUpperCase();
+      nameRow.appendChild(badge);
     }
-  } else if (real.fixedDamage) {
-    note.textContent = 'Deals fixed damage (implemented in Phase 3).';
+    info.appendChild(nameRow);
+    info.appendChild(hpBar(mon.hp, mon.maxHp));
+    const hp = document.createElement('span');
+    hp.className = 'data-mono muted';
+    hp.style.fontSize = '0.75rem';
+    hp.textContent = mon.fainted ? 'Fainted' : `${mon.hp}/${mon.maxHp} HP · Lv.${mon.level}`;
+    info.appendChild(hp);
+    row.appendChild(info);
+
+    if (!unavailable) row.addEventListener('click', () => onPick(index));
+    list.appendChild(row);
+  });
+
+  return list;
+}
+
+function renderBag(onUse, b) {
+  const inv = b.inventory ?? {};
+  const list = document.createElement('div');
+  list.className = 'bag-list';
+
+  const entries = Object.entries(inv).filter(([, qty]) => qty > 0);
+  if (!entries.length) {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = 'The bag is empty.';
+    list.appendChild(p);
+    return list;
   }
-  container.appendChild(note);
+
+  for (const [slug, qty] of entries) {
+    const display = itemDisplay(slug);
+    const row = document.createElement('div');
+    row.className = 'bag-row';
+
+    if (display) {
+      const img = document.createElement('img');
+      img.className = 'bag-row__sprite';
+      img.src = display.spriteUrl;
+      img.alt = display.name;
+      img.loading = 'lazy';
+      img.addEventListener('error', () => {
+        img.src = display.fallbackUrl;
+      }, { once: true });
+      row.appendChild(img);
+    }
+
+    const info = document.createElement('div');
+    info.className = 'bag-row__info';
+    const strong = document.createElement('strong');
+    strong.textContent = `${display?.name ?? slug} ×${qty}`;
+    info.appendChild(strong);
+    const desc = document.createElement('p');
+    desc.className = 'muted';
+    desc.style.margin = '0.15rem 0 0';
+    desc.style.fontSize = '0.8rem';
+    desc.textContent = display?.description ?? '';
+    info.appendChild(desc);
+    row.appendChild(info);
+
+    const useBtn = document.createElement('button');
+    useBtn.className = 'btn';
+    useBtn.textContent = 'Use';
+    useBtn.addEventListener('click', () => {
+      // Ether needs a move choice; a minimal prompt() keeps 4.4 scope tight
+      // (a proper move-picker panel arrives with the 4.5 polish pass).
+      let moveIndex;
+      if (slug === 'ether') {
+        const options = b.activePlayer.moves
+          .map((m, i) => `${i + 1}. ${getMove(m.slug)?.name ?? m.slug} (${m.pp}/${m.maxPp} PP)`)
+          .join('\n');
+        const answer = window.prompt(`Restore PP of which move?\n${options}\n\nEnter move number:`, '1');
+        if (!answer) return;
+        moveIndex = Number(answer) - 1;
+        if (!Number.isInteger(moveIndex) || moveIndex < 0 || moveIndex >= b.activePlayer.moves.length) {
+          return;
+        }
+      }
+      onUse(slug, moveIndex);
+    });
+    row.appendChild(useBtn);
+
+    list.appendChild(row);
+  }
+
+  return list;
+}
+
+/* -------------------- phase: intermission -------------------- */
+
+function renderIntermission(s) {
+  const wrap = document.createElement('div');
+
+  wrap.appendChild(
+    notice(
+      'Encounter cleared! Your team keeps its HP, PP, and status conditions — items are the only recovery.',
+      'success',
+    ),
+  );
+
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  const h = document.createElement('h2');
+  h.textContent = 'Tend to your team';
+  panel.appendChild(h);
+
+  const p = document.createElement('p');
+  p.className = 'muted';
+  p.textContent = 'Optional: use items between battles. The next trainer is waiting.';
+  panel.appendChild(p);
+
+  // Party status (read-only).
+  const statusList = document.createElement('div');
+  statusList.className = 'party-list';
+  s.challenge.team.forEach((mon) => {
+    const row = document.createElement('div');
+    row.className = 'party-row party-row--static';
+    const img = pokemonSprite(mon.speciesId, { alt: mon.name, className: 'party-row__sprite' });
+    row.appendChild(img);
+    const info = document.createElement('div');
+    info.className = 'party-row__info';
+    const nameRow = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = mon.name;
+    nameRow.appendChild(strong);
+    if (mon.status) {
+      const badge = document.createElement('span');
+      badge.className = 'status-badge';
+      badge.textContent = STATUS_LABELS[mon.status] ?? mon.status.toUpperCase();
+      nameRow.appendChild(badge);
+    }
+    info.appendChild(nameRow);
+    info.appendChild(hpBar(mon.hp, mon.maxHp));
+    const hp = document.createElement('span');
+    hp.className = 'data-mono muted';
+    hp.style.fontSize = '0.75rem';
+    hp.textContent = mon.fainted ? 'Fainted' : `${mon.hp}/${mon.maxHp} HP`;
+    info.appendChild(hp);
+    row.appendChild(info);
+    statusList.appendChild(row);
+  });
+  panel.appendChild(statusList);
+
+  // Item uses that make sense right now.
+  const healPanel = document.createElement('div');
+  healPanel.className = 'bag-list';
+  let offered = 0;
+  for (const [slug, qty] of Object.entries(s.challenge.inventory)) {
+    if (qty <= 0) continue;
+    const display = itemDisplay(slug);
+    s.challenge.team.forEach((mon, i) => {
+      if (mon.fainted) return;
+      if ((slug === 'potion' || slug === 'superpotion') && mon.hp >= mon.maxHp) return;
+      if (slug === 'fullheal' && !mon.status) return;
+      offered++;
+      const row = document.createElement('div');
+      row.className = 'bag-row';
+      const label = document.createElement('span');
+      label.textContent = `${display?.name ?? slug} → ${mon.name}`;
+      row.appendChild(label);
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.textContent = 'Use';
+      btn.addEventListener('click', () => controller.healBetweenEncounters(slug, i));
+      row.appendChild(btn);
+      healPanel.appendChild(row);
+    });
+  }
+  if (!offered) {
+    const p2 = document.createElement('p');
+    p2.className = 'muted';
+    p2.textContent = 'No item uses recommended right now — your team is in good shape.';
+    healPanel.appendChild(p2);
+  }
+  panel.appendChild(healPanel);
+
+  const next = document.createElement('button');
+  next.className = 'btn btn--primary';
+  next.textContent = 'Face the next trainer →';
+  next.addEventListener('click', () => controller.continueRoute());
+  panel.appendChild(next);
+
+  wrap.appendChild(panel);
+  return wrap;
+}
+
+/* -------------------- phase: challenge over -------------------- */
+
+function renderChallengeOver(s) {
+  const wrap = document.createElement('div');
+  const won = s.challenge.phase === 'won';
+
+  wrap.appendChild(
+    notice(
+      won
+        ? 'Gym Challenge complete! The Boulder Badge is yours.'
+        : 'The challenge ends here — for now. Regroup and try a new route.',
+      won ? 'success' : 'warning',
+    ),
+  );
+
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+
+  const summary = document.createElement('ul');
+  for (const r of s.challenge.results) {
+    const li = document.createElement('li');
+    li.textContent = `${r.trainer}: ${r.won ? 'defeated' : '— defeat'}`;
+    summary.appendChild(li);
+  }
+  panel.appendChild(summary);
+
+  const resultsBtn = document.createElement('button');
+  resultsBtn.className = 'btn btn--primary';
+  resultsBtn.textContent = 'See full Results';
+  resultsBtn.addEventListener('click', () => {
+    controller = null;
+    navigate(ROUTES.PROJECT_RESULTS);
+  });
+  panel.appendChild(resultsBtn);
+
+  wrap.appendChild(panel);
+  return wrap;
 }
