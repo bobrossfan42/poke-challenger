@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "id": "pewter",
+    "schemaVersion": 1,
+    "note": "First Gym Challenge — Pewter City, Rock-type. Linear trainer route in fixed order (spec §2.1/§2.3), exactly like a mainline route: five Gym Trainers in order, then the Gym Leader with exactly three Pokémon.",
+    "dataSources": "Species/types/base stats: src/data/pokedex/pokedex-151.json (Phase 2). Move numbers: src/data/gen3/gen3-moves.json (Phase 2, Gen III corrections). Learnsets: hand-verified against Bulbapedia Generation III learnset tables and Serebii (FRLG columns) in the Phase 4 planning session — every move below is learnable at or below the Pokémon's configured level. Brock's FRLG team (Geodude Lv12 / Onix Lv14) per Bulbapedia; our Leader fields three Pokémon per spec §2.3, so Graveler joins the canonical Rock lineup."
+  },
+  "gym": {
+    "id": "pewter",
+    "name": "Pewter Gym Challenge",
+    "city": "Pewter City",
+    "specialty": "Rock",
+    "badge": "Boulder Badge",
+    "leader": {
+      "name": "Brock",
+      "title": "Gym Leader of Pewter City",
+      "description": "The toughest Rock-type opponent in Kanto. His Pokémon are wall-like: high Defense, the Sturdy Ability, and moves that punish careless charging. Grass, Water, and Electric attacks cut through Rock like a knife through butter."
+    },
+    "description": "Climb the path past the Gym Trainers and face Brock in a full three-Pokémon battle. Your team's condition, PP, and status conditions carry through every encounter — manage your resources."
+  },
+  "playerPool": [
+    {
+      "speciesId": 1,
+      "level": 15,
+      "moves": ["vinewhip", "sleeppowder", "tackle", "growl"],
+      "blurb": "Grass/Poison — sleeps foes, whittles with Vine Whip. Strong vs. Brock's Rocks."
+    },
+    {
+      "speciesId": 7,
+      "level": 15,
+      "moves": ["watergun", "bubble", "tackle", "tailwhip"],
+      "blurb": "Water — Bubble even shaves Speed. A reliable answer to Rock."
+    },
+    {
+      "speciesId": 25,
+      "level": 15,
+      "moves": ["thundershock", "growl", "tailwhip"],
+      "blurb": "Electric — 4× damage vs. water-typed Rocks… and Brock's pair both fear it."
+    },
+    {
+      "speciesId": 4,
+      "level": 15,
+      "moves": ["ember", "growl"],
+      "blurb": "Fire — Ember burns and Rock fears fire, but beware Rock's return attacks."
+    },
+    {
+      "speciesId": 16,
+      "level": 15,
+      "moves": ["gust", "tackle"],
+      "blurb": "Normal/Flying — fast and flexible; Gust picks off slower threats."
+    },
+    {
+      "speciesId": 69,
+      "level": 15,
+      "moves": ["vinewhip", "sleeppowder"],
+      "blurb": "Grass — same super-effective pressure as Bulbasaur, with Sleep Powder control."
+    },
+    {
+      "speciesId": 19,
+      "level": 15,
+      "moves": ["tackle", "tailwhip"],
+      "blurb": "Normal — cheap and quick, but mostly a body to throw at Rock."
+    },
+    {
+      "speciesId": 133,
+      "level": 15,
+      "moves": ["tackle", "tailwhip"],
+      "blurb": "Normal — adaptable and dependable; its typing at least avoids Rock's worst matchups."
+    },
+    {
+      "speciesId": 74,
+      "level": 15,
+      "moves": ["rockthrow", "tackle"],
+      "ability": "sturdy",
+      "blurb": "Rock/Ground with Sturdy — survives any full-HP KO hit once. A bold Rock-vs-Rock pick."
+    }
+  ],
+  "itemAllotment": [
+    { "item": "potion", "quantity": 2 },
+    { "item": "fullheal", "quantity": 1 }
+  ],
+  "encounters": [
+    {
+      "index": 1,
+      "kind": "trainer",
+      "trainer": { "name": "Youngster Milo", "class": "Youngster" },
+      "intro": "Hey! My Rattata is small but it's got heart! Let's battle!",
+      "defeat": "Aww, Rattata! You must've gotten a strong team…",
+      "team": [
+        { "speciesId": 19, "level": 12, "moves": ["tackle", "tailwhip"] }
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "trainer",
+      "trainer": { "name": "Lass Dana", "class": "Lass" },
+      "intro": "Hihi! Double battle feel incoming — Pidgey first!",
+      "defeat": "You were stronger than you let on. Nice one!",
+      "team": [
+        { "speciesId": 16, "level": 12, "moves": ["tackle", "gust"] },
+        { "speciesId": 19, "level": 12, "moves": ["tackle", "tailwhip"] }
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "trainer",
+      "trainer": { "name": "Picnicker Amy", "class": "Picnicker" },
+      "intro": "I stopped here for a picnic… but a challenge is better than a sandwich!",
+      "defeat": "Well played. The path ahead gets rocky, literally.",
+      "team": [
+        { "speciesId": 133, "level": 13, "moves": ["tackle", "tailwhip"] },
+        { "speciesId": 69, "level": 13, "moves": ["vinewhip"] }
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "trainer",
+      "trainer": { "name": "Junior Trainer Cole", "class": "Junior Trainer" },
+      "intro": "I've been training for the Gym Leader all week. No mercy!",
+      "defeat": "Sparking… okay, fine, you win. Brock won't go easy on you!",
+      "team": [
+        { "speciesId": 25, "level": 14, "moves": ["thundershock", "growl", "tailwhip"] },
+        { "speciesId": 16, "level": 14, "moves": ["tackle", "gust"] }
+      ]
+    },
+    {
+      "index": 5,
+      "kind": "trainer",
+      "trainer": { "name": "Cooltrainer Nina", "class": "Cooltrainer" },
+      "intro": "So you made it this far. Show me what five battles have taught you.",
+      "defeat": "Impressive. The Gym Leader is waiting — and he does not lose to type matchups alone.",
+      "team": [
+        { "speciesId": 69, "level": 15, "moves": ["vinewhip", "sleeppowder"] },
+        { "speciesId": 4, "level": 15, "moves": ["ember", "growl"] }
+      ]
+    },
+    {
+      "index": 6,
+      "kind": "leader",
+      "trainer": { "name": "Brock", "class": "Gym Leader" },
+      "intro": "Welcome to the Pewter Gym. I am Brock, master of the Rock-type. My walls will break your strategy — if you can't see the type chart clearly enough.",
+      "defeat": "Crystal clear. You read the field better than I did. Take the Boulder Badge — it is yours by right.",
+      "team": [
+        {
+          "speciesId": 74,
+          "level": 16,
+          "moves": ["tackle", "rockthrow"],
+          "ability": "sturdy",
+          "note": "FRLG Brock's Geodude has Rock Head; Rock Head is not implemented in the catalog, so this lineup uses the implemented Sturdy instead (rejected-not-approximated rule). Flagged for user review."
+        },
+        {
+          "speciesId": 75,
+          "level": 16,
+          "moves": ["tackle", "rockthrow"],
+          "note": "Added third Pokémon: spec §2.3 requires the Gym Leader to field exactly three. Graveler keeps Brock's canonical Rock lineup."
+        },
+        {
+          "speciesId": 95,
+          "level": 18,
+          "moves": ["tackle", "rockthrow", "rockslide"],
+          "ability": null,
+          "note": "FRLG Brock's ace Onix (Rock Head; see Geodude note). Rock Slide is a legitimate FRLG move-tutor/egg move for Onix. Rockslide carries a 30% flinch chance."
+        }
+      ]
+    }
+  ]
+}

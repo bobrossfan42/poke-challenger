@@ -120,6 +120,16 @@ double-damage-vs-semi-invulnerable clause), entry hazards, Trainer-field effects
 - **Casing convention:** chart JSON = Title-Case (source of truth); Pokédex `types` = lowercase.
   All engine lookups normalize via `typeChart.js` (`normalizeType`/`hasType`) — never compare
   type strings with raw `includes()`.
+- **PS base table leaks modern values:** `data/moves.ts` holds CURRENT-gen numbers and the gen3
+  mod only overrides what it needs. Verified corrections now encoded in
+  `fetch-gen3-moves.mjs` (`GEN3_VALUE_OVERRIDES`): Tackle 35/95 (not 40/100), Bubble 20 power
+  (not 40), Vine Whip 35 power (not 45). Sources: Bulbapedia Gen III learnset tables + Serebii
+  Gen III AttackDex. When adding selectable moves, check their Gen III values the same way.
+- **Learnsets for Phase 4 teams were hand-verified** against Bulbapedia Gen III learnset pages
+  (FRLG columns where they differ): Bulbasaur, Charmander, Pikachu, Pidgey, Squirtle, Rattata,
+  Magikarp (Tackle only at Lv15), Eevee, Zubat, Bellsprout, Geodude, Graveler, Onix (Rock Slide
+  = FRLG tutor/egg move). Brock FRLG team: Geodude Lv12 + Onix Lv14 (Bulbapedia); Rock Head is
+  NOT implemented → leader uses Sturdy instead, flagged for user review.
 
 ## 7. Data Pipeline Notes (Phase 2, complete)
 

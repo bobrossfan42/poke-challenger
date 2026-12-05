@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-05T01:03:21.302Z",
+    "generatedAt": "2026-12-05T01:58:19.643Z",
     "source": "Pokémon Showdown data (master branch): data/moves.ts + data/mods/gen3/moves.ts; learnsets from PokéAPI",
     "membershipRule": "learnable by a Gen I–III Pokémon in RSE/FRLG/E version groups, or overridden by the PS Gen 3 mod",
     "categoryRule": "Gen III physical/special split is by move type",
@@ -445,7 +445,7 @@
       "category": "Special",
       "num": 22,
       "type": "Grass",
-      "basePower": 45,
+      "basePower": 35,
       "accuracy": 100,
       "pp": 10,
       "priority": 0,
@@ -668,8 +668,8 @@
       "category": "Physical",
       "num": 33,
       "type": "Normal",
-      "basePower": 40,
-      "accuracy": 100,
+      "basePower": 35,
+      "accuracy": 95,
       "pp": 35,
       "priority": 0,
       "flags": [
@@ -2900,7 +2900,7 @@
       "category": "Special",
       "num": 145,
       "type": "Water",
-      "basePower": 40,
+      "basePower": 20,
       "accuracy": 100,
       "pp": 30,
       "priority": 0,

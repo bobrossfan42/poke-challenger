@@ -52,6 +52,24 @@ const GEN3_TYPE_OVERRIDES = {
   sweetkiss: 'Normal',
 };
 
+/**
+ * Verified Generation III numeric corrections.
+ *
+ * The PS base table (data/moves.ts) holds CURRENT-generation values, and the
+ * Gen 3 mod only overrides what it needs to — so moves whose power/accuracy
+ * changed after Gen III silently leak modern numbers into this dataset.
+ * The entries below were verified against the Gen III learnset tables on
+ * Bulbapedia and the Serebii Generation III AttackDex:
+ *   - Tackle:     35 power / 95 accuracy in Gen III (modern: 40 / 100)
+ *   - Bubble:     20 power in Gen III (modern: 40); Speed-lower 10% kept
+ *   - Vine Whip:  35 power in Gen III (modern: 45); PP 10 kept (gen3 mod)
+ */
+const GEN3_VALUE_OVERRIDES = {
+  tackle: { basePower: 35, accuracy: 95 },
+  bubble: { basePower: 20 },
+  vinewhip: { basePower: 35 },
+};
+
 /** Gen III physical/special split (spec §4.2). */
 export const GEN3_PHYSICAL_TYPES = new Set([
   'Normal', 'Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel',
@@ -282,6 +300,9 @@ async function main() {
 
     // Historical type corrections (no Fairy type in Gen III).
     if (GEN3_TYPE_OVERRIDES[slug]) merged.type = GEN3_TYPE_OVERRIDES[slug];
+
+    // Verified Gen III numeric corrections (see table comment for sources).
+    if (GEN3_VALUE_OVERRIDES[slug]) Object.assign(merged, GEN3_VALUE_OVERRIDES[slug]);
 
     // Gen III membership: learnable by a Gen I–III Pokémon in Gen III games,
     // or behaviorally defined by the Gen 3 mod.

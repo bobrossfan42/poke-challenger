@@ -1,0 +1,145 @@
+/**
+ * Gym configuration tests (Phase 4.1).
+ *
+ * The gym config is data-driven (spec §2.1): these tests enforce its schema
+ * and cross-check every reference against the validated Phase 2/3 datasets
+ * and the move catalog — a config that references an unknown species, an
+ * unimplemented move, or breaks the encounter structure fails loudly here.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import pewter from '../src/data/gyms/pewter-gym.json' with { type: 'json' };
+import pokedex from '../src/data/pokedex/pokedex-151.json' with { type: 'json' };
+import { getMove, isImplemented } from '../src/engine/moveCatalog.js';
+import { createCombatant } from '../src/engine/battle.js';
+
+const DEX_IDS = new Set(pokedex.map((p) => p.id));
+
+function loadGym(file) {
+  const raw = readFileSync(resolve(process.cwd(), `src/data/gyms/${file}`), 'utf8');
+  return JSON.parse(raw);
+}
+
+describe('pewter-gym.json schema', () => {
+  const gym = pewter;
+
+  it('has the top-level sections', () => {
+    expect(gym.meta.id).toBe('pewter');
+    expect(gym.gym.id).toBe('pewter');
+    expect(gym.gym.specialty).toBe('Rock');
+    expect(Array.isArray(gym.playerPool)).toBe(true);
+    expect(Array.isArray(gym.itemAllotment)).toBe(true);
+    expect(Array.isArray(gym.encounters)).toBe(true);
+  });
+
+  it('defines exactly six encounters: five trainers then the leader', () => {
+    expect(gym.encounters).toHaveLength(6);
+    const trainers = gym.encounters.filter((e) => e.kind === 'trainer');
+    const leaders = gym.encounters.filter((e) => e.kind === 'leader');
+    expect(trainers).toHaveLength(5);
+    expect(leaders).toHaveLength(1);
+    // Linear order, fixed sequence (spec §2.3): indices 1..6, leader last.
+    expect(gym.encounters.map((e) => e.index)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(gym.encounters[5].kind).toBe('leader');
+  });
+
+  it('trainer teams are 1–2 Pokémon; the leader fields exactly 3', () => {
+    for (const enc of gym.encounters) {
+      expect(enc.team.length).toBeGreaterThanOrEqual(1);
+      if (enc.kind === 'trainer') {
+        expect(enc.team.length).toBeLessThanOrEqual(2);
+      } else {
+        expect(enc.team).toHaveLength(3);
+      }
+      expect(enc.trainer?.name).toBeTruthy();
+      expect(enc.intro).toBeTruthy();
+      expect(enc.defeat).toBeTruthy();
+    }
+  });
+
+  it('every referenced species exists in the 151 Pokédex', () => {
+    const refs = [
+      ...gym.playerPool.map((p) => p.speciesId),
+      ...gym.encounters.flatMap((e) => e.team.map((m) => m.speciesId)),
+    ];
+    expect(refs.length).toBeGreaterThan(0);
+    for (const id of refs) {
+      expect(DEX_IDS.has(id), `species ${id} missing from pokedex-151`).toBe(true);
+    }
+  });
+
+  it('every move is cataloged, implemented, and within the 4-move limit', () => {
+    const all = [
+      ...gym.playerPool.flatMap((p) => p.moves),
+      ...gym.encounters.flatMap((e) => e.team.flatMap((m) => m.moves)),
+    ];
+    expect(all.length).toBeGreaterThan(0);
+    for (const slug of all) {
+      expect(isImplemented(slug), `move "${slug}" is not implemented`).toBe(true);
+      expect(getMove(slug), `move "${slug}" failed catalog lookup`).toBeTruthy();
+    }
+    for (const mon of [...gym.playerPool, ...gym.encounters.flatMap((e) => e.team)]) {
+      expect(mon.moves.length).toBeGreaterThanOrEqual(1);
+      expect(mon.moves.length).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('only implemented abilities are assigned; others are absent (null)', () => {
+    const allowed = new Set(['sturdy', 'levitate']);
+    const all = [...gym.playerPool, ...gym.encounters.flatMap((e) => e.team)];
+    for (const mon of all) {
+      if (mon.ability !== undefined && mon.ability !== null) {
+        expect(allowed.has(mon.ability), `ability "${mon.ability}" not implemented`).toBe(true);
+      }
+    }
+  });
+
+  it('levels are sane and trainer difficulty rises toward the leader', () => {
+    for (const p of gym.playerPool) {
+      expect(p.level).toBeGreaterThanOrEqual(5);
+      expect(p.level).toBeLessThanOrEqual(100);
+    }
+    const leaderLevels = gym.encounters[5].team.map((m) => m.level);
+    for (const enc of gym.encounters.slice(0, 5)) {
+      for (const mon of enc.team) {
+        // Route trainers stay below the leader's levels.
+        expect(mon.level).toBeLessThan(Math.min(...leaderLevels));
+      }
+    }
+  });
+
+  it('fixed item allotment totals a small, limited supply', () => {
+    const total = gym.itemAllotment.reduce((sum, i) => sum + i.quantity, 0);
+    expect(total).toBeGreaterThanOrEqual(2);
+    expect(total).toBeLessThanOrEqual(5);
+    for (const entry of gym.itemAllotment) {
+      expect(['potion', 'superpotion', 'fullheal', 'ether']).toContain(entry.item);
+      expect(entry.quantity).toBeGreaterThan(0);
+    }
+  });
+
+  it('every config entry builds a valid engine combatant', () => {
+    // The ultimate integration check: if the engine accepts every team,
+    // species/moves/abilities all resolve.
+    for (const p of gym.playerPool) {
+      const c = createCombatant({ ...p, side: 'player' });
+      expect(c.maxHp).toBeGreaterThan(0);
+      expect(c.moves).toHaveLength(p.moves.length);
+    }
+    for (const enc of gym.encounters) {
+      for (const mon of enc.team) {
+        const c = createCombatant({ ...mon, side: 'opponent' });
+        expect(c.maxHp).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe('gym config loader', () => {
+  it('loads the same content as the direct import', () => {
+    expect(loadGym('pewter-gym.json')).toEqual(pewter);
+  });
+});
