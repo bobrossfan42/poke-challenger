@@ -245,8 +245,10 @@ describe('Battle Arena view — turn loop (regression)', () => {
     [...el.querySelectorAll('button')].find((b) =>
       b.textContent.includes('Begin Battle'),
     ).click();
-    expect(el.querySelectorAll('.party-pokes__ball').length).toBe(2);
-    expect(el.querySelectorAll('.party-pokes__ball--fainted').length).toBe(0);
+    // Pips live in the trainer banner (tied to the portrait/name).
+    const banner = el.querySelector('.trainer-banner');
+    expect(banner.querySelectorAll('.party-pokes__ball').length).toBe(2);
+    expect(banner.querySelectorAll('.party-pokes__ball--fainted').length).toBe(0);
   });
 
   it('plays the faint animation on the KO frame (persistent hide must not mask it)', () => {

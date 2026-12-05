@@ -198,7 +198,13 @@ function renderBattle(s) {
   const snap = frame ? frame.snapshot : s.snapshot;
   const messages = frame ? frame.messages : s.messages;
 
-  if (s.encounter) wrap.appendChild(renderTrainerBanner(s.encounter));
+  if (s.encounter) {
+    // Party pips live in the trainer banner (tied to the portrait), and
+    // must track the playback frame so a pip greys as the KO reveals.
+    wrap.appendChild(
+      renderTrainerBanner(s.encounter, (frame ? frame.snapshot : snap).opponentParty),
+    );
+  }
 
   // Battle scene quadrants.
   const scene = renderScene(snap);
@@ -240,7 +246,7 @@ function renderBattle(s) {
   return wrap;
 }
 
-function renderTrainerBanner(enc) {
+function renderTrainerBanner(enc, party) {
   const banner = document.createElement('div');
   banner.className = 'trainer-banner panel';
 
@@ -267,6 +273,11 @@ function renderTrainerBanner(enc) {
       ? 'Gym Leader — the challenge ends with this battle.'
       : `Gym Trainer ${enc.index} of the route.`;
   text.appendChild(sub);
+  // Classic party indicators (mainline style): pokeball pips under the
+  // trainer's name — greyed out for fainted team members. Hidden for
+  // single-Pokémon trainers and on the intro screen (no party yet).
+  const pokes = renderPartyPokes(party);
+  if (pokes) text.appendChild(pokes);
   banner.appendChild(text);
 
   return banner;
@@ -279,9 +290,6 @@ function renderScene(snap) {
   const oppInfo = document.createElement('div');
   oppInfo.className = 'battle-quadrant battle-quadrant--info';
   oppInfo.appendChild(renderCombatantPanel(snap.opponent, 'opponent'));
-  // Classic party indicators: pokeball pips for the opponent's team.
-  const pokes = renderPartyPokes(snap.opponentParty);
-  if (pokes) oppInfo.appendChild(pokes);
   scene.appendChild(oppInfo);
 
   const oppSprite = document.createElement('div');

@@ -295,6 +295,18 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--space-3);
   align-items: stretch;
+  margin-bottom: var(--space-3); /* breathing room before the action row */
+}
+
+/* Narrow screens: stack the detail panel under the move grid instead of
+   squeezing the buttons. */
+@media (max-width: 820px) {
+  .battle-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .move-detail {
+    min-height: 0;
+  }
 }
 
 .move-grid-2x2 {
@@ -318,6 +330,10 @@
   text-align: left;
   padding: var(--space-3);
   min-height: 64px;
+  /* Long move names wrap INSIDE the button instead of bursting into the
+     rows below. */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .move-btn__label { font-weight: 700; }
@@ -371,6 +387,15 @@
   display: flex;
   gap: var(--space-2);
   flex-wrap: wrap;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-panel-border);
+}
+
+/* An open Switch/Bag panel takes its own full-width row instead of
+   squeezing in beside the toggle buttons. */
+.battle-actions > .panel:not([hidden]) {
+  flex: 1 0 100%;
 }
 
 /* ---------- Notices ---------- */
