@@ -192,7 +192,8 @@ Prompts used at each development stage and their outcomes are documented here as
 - **Layered Gym Scenery:** The arena now stages fights on a real backdrop. `gymSceneArt.js` builds a per-specialty scene — Pewter's Rock gym gets a mountainous arena: dusk sky with a low sun glow, three parallax ridge layers, rocky battle platforms under each combatant, and framing boulders. Ambient motion: drifting dust motes, a slow mist band, and breathing platform glows — all phase-seeded from a module epoch with negative animation-delay so the loops read continuous despite the arena's frequent re-renders. Cursor parallax shifts the ridge layers by depth (offset persisted across re-renders, skipped under reduced motion), and hit/crit cues burst impact dust at the struck Pokémon's feet. Decorative throughout: the engine never waits on any of it, and unknown gyms simply render without a backdrop. Covered by `tests/gymScene.test.js`.
 - **Rebrand — PokeChallenger:** The project is renamed from *Pokemon Battle
   Lab* to **PokeChallenger**, built around challenging gym leaders and earning
-  their badges. A new emblem (transparent PNG, 256×256) serves as the header
+  their badges. A new emblem (keyed from a baked-in checkerboard to true
+  transparency and trimmed to the mark; 256px PNG) serves as the header
   logo beside the wordmark and as the site favicon, replacing the CSS-drawn
   pokeball and the SVG favicon. Wordmark, footer tagline, page title, meta
   description, package name, and every doc reference are updated; repo URLs
