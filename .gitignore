@@ -33,3 +33,6 @@ scripts/cache
 *.njsproj
 *.sln
 *.sw?
+
+# Firebase CLI local deploy cache
+.firebase/
