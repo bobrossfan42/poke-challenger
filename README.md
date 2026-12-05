@@ -4,6 +4,10 @@
 
 A browser-based Pokémon Gym Challenge simulator inspired by Gym challenges from the Generation I–III Pokémon games.
 
+## Project Specification
+
+The full development brief — requirements, gameplay rules, roadmap and course assignment requirements — is maintained in [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md). **Read that file before any development work on this repository.**
+
 ## Project Overview
 
 Pokemon Battle Lab is a standalone, replayable Gym simulator. Players select a Gym Challenge, prepare a team of three preconfigured Pokémon, select a limited supply of recovery items, and battle five Gym Trainers before challenging the Gym Leader.
