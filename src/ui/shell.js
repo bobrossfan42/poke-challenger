@@ -34,7 +34,7 @@ export function createShell(container, activePage) {
   const footer = document.createElement('footer');
   footer.className = 'app-footer';
   footer.textContent =
-    'Pokemon Battle Lab — a Gym Challenge simulator. Fan project; not affiliated with Nintendo or The Pokémon Company.';
+    'PokeChallenger — challenge Pokémon gyms and earn their badges. Fan project; not affiliated with Nintendo or The Pokémon Company.';
   shell.appendChild(footer);
 
   container.appendChild(shell);
@@ -51,7 +51,17 @@ function createHeader(activePage) {
   const title = document.createElement('a');
   title.className = 'app-title';
   title.href = `#${ROUTES.PROJECT}`;
-  title.textContent = 'Pokémon Battle Lab';
+  // Project emblem beside the wordmark (decorative: aria-hidden so screen
+  // readers only hear the text title).
+  const logo = document.createElement('img');
+  logo.className = 'app-title__logo';
+  logo.src = '/poke-challenger-logo.png';
+  logo.alt = '';
+  logo.setAttribute('aria-hidden', 'true');
+  title.appendChild(logo);
+  const wordmark = document.createElement('span');
+  wordmark.textContent = 'PokeChallenger';
+  title.appendChild(wordmark);
   inner.appendChild(title);
 
   const nav = document.createElement('nav');

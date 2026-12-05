@@ -11,7 +11,7 @@
 
 ## 1. Project Identity
 
-**Pokemon Battle Lab** — browser-based Pokémon Gym Challenge simulator (DGMD2400 course project).
+**PokeChallenger** — browser-based Pokémon Gym Challenge simulator (DGMD2400 course project).
 
 - Gen III (FireRed/LeafGreen) battle mechanics — type-based physical/special split, no Fairy.
 - Gen V Black/White animated sprites (presentation only; combat stays Gen III).
@@ -27,7 +27,7 @@
 | Item | Value |
 |---|---|
 | Working directory | `C:/Users/Anthony.DESKTOP-F8F3P08/Documents/Schoolwork/DGMD2400/PokemonBattleLab2` |
-| Repo | https://github.com/bobrossfan42/pokemon-battle-lab-pi (public, branch `main`) |
+| Repo | https://github.com/bobrossfan42/poke-challenger (public, branch `main`) |
 | Push policy | commit + push at every completed milestone |
 | Stack | Vanilla JS ES modules, Vite 8, Vitest 5, Node 24 |
 | Dev server | `npm run dev` → http://localhost:5173 (user watches progress live; HMR) |
@@ -293,6 +293,10 @@ mist / platform glow stay continuous across arena re-renders via negative animat
 cursor parallax with persisted depth offsets, hit/crit dust bursts wired into the cue
 applier. All decorative; reduced-motion-safe; unknown gyms render without a backdrop.
 184 tests.
+**Rebrand to PokeChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
+256px, transparent), favicon, footer tagline, package name, and all doc references updated;
+the old CSS pokeball + SVG favicon are removed. The GitHub repo rename itself (`poke-challenger`)
+is pending with the repo owner — the old URL keeps redirecting until then.
 **Open data question (still open):** `battleReady` is false for ALL 151 species in
 pokedex-151.json — the Pokédex status chip reads "Dex data only" everywhere, even for the
 21 pool species whose Gen III data we verified. Decide whether to flip the flag for verified

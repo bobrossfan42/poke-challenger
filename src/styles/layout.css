@@ -1,5 +1,5 @@
 /* ============================================================
-   Pokemon Battle Lab — Layout: shell, header nav, sub-nav, footer
+   PokeChallenger — Layout: shell, header nav, sub-nav, footer
    ============================================================ */
 
 .app-shell {
@@ -47,19 +47,15 @@
   align-items: center;
 }
 
-/* CSS-drawn pokeball beside the title: red top, dark band, cream base,
-   with the centre button. Purely decorative. */
-.app-title::before {
-  content: '';
-  display: inline-block;
-  width: 1em;
-  height: 1em;
+/* Project emblem beside the wordmark (public/poke-challenger-logo.png).
+   Decorative: the img is aria-hidden in the markup. Scales with the title's
+   font-size; the soft red glow ties it to the header seam. */
+.app-title__logo {
+  width: 1.7em;
+  height: 1.7em;
   margin-right: 0.5em;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #17141d 0 19%, #f2eee7 19% 31%, #17141d 31% 37%, transparent 37%),
-    linear-gradient(180deg, #ff6a6c 0 42%, #17141d 42% 58%, #e9e4da 58% 100%);
-  box-shadow: 0 0 12px rgb(255 96 98 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.35);
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgb(255 96 98 / 0.35));
 }
 
 .app-title:hover { text-decoration: none; }

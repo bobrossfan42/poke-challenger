@@ -31,7 +31,7 @@ export function renderContactPage(el) {
   heading.className = 'page-heading';
   heading.innerHTML = `
     <h1>About &amp; Contact</h1>
-    <p>Pokemon Battle Lab is a browser-based Gym Challenge simulator with
+    <p>PokeChallenger is a browser-based Gym Challenge simulator with
     Generation III battle mechanics. Built as a course project with
     vanilla JavaScript, Vite, Firebase, and AI-assisted development.</p>
   `;

@@ -1,5 +1,5 @@
 /**
- * Pokemon Battle Lab — application entry point.
+ * PokeChallenger — application entry point.
  * Boots the hash router; each route renders into #app via the shell.
  */
 
