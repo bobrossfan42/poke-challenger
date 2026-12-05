@@ -82,11 +82,18 @@ Phase 3 (battle engine) is COMPLETE and pushed. Phase 4 progress:
   (survives sub-nav clicks; lost on refresh, like the challenge store).
 - **Remaining mock consumers:** `gymSelection.js` + `results.js` still use `src/data/mock.js`
   (results.js has the latent `MOCK_BATTLE.hp` bug) — retire in 4.6.
-- **Next:** 4.5 battle environment polish (field background per reference screenshot,
-  attack animations as CSS layers respecting prefers-reduced-motion, sequenced off the event
-  stream; Bag move-picker panel replacing the Ether prompt()); 4.6 balance harness
-  (`scripts/balance.mjs`) + Pewter tuning + retire mock.js (rewire gym selection/results to
-  real state).
+- **4.5 DONE:** Field environment (two-zone field scene, sprite drop-shadows per the
+  reference screenshot) + event-driven CSS attack animations: `src/ui/battleAnimations.js`
+  (pure eventToCue/cueClass/prefersReducedMotion), controller cue batching (`pendingCues` +
+  `cueBatch` per action batch), view plays staggered CSS classes on sprite quadrants
+  (lunge/shake graded by effectiveness/crit flash/faint fade/slide-in/heal pulse/status tint/
+  Sturdy jolt). Animations are decorative only — engine never waits; everything wrapped in
+  `@media (prefers-reduced-motion: no-preference)` AND the view skips timers under reduced
+  motion. Ether move choice: inline picker panel (no more window.prompt). Tests:
+  `tests/battleAnimations.test.js` (9) — 135 total.
+- **Next:** 4.6 balance harness (`scripts/balance.mjs`, seeded simulateBattle runs) + Pewter
+  difficulty tuning to the §13 curve + retire `src/data/mock.js` (rewire gymSelection.js and
+  results.js to real state; results.js:68 has the latent `MOCK_BATTLE.hp` bug).
 
 ## 3a. Phase 3 detail (COMPLETE, committed + pushed)
 

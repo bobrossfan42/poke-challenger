@@ -31,6 +31,7 @@ import {
 import { Battle } from '../engine/battle.js';
 import { chooseMove } from '../engine/ai.js';
 import { eventToMessage } from './battleMessages.js';
+import { eventToCue } from './battleAnimations.js';
 
 const MAX_LOG_LINES = 60;
 
@@ -61,6 +62,9 @@ export function createBattleController({ seed, onChange } = {}) {
     messages: [],
     battle: null,
     winner: null, // last battle's winner: 'player' | 'opponent-side'
+    // Presentation cues for the most recent action batch (fire-and-forget:
+    // the view decorates with CSS animations; the engine never waits).
+    pendingCues: [],
   };
 
   function notify() {
@@ -81,6 +85,15 @@ export function createBattleController({ seed, onChange } = {}) {
     const encounter = getCurrentEncounter();
     const trainerName = encounter?.trainer?.name;
     pushLines([eventToMessage(event, { trainerName })]);
+    const cue = eventToCue(event);
+    if (cue) state.pendingCues.push(cue);
+  }
+
+  /** Cues are consumed per action batch: clear before each new action.
+   * `cueBatch` lets the view detect a fresh batch across re-renders. */
+  function beginActionBatch() {
+    state.pendingCues = [];
+    state.cueBatch = (state.cueBatch ?? 0) + 1;
   }
 
   function getState() {
@@ -115,6 +128,7 @@ export function createBattleController({ seed, onChange } = {}) {
     state.phase = 'fighting';
 
     const t = encounter.trainer;
+    beginActionBatch();
     pushLines([
       `${t.name}: "${encounter.intro}"`,
       `${t.name} sent out ${state.battle.activeOpponent.name}!`,
@@ -147,6 +161,7 @@ export function createBattleController({ seed, onChange } = {}) {
   function resolveTurn(playerChoice) {
     assertFighting();
     const b = state.battle;
+    beginActionBatch();
     b.takeTurn({ player: playerChoice, opponent: opponentChoice() });
 
     if (b.over) {
@@ -190,6 +205,7 @@ export function createBattleController({ seed, onChange } = {}) {
     if (state.phase !== 'mustSwitch') {
       throw new Error('No forced switch is pending');
     }
+    beginActionBatch();
     const ok = state.battle.switchAfterFaint('player', index);
     if (!ok) throw new Error('Invalid switch target');
     state.phase = 'fighting';

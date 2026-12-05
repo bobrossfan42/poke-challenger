@@ -28,12 +28,16 @@ import { itemDisplay } from '../../data/items.js';
 import { getMove } from '../../engine/moveCatalog.js';
 import { getChallenge, resetChallenge } from '../../state/challenge.js';
 import { createBattleController } from '../battleController.js';
+import { cueClass, prefersReducedMotion } from '../battleAnimations.js';
 import { navigate, ROUTES } from '../router.js';
 
 const STATUS_LABELS = { psn: 'PSN', brn: 'BRN', par: 'PAR', slp: 'SLP', frz: 'FRZ' };
 
 /** Controller survives sub-nav clicks within this tab (module-level). */
 let controller = null;
+
+/** Last cue batch the view played (avoids replaying on re-renders). */
+let lastPlayedBatch = -1;
 
 export function renderBattleArena(el) {
   el.innerHTML = '';
@@ -67,6 +71,7 @@ export function renderBattleArena(el) {
   // (Re)create the controller when this view has none.
   if (!controller) {
     controller = createBattleController({ onChange: () => renderBattleArena(el) });
+    lastPlayedBatch = -1; // fresh controller → fresh cue-batch counter
   }
 
   const s = controller.getState();
@@ -131,10 +136,15 @@ function renderBattle(s) {
   if (s.encounter) wrap.appendChild(renderTrainerBanner(s.encounter));
 
   // Battle scene quadrants.
-  wrap.appendChild(renderScene(snap));
+  const scene = renderScene(snap);
+  wrap.appendChild(scene);
 
   // Message log.
   wrap.appendChild(renderLog(s.messages));
+
+  // Attack animations: decorative layer over the event stream. The engine
+  // never waits on these — messages and HP state update immediately.
+  playCues(scene, s);
 
   if (s.phase === 'mustSwitch') {
     wrap.appendChild(
@@ -201,6 +211,7 @@ function renderScene(snap) {
 
   const oppSprite = document.createElement('div');
   oppSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--enemy';
+  oppSprite.dataset.side = 'opponent';
   oppSprite.appendChild(
     pokemonSprite(snap.opponent.speciesId, { alt: snap.opponent.name, className: 'battle-sprite' }),
   );
@@ -208,6 +219,7 @@ function renderScene(snap) {
 
   const playerSprite = document.createElement('div');
   playerSprite.className = 'battle-quadrant battle-quadrant--sprite battle-quadrant--player';
+  playerSprite.dataset.side = 'player';
   playerSprite.appendChild(
     pokemonSprite(snap.player.speciesId, {
       alt: snap.player.name,
@@ -223,6 +235,33 @@ function renderScene(snap) {
   scene.appendChild(playerInfo);
 
   return scene;
+}
+
+/**
+ * Play the pending animation cues for this batch (staggered, decorative).
+ * Skipped entirely under prefers-reduced-motion (CSS doubles down with a
+ * media query, but we avoid even queueing timers).
+ */
+function playCues(scene, s) {
+  if (!s.battle || prefersReducedMotion()) return;
+  if (s.cueBatch === lastPlayedBatch) return;
+  lastPlayedBatch = s.cueBatch;
+
+  const cues = s.pendingCues ?? [];
+  cues.forEach((cue, i) => {
+    const quadrant = scene.querySelector(`.battle-quadrant[data-side="${cue.side}"]`);
+    if (!quadrant) return;
+    // Stagger so multi-event turns read as a sequence, not a mess.
+    window.setTimeout(() => {
+      const cls = cueClass(cue);
+      quadrant.classList.add(...cls.split(' '));
+      quadrant.addEventListener(
+        'animationend',
+        () => quadrant.classList.remove(...cls.split(' ')),
+        { once: true },
+      );
+    }, i * 260);
+  });
 }
 
 function renderCombatantPanel(c, side) {
@@ -559,21 +598,12 @@ function renderBag(onUse, b) {
     useBtn.className = 'btn';
     useBtn.textContent = 'Use';
     useBtn.addEventListener('click', () => {
-      // Ether needs a move choice; a minimal prompt() keeps 4.4 scope tight
-      // (a proper move-picker panel arrives with the 4.5 polish pass).
-      let moveIndex;
       if (slug === 'ether') {
-        const options = b.activePlayer.moves
-          .map((m, i) => `${i + 1}. ${getMove(m.slug)?.name ?? m.slug} (${m.pp}/${m.maxPp} PP)`)
-          .join('\n');
-        const answer = window.prompt(`Restore PP of which move?\n${options}\n\nEnter move number:`, '1');
-        if (!answer) return;
-        moveIndex = Number(answer) - 1;
-        if (!Number.isInteger(moveIndex) || moveIndex < 0 || moveIndex >= b.activePlayer.moves.length) {
-          return;
-        }
+        // Ether needs a move choice — inline picker, no window.prompt().
+        openEtherPicker(row, b, onUse);
+        return;
       }
-      onUse(slug, moveIndex);
+      onUse(slug);
     });
     row.appendChild(useBtn);
 
@@ -581,6 +611,39 @@ function renderBag(onUse, b) {
   }
 
   return list;
+}
+
+/** Inline move picker for the Ether (replaces the old prompt() flow). */
+function openEtherPicker(row, b, onUse) {
+  // Clear any previous picker in this row.
+  row.querySelectorAll('.ether-picker').forEach((n) => n.remove());
+
+  const picker = document.createElement('div');
+  picker.className = 'ether-picker';
+
+  const label = document.createElement('p');
+  label.className = 'form__label';
+  label.style.margin = '0.4rem 0 0.2rem';
+  label.textContent = 'Restore PP of which move?';
+  picker.appendChild(label);
+
+  b.activePlayer.moves.forEach((slot, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.style.margin = '0.15rem 0.25rem 0 0';
+    btn.textContent = `${getMove(slot.slug)?.name ?? slot.slug} (${slot.pp}/${slot.maxPp})`;
+    btn.addEventListener('click', () => onUse('ether', i));
+    picker.appendChild(btn);
+  });
+
+  const cancel = document.createElement('button');
+  cancel.className = 'btn btn--danger';
+  cancel.style.margin = '0.15rem 0 0 0';
+  cancel.textContent = 'Cancel';
+  cancel.addEventListener('click', () => picker.remove());
+  picker.appendChild(cancel);
+
+  row.appendChild(picker);
 }
 
 /* -------------------- phase: intermission -------------------- */
