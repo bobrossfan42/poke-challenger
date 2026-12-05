@@ -319,6 +319,9 @@ the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to
 `poke-challenger` (via the API, owner-authorized); the old URL keeps redirecting. Local
 remote updated to the new URL. Repo visibility is intentionally **private** until v1 ships;
 the owner will flip it public at release — do not treat it as a misconfiguration.
+**Final consistency pass (DONE):** nav label aligned to its page ("Login" → "Trainer Account");
+Psybeam fidelity gap closed; regression tests for the badge-case shelf, run history, and the
+results ledger line (199 tests).
 **Open data question (still open):** `battleReady` is false for ALL 151 species in
 pokedex-151.json — the Pokédex status chip reads "Dex data only" everywhere, even for the
 21 pool species whose Gen III data we verified. Decide whether to flip the flag for verified
@@ -403,8 +406,10 @@ localhost:5173, reports defects, each fixed + regression-tested + pushed). Lates
   Lick 30→**20**. Fixed in `src/data/gen3/gen3-moves.json` AND in `GEN3_VALUE_OVERRIDES` in
   `scripts/fetch-gen3-moves.mjs` (with cited comments) so fixes survive regeneration;
   regression guards in `tests/data.test.js`. Categories confirmed correct (type-based split;
-  Dragon = Special, Ghost = Physical). Known remaining gap: **Psybeam's 10% confuse** secondary
-  (dataset marks it "complex"; cataloged plain) — candidate for a future fidelity pass.
+  Dragon = Special, Ghost = Physical). **Psybeam's 10% confuse** secondary: RESOLVED in the
+  final consistency pass — cataloged `{ kind: 'confusion', chance: 10 }` on the engine's shared
+  damaging/confusion branch (verified vs Serebii Gen III AttackDex, Theriodex, Pokémon Database);
+  descriptor test in tests/engine.test.js.
 - **Pool expansion 9 → 21:** one new species per uncovered type — Lapras #131 (Ice/Water),
   Gengar #94 (Ghost/Poison, **Levitate**), Magneton #82 (Electric), Kadabra #64 (Psychic),
   Machoke #67 (Fighting), Venomoth #49 (Bug), Dragonair #148 (Dragon), Arcanine #59 (Fire),

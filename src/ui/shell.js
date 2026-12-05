@@ -7,7 +7,7 @@ import { getSession, signOut, onSessionChange } from '../state/session.js';
 import { ROUTES } from './router.js';
 
 const NAV_LINKS = [
-  { label: 'Login', route: ROUTES.LOGIN, page: 'login' },
+  { label: 'Trainer Account', route: ROUTES.LOGIN, page: 'login' },
   { label: 'Main Project', route: ROUTES.PROJECT, page: 'project' },
   { label: 'Contact', route: ROUTES.CONTACT, page: 'contact' },
 ];

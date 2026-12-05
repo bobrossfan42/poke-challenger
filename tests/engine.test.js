@@ -375,6 +375,15 @@ describe('move catalog integrity', () => {
 
     expect(getMove('sludgebomb')).toMatchObject({ type: 'Poison', basePower: 90, category: 'Physical' });
     expect(getMove('sludgebomb').effect).toMatchObject({ kind: 'damaging', status: 'psn', chance: 30 });
+  });
+
+  it('catalogs psybeam with its Gen III 10% confuse secondary', () => {
+    // Serebii Gen III AttackDex / Theriodex / Pokémon Database: Psybeam
+    // confuses the target 10% of the time, Gen III included. The engine's
+    // 'confusion' effect kind is shared with the damaging branch.
+    const move = getMove('psybeam');
+    expect(move.implemented).toBe(true);
+    expect(move.effect).toMatchObject({ kind: 'confusion', chance: 10 });
 
     expect(getMove('silverwind')).toMatchObject({ type: 'Bug', basePower: 60 });
     expect(getMove('silverwind').effect).toMatchObject({

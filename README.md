@@ -228,6 +228,11 @@ Prompts used at each development stage and their outcomes are documented here as
   (`src/state/history.js`): device-local localStorage today, Firebase
   (Auth + Firestore; rules drafted in `firebase/firestore.rules`, config
   template in `.env.example`) in Phase 5. Suite: 195 tests, all passing.
+- **Final Consistency Pass:** Nav label aligned to the page it opens ("Login" → "Trainer
+  Account"); Psybeam now carries its verified Gen III 10% confuse secondary (catalog
+  effect descriptor on the engine's shared damaging/confusion branch, verified against Serebii
+  Gen III AttackDex / Theriodex / Pokémon Database); regression tests added for the badge-case
+  shelf, run history, and the results ledger line. Suite: 199 tests, all passing.
 
 ## Notes
 

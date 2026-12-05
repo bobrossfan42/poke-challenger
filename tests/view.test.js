@@ -25,6 +25,11 @@ import { renderPokedex } from '../src/ui/views/pokedex.js';
 import { renderLoginPage } from '../src/ui/pages/loginPage.js';
 import { renderContactPage } from '../src/ui/pages/contactPage.js';
 import { signIn, signOut } from '../src/state/session.js';
+import {
+  recordRun,
+  recordChallengeResult,
+  resetHistory,
+} from '../src/state/history.js';
 
 registerAllGyms();
 
@@ -761,5 +766,67 @@ describe('UI overhaul pass 2 — Pokédex / Trainer Account / Contact', () => {
       expect(errors.some((t) => t.toLowerCase().includes('name'))).toBe(true);
       expect(form.textContent).not.toContain('Thanks!');
     });
+  });
+});
+
+describe('Badge case & run history (account page)', () => {
+  beforeEach(() => {
+    resetHistory();
+    resetChallenge();
+    document.body.innerHTML = '';
+  });
+
+  it('shows the stacked badge ledger and newest-first run history', () => {
+    for (let i = 0; i < 3; i++) {
+      recordRun({ gymId: 'pewter', outcome: 'won', badgeAwarded: true, team: [1] });
+    }
+    const el = document.createElement('section');
+    document.body.appendChild(el);
+    renderLoginPage(el);
+
+    const chip = el.querySelector('.badge-case__count');
+    expect(chip).toBeTruthy();
+    expect(chip.textContent).toBe('×3');
+
+    const rows = [...el.querySelectorAll('.history-list li')];
+    expect(rows).toHaveLength(3);
+    expect(rows[0].classList.contains('history-list__win')).toBe(true);
+    expect(rows[0].textContent).toContain('Victory');
+  });
+
+  it('shows an empty case before any run', () => {
+    const el = document.createElement('section');
+    document.body.appendChild(el);
+    renderLoginPage(el);
+    expect(el.querySelector('.badge-case').textContent).toContain('No badges yet');
+    expect(el.querySelector('.history-list').textContent).toContain('No runs recorded');
+  });
+});
+
+describe('Results badge ledger line', () => {
+  beforeEach(() => {
+    resetHistory();
+    resetChallenge();
+    document.body.innerHTML = '';
+  });
+
+  it('shows the running badge total after a won challenge', () => {
+    startChallenge('pewter', [1, 7, 25]);
+    let guard = 0;
+    while (getChallenge().phase === 'battling' && guard++ < 10) {
+      beginEncounter();
+      recordEncounterResult(true);
+    }
+    expect(getChallenge().phase).toBe('won');
+    // Mirror the controller: a resolved challenge lands in the history store.
+    recordChallengeResult(getChallenge());
+
+    const el = document.createElement('section');
+    document.body.appendChild(el);
+    renderResults(el);
+
+    const total = el.querySelector('.results-badge__total');
+    expect(total).toBeTruthy();
+    expect(total.textContent).toContain('×1');
   });
 });

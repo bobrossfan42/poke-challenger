@@ -130,7 +130,13 @@ const CATALOG = {
     implemented: true,
     effect: { kind: 'confusion', chance: 10 },
   },
-  psybeam: { implemented: true, effect: { kind: 'damaging' } },
+  psybeam: {
+    implemented: true,
+    // Gen III: 10% chance to confuse (verified against Serebii Gen III
+    // AttackDex, Theriodex, and Pokémon Database; this is the dataset's
+    // "complex" secondary).
+    effect: { kind: 'confusion', chance: 10 },
+  },
   psychic: {
     implemented: true,
     // Gen III: 10% chance to lower the target's Special Defense.
