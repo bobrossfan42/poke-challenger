@@ -280,16 +280,20 @@ entrance animations/type-tinted move buttons/17 type colors) deliberately unchan
 Music system: BUILT then REVERTED per user decision (092dcf9) — user-drop-in tracks rejected;
 game ships zero audio. If music returns, ask for a compliant source first.
 
-**UI overhaul pass 2 (in progress):** batch 1 (Pokédex / Trainer Account / Contact) is done
-and pushed — themed Pokédex (type-accent cards, halo detail panel, accent stat bars),
-segmented auth tabs + confirm-field visibility fix, class-based contact grid; 181 tests.
-Remaining in pass 2: **battle scene** (the big one — read battleArena.js carefully before
-editing; 1100+ lines, heavily tested). **Open data question:** `battleReady` is false for
-ALL 151 species in pokedex-151.json — the Pokédex status chip therefore reads "Dex data
-only" everywhere, even for the 21 pool species whose Gen III data we verified. Decide
-whether to flip the flag for verified species (data change — verify first) or leave it.
-Music/BGM: user asked; answer pending — see conversation (fan-archived FRLG rips vs
-original procedural vs CC0; needs a mute toggle + user-gesture start).
+**UI overhaul pass 2 (COMPLETE):** batch 1 (Pokédex / Trainer Account / Contact) — themed
+Pokédex (type-accent cards, halo detail panel, accent stat bars), segmented auth tabs +
+confirm-field visibility fix, class-based contact grid. **Battle scene pass (DONE):**
+arena stage treatment (warm stage lights, green field re-tuned to warm umber, ground-contact
+shadow ellipses under sprites that fade on faint), inset "official" message box, panel-language
+combatant info, accent seam on the trainer banner — purely presentational; all battle
+animations/cue-playback/interactions untouched. 181 tests.
+**Open data question (still open):** `battleReady` is false for ALL 151 species in
+pokedex-151.json — the Pokédex status chip reads "Dex data only" everywhere, even for the
+21 pool species whose Gen III data we verified. Decide whether to flip the flag for verified
+species (data change — verify first) or leave it.
+Music: user asked, a system was built, then the user-drop-in approach was REJECTED and
+fully reverted (092dcf9) — the game ships zero audio assets. If music returns, agree on
+a compliant source first.
 
 Phase 4 is COMPLETE and the project is in extended playtest/polish (user plays live at
 localhost:5173, reports defects, each fixed + regression-tested + pushed). Latest work:
