@@ -305,7 +305,14 @@ construction, not SVG math; hovering a combatant warms its rock. **Polish pass:*
 animation targets the sprite `<img>` (floor never rides a lunge — source-guarded in
 gymScene.test.js); backdrop gains organic contours, atmospheric gradients, horizon glow,
 grain speckle, aerial blur, crystal halos, and a vignette. Branding accented
-**PokéChallenger** everywhere. 187 tests.
+**PokéChallenger** everywhere. **Phase 5 prep:** `src/state/history.js` — swappable
+store (localStorage today; Firebase interface documented in-module) recording every finished
+challenge + stacking badge ledger (×55 Brock case tested); badge case + run history on the
+Trainer Account page; ledger total on the Results hero; controller records a resolved
+challenge once (identity-guarded). Firebase artifacts drafted: `.env.example`,
+`firebase/firestore.rules`, spec Phase 5 requirements. Deploy note: runtime sprite URLs are
+root-absolute — fine on root-domain static hosts; a GitHub Pages *project* subpath would
+need a `import.meta.env.BASE_URL` refactor + vite `base`. 195 tests.
 **Rebrand to PokéChallenger (DONE):** wordmark/header emblem (`public/poke-challenger-logo.png`,
 256px, transparent), favicon, footer tagline, package name, and all doc references updated;
 the old CSS pokeball + SVG favicon are removed. The GitHub repo was renamed to

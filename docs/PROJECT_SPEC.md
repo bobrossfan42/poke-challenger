@@ -487,6 +487,14 @@ Development should proceed in distinct stages.
 - Implement user records.
 - Implement Firestore persistence.
 - Configure security rules.
+- Owner-approved additions (2026-12-04): persist every finished Gym
+  Challenge as a run in the player's history; persist a per-gym badge
+  ledger in which victories STACK (beat Brock 55 times and the record
+  reads Boulderbadge ×55); surface the badge case and run history in the
+  Trainer Account and Results views. Until Firebase config is supplied
+  the store is device-local (localStorage) behind one swappable
+  interface (`src/state/history.js`); account-scoped sync and
+  local→cloud migration are Phase 5 work.
 
 **Phase 6 — AI and Branding**
 - Select and integrate Hugging Face image generation.

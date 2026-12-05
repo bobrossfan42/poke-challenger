@@ -219,6 +219,15 @@ Prompts used at each development stage and their outcomes are documented here as
   blur on the far layer, tiled rock-grain speckle over shelf and ledge, soft
   amber halos on the crystal glints, and a vignette frame that pulls the eye
   to center stage. Suite: 187 tests, all passing.
+- **Challenge History & Badge Ledger (Phase 5 prep):** Finished Gym
+  Challenges are now recorded: every run is saved (newest-first, capped),
+  and each victory stacks one badge onto a per-gym ledger — beat Brock 55
+  times and the case reads Boulderbadge ×55. The Trainer Account page
+  shows a badge-case shelf and run history; the Results hero shows the
+  running ledger total. The store sits behind one swappable interface
+  (`src/state/history.js`): device-local localStorage today, Firebase
+  (Auth + Firestore; rules drafted in `firebase/firestore.rules`, config
+  template in `.env.example`) in Phase 5. Suite: 195 tests, all passing.
 
 ## Notes
 
