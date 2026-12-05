@@ -1,0 +1,126 @@
+/* ============================================================
+   Pokemon Battle Lab — Layout: shell, header nav, sub-nav, footer
+   ============================================================ */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: var(--color-bg-raised);
+  border-bottom: 2px solid var(--color-panel-border);
+  padding: var(--space-3) var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.app-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.app-title:hover { text-decoration: none; }
+
+.app-nav {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.app-nav__link {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.app-nav__link:hover {
+  background: var(--color-panel);
+  text-decoration: none;
+}
+
+.app-nav__link--active {
+  background: var(--color-panel);
+  color: var(--color-accent);
+}
+
+.app-header__session {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.app-footer {
+  border-top: 1px solid var(--color-panel-border);
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+/* Sub-navigation inside the Main Project page */
+.sub-nav {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-panel-border);
+  padding-bottom: var(--space-3);
+}
+
+.sub-nav__link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.sub-nav__link:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.sub-nav__link--active {
+  color: var(--color-accent);
+  border-color: var(--color-panel-border);
+  background: var(--color-bg-raised);
+}
+
+/* Page hero heading area */
+.page-heading {
+  margin-bottom: var(--space-6);
+}
+
+.page-heading p {
+  color: var(--color-text-muted);
+  max-width: 70ch;
+}

@@ -1,0 +1,319 @@
+/* ============================================================
+   Pokemon Battle Lab — Components: buttons, cards, forms,
+   badges, HP bars, grids, notices
+   ============================================================ */
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--color-panel);
+  color: var(--color-text);
+  border: 1px solid var(--color-panel-border);
+}
+
+.btn:hover { border-color: var(--color-accent); }
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  border-color: var(--color-accent);
+}
+
+.btn--primary:hover { background: var(--color-accent-strong); }
+
+.btn--danger {
+  background: transparent;
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--small {
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.85rem;
+}
+
+/* ---------- Panels / cards ---------- */
+
+.panel {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-panel);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.card--selectable {
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card--selectable:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.card--selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.card__sprite {
+  align-self: center;
+  image-rendering: pixelated;
+  width: 96px;
+  height: 96px;
+}
+
+.card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* ---------- Forms ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 420px;
+}
+
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.form__input,
+.form__textarea,
+.form__select {
+  font: inherit;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-panel-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.form__input:focus,
+.form__textarea:focus,
+.form__select:focus {
+  outline: 2px solid var(--color-accent);
+  border-color: transparent;
+}
+
+.form__input--invalid { border-color: var(--color-danger); }
+
+.form__error {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  min-height: 1.2em;
+}
+
+.form__actions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Type badges ---------- */
+
+.type-badge {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.type-badges {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+/* ---------- HP bars ---------- */
+
+.hp-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-panel-border);
+  overflow: hidden;
+}
+
+.hp-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-success);
+  transition: width 0.3s;
+}
+
+.hp-bar__fill--mid { background: var(--color-accent); }
+.hp-bar__fill--low { background: var(--color-danger); }
+
+/* ---------- Battle arena ---------- */
+
+.battle-field {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.battle-combatant--opponent { text-align: right; }
+
+.battle-combatant__sprite {
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+}
+
+.battle-combatant--player .battle-combatant__sprite { float: right; }
+
+.battle-log {
+  background: var(--color-bg);
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.move-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.move-btn {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+}
+
+.move-btn__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ---------- Notices ---------- */
+
+.notice {
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid;
+  margin-bottom: var(--space-4);
+  font-size: 0.9rem;
+}
+
+.notice--info {
+  background: rgb(96 165 250 / 0.1);
+  border-color: var(--color-info);
+  color: var(--color-info);
+}
+
+.notice--success {
+  background: rgb(74 222 128 / 0.1);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.notice--warning {
+  background: rgb(255 209 102 / 0.1);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ---------- Item / team slots ---------- */
+
+.slot-row {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin: var(--space-3) 0;
+}
+
+.team-slot {
+  width: 110px;
+  min-height: 130px;
+  border: 2px dashed var(--color-panel-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  padding: var(--space-2);
+  text-align: center;
+}
+
+.team-slot--filled {
+  border-style: solid;
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.team-slot img {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .battle-field { grid-template-columns: 1fr; }
+  .battle-combatant--player .battle-combatant__sprite { float: none; }
+  .app-header__inner { gap: var(--space-2); }
+  .app-header__session { margin-left: 0; width: 100%; }
+}

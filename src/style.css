@@ -1,18 +1,6 @@
-/* Pokemon Battle Lab — base styles.
-   The full design system is established in Phase 1, Step 2. */
+/* Pokemon Battle Lab — stylesheet entry point.
+   Import order matters: tokens/reset, then layout, then components. */
 
-:root {
-  color-scheme: light dark;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-}
-
-#app {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem;
-}
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/components.css';

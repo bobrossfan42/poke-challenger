@@ -93,6 +93,7 @@ npm run test:watch  # Run tests in watch mode
 Prompts used at each development stage and their outcomes are documented here as development progresses. (See course requirements.)
 
 - **Project setup:** Initialized Git, Vite vanilla JavaScript scaffold, Vitest, base project structure, and this README.
+- **Phase 1, Step 2 — Core UI:** Built the three pages (Login, Main Project, Contact), hash-based navigation, the "lab console" design system (CSS custom properties, Gen III type colors), and the five Main Project views (Gym Selection, Team Preparation, Battle Arena, Results, Pokédex) using clearly-marked placeholder data. Added unit tests for the router and form validation. Authentication is mocked in-memory until Phase 5 (Firebase); all battle surfaces are presentation-only until Phase 3 (engine).
 
 ## Notes
 
